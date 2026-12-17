@@ -1,7 +1,7 @@
 {
     "name": "@type-editor/adapter-react",
     "description": "Type editor React adapter",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "license": "MIT",
     "homepage": "https://type-editor.io",
     "maintainers": [
@@ -39,9 +39,9 @@
         "@type-editor/dom-util": "workspace:^",
         "@type-editor/model": "workspace:^",
         "@type-editor/transform": "workspace:^",
-        "nanoid": "^5.1.6",
-        "react": "*",
-        "react-dom": "*"
+        "nanoid": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:"
     },
     "peerDevDependencies": {
         "@type-editor/editor-types": "workspace:^"
@@ -63,11 +63,11 @@
         "@type-editor/model": "workspace:^",
         "@type-editor/transform": "workspace:^",
         "@type-editor/test-builder": "workspace:^",
-        "@types/react": "^19.2.7",
-        "@types/react-dom": "^19.2.3",
-        "nanoid": "^5.1.6",
-        "react": "^19.2.3",
-        "react-dom": "^19.2.3"
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "nanoid": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:"
     },
     "scripts": {
         "build": "vite build",

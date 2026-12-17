@@ -1,8 +1,6 @@
-import type {Command, DispatchFunction, PmEditorState, PmPlugin, PmSelection, SelectionBookmark} from '@type-editor/editor-types';
-import type {
-    Selection,
-    Transaction
-} from '@type-editor/state';
+import type {Command, DispatchFunction, PmEditorState, PmPlugin, PmSelection, PmTransaction, SelectionBookmark} from '@type-editor/editor-types';
+import {Selection} from '@type-editor/state';
+import {AddMarkStep, RemoveMarkStep} from '@type-editor/transform';
 
 import {mustPreserveItems} from '../../helper/must-preserve-items';
 import {historyKey} from '../../plugin/history-plugin-key';
@@ -38,7 +36,7 @@ export function buildCommand(redo: boolean, scroll: boolean): Command {
 
         // If dispatch is provided, execute the operation
         if (dispatch) {
-            const transaction: Transaction = histTransaction(historyState, state, redo);
+            const transaction: PmTransaction = histTransaction(historyState, state, redo);
 
             if (transaction) {
                 dispatch(scroll ? transaction.scrollIntoView() : transaction);
@@ -61,11 +59,11 @@ export function buildCommand(redo: boolean, scroll: boolean): Command {
  * @param {HistoryState} history - The current history state containing done and undone branches
  * @param {PmEditorState} state - The current editor state
  * @param {boolean} redo - If true, performs a redo operation; if false, performs an undo
- * @returns {Transaction | null} A transaction containing the history changes, or null if no events are available or the history plugin is not installed
+ * @returns {PmTransaction | null} A transaction containing the history changes, or null if no events are available or the history plugin is not installed
  */
 function histTransaction(history: HistoryState,
                          state: PmEditorState,
-                         redo: boolean): Transaction | null {
+                         redo: boolean): PmTransaction | null {
     // Get configuration and check prerequisites
     const histOptions: Required<HistoryOptions> = getHistoryOptions(state);
     if (!histOptions) {
@@ -95,7 +93,7 @@ function histTransaction(history: HistoryState,
 
     // Return the transaction with the selection and history metadata
     return poppedEvent.transform
-        .setSelection(selection as Selection)
+        .setSelection(selection)
         .setMeta(historyKey, {redo, historyState: newHistoryState});
 }
 
@@ -148,7 +146,11 @@ function createNewHistoryState(history: HistoryState,
                                redo: boolean,
                                histOptions: Required<HistoryOptions>,
                                preserveItems: boolean): HistoryState {
-    const currentSelection: SelectionBookmark = state.selection.getBookmark();
+    // After an undo/redo or explicit selection change the current selection is
+    // not tied to the change, so derive it from the changes being undone/redone
+    const currentSelection: SelectionBookmark = (history.selectionMoved
+        ? selectionFromChanges(state, poppedEvent.transform)
+        : state.selection).getBookmark();
 
     if (redo) {
         // For redo: move from undone to done
@@ -159,9 +161,9 @@ function createNewHistoryState(history: HistoryState,
             preserveItems
         );
 
-        // Parameters: done, undone, prevRanges, prevTime, prevComposition
+        // Parameters: done, undone, prevRanges, prevTime, prevComposition, selectionMoved
         // null: no previous ranges, 0: reset prev time, -1: reset composition tracking
-        return new HistoryState(addedBranch, poppedEvent.remaining, null, 0, -1);
+        return new HistoryState(addedBranch, poppedEvent.remaining, null, 0, -1, true);
     } else {
         // For undo: move from done to undone
         const addedBranch: Branch = history.undone.addTransform(
@@ -171,8 +173,34 @@ function createNewHistoryState(history: HistoryState,
             preserveItems
         );
 
-        // Parameters: done, undone, prevRanges, prevTime, prevComposition
-        // null: no previous ranges, 0: reset prev time, -1: reset composition tracking
-        return new HistoryState(poppedEvent.remaining, addedBranch, null, 0, -1);
+        return new HistoryState(poppedEvent.remaining, addedBranch, null, 0, -1, true);
     }
+}
+
+/**
+ * Gets a selection (valid in `state.doc`) at the end of the first change
+ * whose position can be determined. Falls back to the current selection.
+ *
+ * @param state - The current editor state
+ * @param transform - The transform that is being undone or redone
+ * @returns The derived selection
+ */
+function selectionFromChanges(state: PmEditorState, transform: HistoryEventState['transform']): PmSelection {
+    for (let i = 0; i < transform.steps.length; i++) {
+        const map = transform.mapping.maps[i];
+        let pos = -1;
+        map.forEach((_start: number, end: number): void => {
+            pos = end;
+        });
+        if (pos < 0) {
+            const step = transform.steps[i];
+            if (step instanceof AddMarkStep || step instanceof RemoveMarkStep) {
+                pos = step.to;
+            }
+        }
+        if (pos > -1) {
+            return Selection.near(state.doc.resolve(pos));
+        }
+    }
+    return state.selection;
 }

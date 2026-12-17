@@ -1,44 +1,73 @@
-import type {Fragment} from '@type-editor/model';
+import type {Node, Slice} from '@type-editor/model';
 
 import type {Change} from './Change';
 import {DefaultEncoder} from './default-encoder';
-import {runMyersDiff} from './myers-diff/run-myers-diff';
+import {MAX_DIFF_SIZE, runMyersDiff} from './myers-diff/run-myers-diff';
 import {tokenizeFragment} from './tokenizer/tokenize-fragment';
 import type {TokenEncoder} from './types/TokenEncoder';
 import type {TrimmedRange} from './types/TrimmedRange';
 
 
 /**
- * Compute the difference between two fragments using Myers' diff algorithm.
+ * Compute the difference between two documents using Myers' diff algorithm.
  *
  * This implementation optimizes by first scanning from both ends to eliminate
  * unchanged content, then applies the Myers algorithm to the remaining content.
- * For performance reasons, the diff computation is limited by MAX_DIFF_SIZE.
+ * For performance reasons, the diff computation is limited by `maxSize`.
+ * When a changed range exceeds four times that many positions on either side,
+ * tokenizing it is skipped in favour of a cheap prefix/suffix scan.
  *
- * @param fragA - The first fragment to compare.
- * @param fragB - The second fragment to compare.
+ * @param docA - The first document to compare.
+ * @param docB - The second document to compare.
  * @param range - The change range to analyze.
  * @param encoder - The encoder to use for tokenization (defaults to DefaultEncoder).
+ * @param maxSize - The number of insertions or deletions above which no diff is computed (defaults to 2500).
  * @returns An array of Change objects representing the differences.
  */
-export function computeDiff<T>(fragA: Fragment,
-                               fragB: Fragment,
+export function computeDiff<T>(docA: Node,
+                               docB: Node,
                                range: Change,
-                               encoder: TokenEncoder<T> = DefaultEncoder as TokenEncoder<T>): Array<Change> {
-    const tokensA: Array<T> = tokenizeFragment(fragA, encoder, range.fromA, range.toA, []);
-    const tokensB: Array<T> = tokenizeFragment(fragB, encoder, range.fromB, range.toB, []);
+                               encoder: TokenEncoder<T> = DefaultEncoder as TokenEncoder<T>,
+                               maxSize: number = MAX_DIFF_SIZE): Array<Change> {
+    const maxTokenSize: number = maxSize << 2;
+    // When a side is too large to tokenize cheaply, first narrow the range
+    // down by scanning for an unchanged prefix and suffix.
+    if (Math.max(range.toA - range.fromA, range.toB - range.fromB) > maxTokenSize) {
+        const sliceA: Slice = docA.slice(range.fromA, range.toA, true);
+        const sliceB: Slice = docB.slice(range.fromB, range.toB, true);
+        const diffStart: number | null | undefined = sliceA.content.findDiffStart(sliceB.content);
+        if (diffStart === null || diffStart === undefined) {
+            return [];
+        }
+
+        if (diffStart >= sliceA.openStart) {
+            const diffEnd = sliceA.content.findDiffEnd(sliceB.content);
+            const endA: number = diffEnd.a - sliceA.openStart;
+            const endB: number = diffEnd.b - sliceA.openStart;
+            if (endA <= sliceA.size && endB <= sliceB.size) {
+                const start: number = Math.min(diffStart - sliceA.openStart, endA, endB);
+                range = range.slice(start, endA, start, endB);
+                if (Math.max(range.toA - range.fromA, range.toB - range.fromB) > maxTokenSize) {
+                    return [range];
+                }
+            }
+        }
+    }
+
+    const tokensA: Array<T> = tokenizeFragment(docA.content, encoder, range.fromA, range.toA, []);
+    const tokensB: Array<T> = tokenizeFragment(docB.content, encoder, range.fromB, range.toB, []);
 
     // Create a bound comparison function to avoid unbound method issues
     const compareTokens = (a: T, b: T): boolean => encoder.compareTokens(a, b);
 
     const trimmedRange: TrimmedRange = trimEqualTokens(tokensA, tokensB, compareTokens);
 
-    if (trimmedRange.start === tokensA.length && trimmedRange.start === tokensB.length) {
+    if (trimmedRange.endA === trimmedRange.start && trimmedRange.endB === trimmedRange.start) {
         return [];
     }
 
     // If the result is simple or too large to compute efficiently, return the entire range
-    if (isSimpleDiff(trimmedRange)) {
+    if (isSimpleDiff(trimmedRange, maxSize)) {
         return [range.slice(trimmedRange.start, trimmedRange.endA, trimmedRange.start, trimmedRange.endB)];
     }
 
@@ -48,7 +77,8 @@ export function computeDiff<T>(fragA: Fragment,
         tokensB,
         trimmedRange,
         compareTokens,
-        range
+        range,
+        maxSize
     );
 
     return changes ?? [range.slice(trimmedRange.start, trimmedRange.endA, trimmedRange.start, trimmedRange.endB)];
@@ -91,10 +121,12 @@ function trimEqualTokens<T>(tokensA: Array<T>,
  * or if the remaining sequences have only one token each.
  *
  * @param range - The trimmed range to check.
+ * @param maxSize - The maximum number of insertions or deletions to diff.
  * @returns True if the diff is simple, false otherwise.
  */
-function isSimpleDiff(range: TrimmedRange): boolean {
+function isSimpleDiff(range: TrimmedRange, maxSize: number): boolean {
     return range.endA === range.start
         || range.endB === range.start
-        || (range.endA === range.endB && range.endA === range.start + 1);
+        || (range.endA === range.endB && range.endA === range.start + 1)
+        || Math.max(range.endA, range.endB) - range.start > maxSize;
 }

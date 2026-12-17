@@ -3,6 +3,7 @@ import ist from 'ist';
 import {InlineType} from '@src/decoration/InlineType';
 import {WidgetType} from '@src/decoration/WidgetType';
 import {NodeType} from '@src/decoration/NodeType';
+import {DefaultFragmentCursor} from '@src/decoration/DefaultFragmentCursor';
 import {Decoration} from '../src';
 import {Mapping, StepMap} from '@type-editor/transform';
 import {doc, p} from '@type-editor/test-builder';
@@ -83,7 +84,7 @@ describe("InlineType", () => {
             const testDoc = doc(p("hello world"));
             const deco = Decoration.inline(1, 6, {class: "test"});
 
-            const isValid = type.valid(testDoc, deco);
+            const isValid = type.valid(testDoc, deco, new DefaultFragmentCursor(testDoc.content));
             ist(typeof isValid === "boolean");
         });
     });
@@ -264,7 +265,7 @@ describe("NodeType", () => {
             // Paragraph node would be at positions 0 to (0 + paragraph.nodeSize)
             const deco = Decoration.node(0, testDoc.nodeSize, {class: "test"});
 
-            const isValid = type.valid(testDoc, deco);
+            const isValid = type.valid(testDoc, deco, new DefaultFragmentCursor(testDoc.content));
             ist(typeof isValid === "boolean");
         });
 
@@ -275,7 +276,7 @@ describe("NodeType", () => {
             // Invalid: not on node boundaries (mid-text)
             const deco = Decoration.node(2, 7, {class: "test"});
 
-            const isValid = type.valid(testDoc, deco);
+            const isValid = type.valid(testDoc, deco, new DefaultFragmentCursor(testDoc.content));
             ist(!isValid);
         });
     });

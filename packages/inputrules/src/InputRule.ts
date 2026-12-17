@@ -30,9 +30,11 @@ export class InputRule {
      * Or it can be a function, which will be called with the match
      * array produced by
      * [`RegExp.exec`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec),
-     * as well as the start and end of the matched range, and which can
-     * return a [transaction](#state.Transaction) that describes the
-     * rule's effect, or null to indicate the input was not handled.
+     * as well as the start and end of the matched range and the text
+     * that was typed to trigger the rule (which won't be in the
+     * document yet), and which can return a
+     * [transaction](#state.Transaction) that describes the rule's
+     * effect, or null to indicate the input was not handled.
      *
      * @param match - The regular expression to match against typed text. Should end with `$`.
      * @param handler - Either a replacement string or a function that returns a transaction

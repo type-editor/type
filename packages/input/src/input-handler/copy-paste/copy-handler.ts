@@ -58,7 +58,7 @@ function captureCopy(view: PmEditorView, dom: HTMLElement): void {
     divWrapper.style.cssText = 'position: fixed; left: -10000px; top: 10px';
 
     // Select the content in the off-screen element
-    const selection: DOMSelection = getSelection();
+    const selection: Selection = getSelection();
     const range: Range = document.createRange();
     range.selectNodeContents(dom);
 

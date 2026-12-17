@@ -7,7 +7,7 @@ import type {ResolvedPos} from '@type-editor/model';
  * Determines the text direction (LTR or RTL) at a specific position in the document.
  *
  * Uses coordinate-based detection on browsers other than Chrome/Windows to handle
- * bidirectional text correctly. Falls back to CSS direction property.
+ * bidirectional text correctly. Falls back to the CSS direction of the closest block node.
  *
  * @param view - The EditorView instance
  * @param pos - The document position to check
@@ -46,7 +46,14 @@ export function findDirection(view: PmEditorView, pos: number): 'rtl' | 'ltr' {
         }
     }
 
-    // Fall back to CSS direction
-    const computed: string = getComputedStyle(view.dom).direction;
+    // Fall back to CSS direction of the closest block node (or the editor root)
+    let block: Element = view.dom;
+    for (let depth = $pos.depth; depth > 0; depth--) {
+        if ($pos.node(depth).isBlock) {
+            block = (view.nodeDOM($pos.before(depth)) as Element | null) || block;
+            break;
+        }
+    }
+    const computed: string = getComputedStyle(block).direction;
     return computed === 'rtl' ? 'rtl' : 'ltr';
 }

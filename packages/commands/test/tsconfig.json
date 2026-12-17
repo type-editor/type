@@ -5,6 +5,8 @@
         "strictNullChecks": false,
         "noUncheckedIndexedAccess": false,
         "forceConsistentCasingInFileNames": false,
+        "rootDir": "..",
+        "noEmit": true,
         "declarationMap": true,
         "sourceMap": true,
         "paths": {

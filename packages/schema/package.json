@@ -1,7 +1,7 @@
 {
 	"name": "@type-editor/schema",
 	"description": "This is a refactored version of the ProseMirror's 'basic-schema' and 'list-schema' modules.  Original: https://github.com/ProseMirror/prosemirror-schema-basic and https://github.com/ProseMirror/prosemirror-schema-list",
-	"version": "0.0.3",
+	"version": "0.0.4",
 	"license": "MIT",
 	"homepage": "https://type-editor.io",
 	"maintainers": [
@@ -38,7 +38,7 @@
 		"@type-editor/state": "workspace:^",
 		"@type-editor/transform": "workspace:^",
 		"@type-editor/util": "workspace:^",
-        "nanoid": "^5.1.6"
+        "nanoid": "catalog:"
     },
 	"devDependencies": {
 		"@type-editor/commons": "workspace:^",
@@ -48,7 +48,7 @@
 		"@type-editor/test-builder": "workspace:^",
 		"@type-editor/transform": "workspace:^",
 		"@type-editor/util": "workspace:^",
-        "nanoid": "^5.1.6"
+        "nanoid": "catalog:"
     },
 	"scripts": {
 		"build": "vite build",

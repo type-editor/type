@@ -41,9 +41,9 @@ export class CustomNodeViewDesc extends NodeViewDesc {
                 node: PmNode,
                 outerDeco: ReadonlyArray<PmDecoration>,
                 innerDeco: DecorationSource,
-                dom: Node,
+                dom: HTMLElement,
                 contentDOM: HTMLElement | null,
-                nodeDOM: Node,
+                nodeDOM: HTMLElement,
                 spec: NodeView) {
         super(parent, node, outerDeco, innerDeco, dom, contentDOM, nodeDOM);
         this._spec = spec;

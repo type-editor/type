@@ -11,5 +11,7 @@ export enum DeletionInfo {
     /** Content both before and after the position was deleted */
     ACROSS = 4,
     /** The position itself is on the deleted side */
-    SIDE = 8
+    SIDE = 8,
+    /** Unknown deletion info */
+    UNKNOWN = 0
 }

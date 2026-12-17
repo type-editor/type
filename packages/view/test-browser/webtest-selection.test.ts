@@ -7,7 +7,7 @@ import {type PmSelection} from '@type-editor/editor-types';
 import {type EditorView} from '@src/EditorView';
 import {Decoration, DecorationSet} from '@type-editor/decoration';
 import {blockquote, br, code, code_block, doc, em, hr, img as img_, li, p, strong, ul,} from '@type-editor/test-builder';
-import {findTextNode, flush, tempEditor,} from './view';
+import {findTextNode, flush, requireFocus, tempEditor,} from './view';
 import {TEXT_NODE} from "@type-editor/commons";
 
 const img = img_({ src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAVFBMVEUAAAD/zE3/zE3/zE3/zE3/zE3/zE3/zE3/zE3/zE3BlS5mRQBtSwSFYA+ddhyRaxW0pILg2sz//9zUAa3jCl6VwprSgPxwEb+y0zgsT60iieYcRk7fYG6AAAACnRSTlMAOYbF8wAUjv+pYbspWwAAAHJJREFUGBkFwQlKQDEUBLBM+z64gPc/pyAK1o5JIEm0HeSRBNDWkh2A7FhSa8FaGuuEBBJyVgCArAAAmaCgkIELLpgyXUFvjk7ZZyfau49O+X39AS/fdKa5ecuX9/bq5Mn+SBJt+/nXPJIA2hrak0TbwT8U8zdOEulMLAAAAABJRU5ErkJggg==" });
@@ -380,5 +380,14 @@ describe("EditorView", () => {
     let view = tempEditor({ doc: doc(p()) });
     view.focus();
     ist(getSelection()!.focusOffset, 0);
+  });
+
+  it("restores the selection on DOM focus", async () => {
+    const view = requireFocus(tempEditor({doc: doc(p('one <a>two<b>'))}));
+    view.dom.blur();
+    view.dispatch(view.state.tr.addMark(5, 8, view.state.schema.marks.em.create()));
+    view.dom.focus();
+    await new Promise(r => setTimeout(r, 30));
+    ist(window.getSelection()!.toString(), 'two');
   });
 });

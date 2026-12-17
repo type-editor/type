@@ -45,7 +45,7 @@ export const markdownSchemaNodes = {
     },
 
     ordered_list(state: MarkdownSerializerState, node: Node): void {
-        const start: number = node.attrs.order as number || 1;
+        const start: number = (node.attrs.order as number | null | undefined) ?? 1;
         // Calculate the width needed for the highest number to align all items
         const maxW: number = String(start + node.childCount - 1).length;
         const space: string = state.repeat(' ', maxW + 2);

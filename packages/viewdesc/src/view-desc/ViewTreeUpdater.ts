@@ -1,6 +1,6 @@
 import {isFalse, isUndefinedOrNull} from '@type-editor/commons';
 import {ELEMENT_NODE} from '@type-editor/commons';
-import type {WidgetType} from '@type-editor/decoration';
+import {WidgetType} from '@type-editor/decoration';
 import type {DecorationSource, PmDecoration, PmEditorView, PmViewDesc} from '@type-editor/editor-types';
 import type {Fragment, Mark, PmNode} from '@type-editor/model';
 
@@ -12,7 +12,7 @@ import {ViewDescFactory} from './ViewDescFactory';
 import {ViewDescType} from './ViewDescType';
 import {ViewDescUpdater} from './ViewDescUpdater';
 import {ViewDirtyState} from './ViewDirtyState';
-import type {WidgetViewDesc} from './WidgetViewDesc';
+import {WidgetViewDesc} from './WidgetViewDesc';
 
 
 /**
@@ -144,6 +144,11 @@ export class ViewTreeUpdater {
         return true;
     }
 
+    private static isNodeViewDesc(desc: ViewDesc | undefined): desc is NodeViewDesc {
+        const type: ViewDescType | undefined = desc?.getType();
+        return type === ViewDescType.NODE || type === ViewDescType.CUSTOM || type === ViewDescType.TEXT;
+    }
+
     /**
      * Try to update the node view at a specific index.
      *
@@ -157,7 +162,11 @@ export class ViewTreeUpdater {
                         outerDeco: ReadonlyArray<PmDecoration>,
                         innerDeco: DecorationSource,
                         index: number): boolean {
-        const child: NodeViewDesc = this.top.children[index] as NodeViewDesc;
+        const child: ViewDesc = this.top.children[index];
+        if (!ViewTreeUpdater.isNodeViewDesc(child)) {
+            return false;
+        }
+
         if (child.dirty === ViewDirtyState.NODE_DIRTY && child.dom === child.contentDOM) {
             child.dirty = ViewDirtyState.CONTENT_DIRTY;
         }
@@ -218,8 +227,8 @@ export class ViewTreeUpdater {
         for (let i = this.index; i < this.top.children.length; i++) {
             const next: ViewDesc = this.top.children[i];
             // Is instanceof NodeViewDesc
-            if (next?.getType() === ViewDescType.NODE || next?.getType() === ViewDescType.CUSTOM || next?.getType() === ViewDescType.TEXT) {
-                const nextNodeViewDesc: NodeViewDesc = next as NodeViewDesc;
+            if (ViewTreeUpdater.isNodeViewDesc(next)) {
+                const nextNodeViewDesc: NodeViewDesc = next;
                 const preMatch: number = this.preMatch.matched.get(nextNodeViewDesc);
                 if (!isUndefinedOrNull(preMatch) && preMatch !== index) {
                     return false;
@@ -299,11 +308,10 @@ export class ViewTreeUpdater {
      */
     public placeWidget(widget: PmDecoration, pos: number): void {
         const next: ViewDesc = this.index < this.top.children.length ? this.top.children[this.index] : null;
-        const matches: boolean = next?.matchesWidget(widget);
         let nextIsSameOrTop = false;
 
-        if (matches) {
-            const nextWidget = next as WidgetViewDesc;
+        if (next instanceof WidgetViewDesc && next.matchesWidget(widget)) {
+            const nextWidget: WidgetViewDesc = next;
             nextIsSameOrTop = widget === nextWidget.widget || !(this.getWidgetParent(nextWidget));
         }
 
@@ -549,15 +557,18 @@ export class ViewTreeUpdater {
      * @returns The parent node if it exists
      */
     private getWidgetParent(widgetViewDesc: WidgetViewDesc): Node | null | undefined {
-        const widgetType = widgetViewDesc.widget.type as WidgetType;
-        if (typeof widgetType.toDOM === 'function') {
-            return widgetType.toDOM()?.parentNode;
+        const widgetType = widgetViewDesc.widget.type;
+        if (!(widgetType instanceof WidgetType)) {
+            return undefined;
+        }
+
+        const toDOM = widgetType.toDOM;
+        if (typeof toDOM === 'function') {
+            return toDOM()?.parentNode;
         } else {
-            return widgetType.toDOM?.parentNode;
+            return toDOM.parentNode;
         }
     }
-
-
 
     /**
      * Checks if a DOM node is locked (protected from modification).
@@ -589,6 +600,8 @@ export class ViewTreeUpdater {
                          parentDesc: ViewDesc): { index: number, matched: Map<ViewDesc, number>, matches: ReadonlyArray<ViewDesc>; } {
         let curDesc: ViewDesc = parentDesc;
         let descI: number = curDesc.children.length;
+        // Indexes of the mark descs we descended into, to avoid repeated indexOf searches
+        const stack: Array<number> = [];
         let fI: number = fragment.childCount;
         const matched = new Map<ViewDesc, number>();
         const matches: Array<ViewDesc> = [];
@@ -603,6 +616,7 @@ export class ViewTreeUpdater {
                     const next: ViewDesc = curDesc.children[descI - 1];
                     if (next?.getType() === ViewDescType.MARK) {
                         // Descend into mark desc to find actual node desc
+                        stack.push(descI - 1);
                         curDesc = next;
                         descI = next.children.length;
                     } else {
@@ -615,8 +629,7 @@ export class ViewTreeUpdater {
                     break outer;
                 } else {
                     // Pop back up to parent
-                    // FIXME: This could be more efficient
-                    descI = curDesc.parent.children.indexOf(curDesc);
+                    descI = stack.pop();
                     curDesc = curDesc.parent;
                 }
             }

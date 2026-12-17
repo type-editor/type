@@ -1,7 +1,8 @@
-import type {Mappable, MapResult, StepJSON} from '@type-editor/editor-types';
+import type {Mappable, StepJSON} from '@type-editor/editor-types';
 import {type Fragment, type Mark, type PmNode, type ResolvedPos, type Schema, Slice} from '@type-editor/model';
 
-import {MarkStepFactory} from './MarkStepFactory';
+import {type MarkRangeStep, MarkSetStep} from './MarkSetStep';
+import {pushMarkStep} from './MarkStepFactory';
 import {Step} from './Step';
 import {StepResult} from './StepResult';
 
@@ -121,8 +122,14 @@ export class RemoveMarkStep extends Step {
      *
      * @returns An AddMarkStep that undoes this step by adding the mark back.
      */
-    invert(): Step {
-        return MarkStepFactory.createAddMarkStep(this._from, this._to, this._mark);
+    invert(doc: PmNode): Step {
+        const steps: Array<MarkRangeStep> = [];
+        doc.nodesBetween(this._from, this._to, (node: PmNode, pos: number): void => {
+            if (node.isInline && node.isAtom && this._mark.isInSet(node.marks)) {
+                pushMarkStep('add', Math.max(this._from, pos), Math.min(this._to, pos + node.nodeSize), this._mark, steps);
+            }
+        });
+        return steps.length === 1 ? steps[0] : new MarkSetStep(steps);
     }
 
     /**
@@ -136,13 +143,13 @@ export class RemoveMarkStep extends Step {
      * @returns A new RemoveMarkStep with mapped positions, or null if the range was deleted or became invalid.
      */
     map(mapping: Mappable): Step | null {
-        const from: MapResult = mapping.mapResult(this._from, 1);
-        const to: MapResult = mapping.mapResult(this._to, -1);
+        const from: number = mapping.map(this._from, 1);
+        const to: number = mapping.map(this._to, -1);
 
-        if ((from.deleted && to.deleted) || from.pos >= to.pos) {
+        if (from >= to) {
             return null;
         }
-        return new RemoveMarkStep(from.pos, to.pos, this._mark);
+        return new RemoveMarkStep(from, to, this._mark);
     }
 
     /**

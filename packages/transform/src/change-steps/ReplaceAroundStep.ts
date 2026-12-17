@@ -164,7 +164,8 @@ export class ReplaceAroundStep extends AbstractReplaceStep {
 
         if ((from.deletedAcross && to.deletedAcross)
             || gapFrom < from.pos
-            || gapTo > to.pos) {
+            || gapTo > to.pos
+            || gapFrom > gapTo) {
             return null;
         }
         return new ReplaceAroundStep(from.pos, to.pos, gapFrom, gapTo, this.slice, this.insert, this.structure);

@@ -1,9 +1,11 @@
 import {isFalse} from '@type-editor/commons';
-import {Mark, type Node, type TextNode} from '@type-editor/model';
+import {Mark, type Node} from '@type-editor/model';
 
 import type {MarkdownSerializerOptions} from '../types/MarkdownSerializerOptions';
 import type {MarkSerializerFunc, MarkSerializerSpec} from '../types/MarkSerializerSpec';
 import type {NodeSerializerFunc} from '../types/NodeSerializerFunc';
+import {type InlineContext, Markup} from './inline/Markup';
+import {processInline} from './inline/process-inline';
 
 /**
  * This is an object used to track state and expose
@@ -20,7 +22,6 @@ export class MarkdownSerializerState {
     private static readonly START_OF_LINE_NUMBER_REGEX = /^(\s*\d+)\.\s/;
 
     private delim = '';
-    private atBlockStart = false;
     private inTightList = false;
     private readonly nodes: Record<string, NodeSerializerFunc>;
     private readonly marks: Record<string, MarkSerializerSpec>;
@@ -29,6 +30,8 @@ export class MarkdownSerializerState {
     private _out = '';
     private _closed: Node | null = null;
     private _inAutolink: boolean | undefined = undefined;
+    /** Inline content is accumulated here so that mark delimiters can be fixed up afterwards. */
+    private inlineContext: InlineContext | null = null;
 
     /**
      * Create a new serializer state for tracking the markdown serialization process.
@@ -82,9 +85,7 @@ export class MarkdownSerializerState {
      */
     public flushClose(size = 2): void {
         if (this._closed) {
-            if (!this.atBlank()) {
-                this._out += '\n';
-            }
+            this.ensureNewLine();
 
             if (size > 1) {
                 let delimMin: string = this.delim;
@@ -94,7 +95,7 @@ export class MarkdownSerializerState {
                 }
 
                 for (let i = 1; i < size; i++) {
-                    this._out += delimMin + '\n';
+                    this.append(delimMin + '\n');
                 }
             }
             this._closed = null;
@@ -130,7 +131,7 @@ export class MarkdownSerializerState {
      * @returns True if the output is empty or ends with a newline
      */
     public atBlank(): boolean {
-        return /(^|\n)$/.test(this._out);
+        return this._out.length === 0 || this._out.charCodeAt(this._out.length - 1) === 10;
     }
 
     /**
@@ -138,7 +139,7 @@ export class MarkdownSerializerState {
      */
     public ensureNewLine(): void {
         if (!this.atBlank()) {
-            this._out += '\n';
+            this.append('\n');
         }
     }
 
@@ -150,13 +151,15 @@ export class MarkdownSerializerState {
      * @param content - Optional content to add to the output (unescaped)
      */
     public write(content?: string): void {
-        this.flushClose();
-        if (this.delim && this.atBlank()) {
-            this._out += this.delim;
+        if (!this.inlineContext) {
+            this.flushClose();
+            if (this.delim && this.atBlank()) {
+                this.append(this.delim);
+            }
         }
 
         if (content) {
-            this._out += content;
+            this.append(content);
         }
     }
 
@@ -177,19 +180,18 @@ export class MarkdownSerializerState {
      * @param escape - Whether to escape special Markdown characters (default: true)
      */
     public text(text: string, escape = true): void {
-        const lines: Array<string> = text.split('\n');
+        const inline: InlineContext | null = this.inlineContext;
+        if (inline) {
+            inline.text += escape ? this.esc(text, inline.start && !inline.text) : text;
+            return;
+        }
 
+        const lines: Array<string> = text.split('\n');
         for (let i = 0; i < lines.length; i++) {
             this.write();
-
-            // Escape exclamation marks before links
-            if (!escape && lines[i].startsWith('[') && /(^|[^\\])!$/.test(this._out)) {
-                this._out = this._out.slice(0, this._out.length - 1) + '\\!';
-            }
-
-            this._out += escape ? this.esc(lines[i], this.atBlockStart) : lines[i];
+            this.append(escape ? this.esc(lines[i], false) : lines[i]);
             if (i !== lines.length - 1) {
-                this._out += '\n';
+                this.append('\n');
             }
         }
     }
@@ -212,11 +214,16 @@ export class MarkdownSerializerState {
      * @param fromBlockStart - Whether rendering starts from the beginning of a block
      */
     public renderInline(parent: Node, fromBlockStart = true): void {
-        this.atBlockStart = fromBlockStart;
-        const active: Array<Mark> = [];
-        let trailing = '';
+        if (!parent.childCount) return;
+        const ownInline = !this.inlineContext;
+        if (ownInline) {
+            this.inlineContext = {text: '', markup: [], start: fromBlockStart};
+        }
 
-        const progress = (node: Node | null, _offset: number, index: number): void => {
+        const active: Array<Mark> = [];
+
+        for (let index = 0; ; index++) {
+            const node: Node | null = index < parent.childCount ? parent.child(index) : null;
             let marks: ReadonlyArray<Mark> = node ? node.marks : [];
 
             // Remove marks from `hard_break` that are the last node inside
@@ -232,62 +239,11 @@ export class MarkdownSerializerState {
                 });
             }
 
-            // Carry over trailing whitespace from previous node
-            let leading: string = trailing;
-            trailing = '';
-
-            // If whitespace has to be expelled from the node, adjust
-            // leading and trailing accordingly.
-            // This is necessary for marks like emphasis that don't allow leading/trailing spaces
-            // inside the mark syntax (CommonMark spec requirement)
-            if (node
-                && node.isText
-                && marks.some((mark: Mark): boolean => {
-                    const info: MarkSerializerSpec = this.getMark(mark.type.name);
-                    return info && info.expelEnclosingWhitespace && !mark.isInSet(active);
-                })) {
-                // Extract leading whitespaces
-                // For example, with input "  hello world":
-                // lead = "  " (two spaces)
-                // rest = "hello world"
-                const [_, lead, rest] = /^(\s*)(.*)$/m.exec(node.text);
-                if (lead) {
-                    leading += lead;
-                    node = rest ? (node as TextNode).withText(rest) : null;
-                    if (!node) {
-                        marks = active;
-                    }
-                }
-            }
-
-            if (node
-                && node.isText
-                && marks.some((mark: Mark): boolean => {
-                    const info: MarkSerializerSpec = this.getMark(mark.type.name);
-                    return info
-                        && info.expelEnclosingWhitespace
-                        && (index === parent.childCount - 1 || !this.markContinuesAfter(parent, index, mark));
-                })) {
-                // Extract trailing whitespaces
-                // For example, with input "hello world  ":
-                // trail = "  " (two spaces)
-                // rest = "hello world"
-                const [_, rest, trail] = /^(.*?)(\s*)$/m.exec(node.text);
-                if (trail) {
-                    trailing = trail;
-                    node = rest ? (node as TextNode).withText(rest) : null;
-                    if (!node) {
-                        marks = active;
-                    }
-                }
-            }
-
             // Get the innermost mark and check if it disables escaping (e.g., code marks)
             const inner: Mark | null = marks.length ? marks[marks.length - 1] : null;
             const noEsc: boolean = inner && isFalse(this.getMark(inner.type.name).escape);
             // Don't include non-escaping marks in the normal mark processing
             const len: number = marks.length - (noEsc ? 1 : 0);
-
 
             // Try to reorder 'mixable' marks, such as em and strong, which
             // in Markdown may be opened and closed in different order, so
@@ -302,7 +258,7 @@ export class MarkdownSerializerState {
                 }
 
                 // Look for this mark in the active set
-                for (let j = 0; j < active.length; j++) {
+                for (let j = 0; j < Math.min(len, active.length); j++) {
                     const other: Mark = active[j];
                     if (!this.getMark(other.type.name).mixable) {
                         break;
@@ -329,50 +285,37 @@ export class MarkdownSerializerState {
 
             // Close the marks that need to be closed (pop from the end)
             while (keep < active.length) {
-                this.text(this.markString(active.pop(), false, parent, index), false);
+                const next: Mark = active.pop();
+                this.marker(this.markString(next, false, parent, index), false,
+                    this.getMark(next.type.name)?.expelEnclosingWhitespace);
             }
 
-            // Output any previously expelled trailing whitespace outside the marks
-            if (leading) {
-                this.text(leading);
+            if (!node) {
+                break;
             }
 
             // Open the marks that need to be opened (push to the end)
-            if (node) {
-                while (active.length < len) {
-                    const add: Mark = marks[active.length];
-                    active.push(add);
-                    this.text(this.markString(add, true, parent, index), false);
-                    this.atBlockStart = false;
-                }
-
-                // Render the node. Special case code marks, since their content
-                // may not be escaped. Handle code marks separately to avoid escaping
-                // their content.
-                if (noEsc && node.isText) {
-                    const markString: string = this.markString(inner, true, parent, index);
-                    const nexMarkString: string = this.markString(inner, false, parent, index + 1);
-                    this.text(markString + node.text + nexMarkString, false);
-                } else {
-                    this.render(node, parent, index);
-                }
-                this.atBlockStart = false;
+            while (active.length < len) {
+                const add: Mark = marks[active.length];
+                active.push(add);
+                this.marker(this.markString(add, true, parent, index), true,
+                    this.getMark(add.type.name)?.expelEnclosingWhitespace);
             }
 
-            // After the first non-empty text node is rendered, the end of output
-            // is no longer at block start.
-            //
-            // FIXME: If a non-text node writes something to the output for this
-            // block, the end of output is also no longer at block start. But how
-            // can we detect that?
-            if (node?.isText && node.nodeSize > 0) {
-                this.atBlockStart = false;
+            // Render the node. Special case code marks, since their content
+            // may not be escaped.
+            if (noEsc && node.isText) {
+                this.text(this.markString(inner, true, parent, index)
+                    + node.text
+                    + this.markString(inner, false, parent, index + 1), false);
+            } else {
+                this.render(node, parent, index);
             }
-        };
+        }
 
-        parent.forEach(progress);
-        progress(null, 0, parent.childCount);
-        this.atBlockStart = false;
+        if (ownInline) {
+            this.endInline();
+        }
     }
 
     /**
@@ -507,35 +450,35 @@ export class MarkdownSerializerState {
     }
 
     /**
-     * Check if a mark effectively continues after the node at the given index.
-     * This accounts for hard breaks that will have their marks stripped when they
-     * are at the end of a marked section.
-     *
-     * @param parent - The parent node
-     * @param index - The index of the current node
-     * @param mark - The mark to check
-     * @returns True if the mark continues on the next node after accounting for hard break mark stripping
+     * Append text to the inline buffer if one is active, otherwise to the output.
      */
-    private markContinuesAfter(parent: Node, index: number, mark: Mark): boolean {
-        const next: Node = parent.child(index + 1);
-
-        // If the mark is not on the next node, it doesn't continue
-        if (!mark.isInSet(next.marks)) {
-            return false;
+    private append(text: string): void {
+        if (!text) {
+            return;
         }
-
-        // If the next node is a hard break, check if its marks would be stripped
-        if (next.type.name === this.options.hardBreakNodeName) {
-            // Hard break marks are stripped if it's the last child
-            if (index + 2 === parent.childCount) {
-                return false;
-            }
-            // Or if the mark doesn't continue past the hard break to a non-whitespace text
-            const afterHardBreak: Node = parent.child(index + 2);
-            return mark.isInSet(afterHardBreak.marks) && (!afterHardBreak.isText || /\S/.test(afterHardBreak.text));
+        if (this.inlineContext) {
+            this.inlineContext.text += text;
+        } else {
+            this._out += text;
         }
+    }
 
-        return true;
+    /**
+     * Record a mark delimiter in the inline buffer.
+     */
+    private marker(text: string, opening: boolean, emphasis: boolean): void {
+        const inline: InlineContext = this.inlineContext;
+        inline.markup.push(new Markup(inline.text.length, inline.text.length + text.length, opening, emphasis));
+        inline.text += text;
+    }
+
+    /**
+     * Finish the buffered inline content and write it to the output.
+     */
+    private endInline(): void {
+        const inline: InlineContext = this.inlineContext;
+        this.inlineContext = null;
+        this.text(processInline(inline), false);
     }
 
     /**

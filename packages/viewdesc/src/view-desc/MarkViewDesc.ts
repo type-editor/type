@@ -33,7 +33,7 @@ export class MarkViewDesc extends ViewDesc {
      */
     constructor(parent: ViewDesc,
                 mark: Mark,
-                dom: Node,
+                dom: HTMLElement,
                 contentDOM: HTMLElement,
                 spec: MarkView) {
         super(parent, [], dom, contentDOM);
@@ -56,7 +56,7 @@ export class MarkViewDesc extends ViewDesc {
         let spec: { dom: HTMLElement, contentDOM?: HTMLElement; } | undefined;
 
         if (custom && typeof custom === 'function') {
-            spec = custom(mark, view, inline) as { dom: HTMLElement, contentDOM?: HTMLElement; };
+            spec = custom(mark, view, inline);
         }
 
     if (!spec?.dom) {

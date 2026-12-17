@@ -1,8 +1,7 @@
 import {browser} from '@type-editor/commons';
 import type {PmEditorView} from '@type-editor/editor-types';
 
-import {BACKSPACE_KEY_CODE} from '../key-codes';
-import {keyEvent} from '../util/key-event';
+import {dispatchKey} from '../util/dispatch-key';
 
 // Delay before retrying backspace on Android (ms)
 const ANDROID_BACKSPACE_RETRY_DELAY = 50;
@@ -34,7 +33,7 @@ export function beforeInputHandler(view: PmEditorView, event: InputEvent): boole
             view.focus();
 
             // Try to handle backspace through the normal key handler
-            if (view.someProp('handleKeyDown', callbackFunc => callbackFunc(view, keyEvent(BACKSPACE_KEY_CODE, 'Backspace')))) {
+            if (dispatchKey(view, 'Backspace')) {
                 return true;
             }
 

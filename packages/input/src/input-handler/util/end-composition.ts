@@ -30,11 +30,14 @@ export function endComposition(view: PmEditorView, restarting = false): boolean 
         if (domSelection && !domSelection.eq(currentStateSelection)) {
             view.dispatch(view.state.transaction.setSelection(domSelection));
         }
-            // If we have a mark cursor or are restarting in a non-inline context,
+        // If we have a mark cursor or are restarting in a non-inline context,
         // delete any composed content (it will be re-composed with proper marks)
-        else if ((view.markCursor || restarting)
-            && !currentStateSelection.$from.node(currentStateSelection.$from.sharedDepth(currentStateSelection.to)).inlineContent) {
-
+        else if (
+            (view.markCursor || restarting) &&
+            !currentStateSelection.$from.node(
+                currentStateSelection.$from.sharedDepth(currentStateSelection.to)
+            ).inlineContent
+        ) {
             view.dispatch(view.state.transaction.deleteSelection());
         }
         // Otherwise just re-render with current state

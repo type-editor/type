@@ -11,13 +11,17 @@ export interface PmInputState {
     lastKeyCode: number | null;
     lastKey: string | null;
     lastKeyCodeTime: number;
-    lastClick: { time: number; x: number; y: number; type: string; button: number };
+    lastKeyDispatched: boolean;
     lastSelectionOrigin: string | null;
     lastSelectionTime: number;
     lastIOSEnter: number;
     lastIOSEnterFallbackTimeout: number;
     lastFocus: number;
     lastTouch: number;
+    /** Details of the touch that may turn out to be a tap */
+    activeTouch: { start: number; left: number; top: number } | null;
+    /** Set while a selection change originating from mouse handling is dispatched */
+    mouseSelecting: { affinity: -1 | 0 | 1; pos: number } | null;
     lastChromeDelete: number;
     composing: boolean;
     compositionNode: Text | null;

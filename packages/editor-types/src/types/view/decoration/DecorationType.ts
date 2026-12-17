@@ -2,6 +2,7 @@ import type {PmNode} from '@type-editor/model';
 
 import type {Mappable} from '../../transform';
 import type {DecorationSpec} from './DecorationSpec';
+import type {FragmentCursor} from './FragmentCursor';
 import type {PmDecoration} from './PmDecoration';
 
 /**
@@ -27,9 +28,10 @@ export interface DecorationType {
      * Validates that this decoration is still valid for the given node.
      * @param node - The node to validate against.
      * @param span - The decoration to validate.
+     * @param cursor - Forward-only cursor over the node's children; decorations must be validated in ascending position order.
      * @returns True if the decoration is valid, false otherwise.
      */
-    valid(node: PmNode, span: PmDecoration): boolean;
+    valid(node: PmNode, span: PmDecoration, cursor: FragmentCursor): boolean;
 
     /**
      * Checks if this decoration type is equal to another.

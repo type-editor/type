@@ -55,7 +55,7 @@ export function removeMark(transform: TransformDocument,
     let nodeCounter = 0;
 
     transform.doc.nodesBetween(from, to, (node: PmNode, pos: number): undefined => {
-        if (!node.isInline) {
+        if (!node.isInline || !node.isAtom) {
             return;
         }
 

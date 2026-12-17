@@ -1,5 +1,5 @@
-import {type Attrs, Mark, type MarkType, type Node, type NodeType, type Schema, type TextNode} from '@type-editor/model';
-import type Token from 'markdown-it/lib/token.mjs';
+import {type Attrs, Mark, type MarkType, type Node, type NodeType, type Schema} from '@type-editor/model';
+import type {Token} from 'markdown-it';
 
 import type {StackElement} from '../types/StackElement';
 import type {TokenHandler} from '../types/TokenHandler';
@@ -199,7 +199,7 @@ export class MarkdownParseState {
         // Check if both nodes are text nodes with identical mark sets
         if (a.isText && b.isText && Mark.sameSet(a.marks, b.marks)) {
             // Combine the text content into a single node to optimize the document structure
-            return (a as TextNode).withText(a.text + b.text);
+            return a.type.schema.text((a.text ?? '') + (b.text ?? ''), a.marks);
         }
         return undefined;
     }

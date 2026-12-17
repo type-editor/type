@@ -65,7 +65,9 @@ function collectAllMatches(state: PmEditorState,
         if (!match) {
             break;
         }
-        matches.push(match);
+        if (match.to > currentPos || !matches.length) {
+            matches.push(match);
+        }
         // Prevent infinite loop on zero-width matches
         currentPos = match.to > currentPos ? match.to : currentPos + 1;
     }

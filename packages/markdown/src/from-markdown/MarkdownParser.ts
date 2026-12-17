@@ -1,6 +1,5 @@
 import {type Attrs, type MarkType, type Node, type NodeType, type Schema} from '@type-editor/model';
-import MarkdownIt from 'markdown-it';
-import type Token from 'markdown-it/lib/token.mjs';
+import MarkdownIt, {type Env, type Token} from 'markdown-it';
 
 import type {ParseSpec} from '../types/ParseSpec';
 import type {TokenHandler} from '../types/TokenHandler';
@@ -16,7 +15,7 @@ import {MarkdownParseState} from './MarkdownParseState';
 export class MarkdownParser {
 
     protected readonly schema: Schema;
-    protected readonly tokenizer: MarkdownIt;
+    protected readonly tokenizer: InstanceType<typeof MarkdownIt>;
     protected readonly tokens: Record<string, ParseSpec>;
     private readonly tokenHandlers: Record<string, TokenHandler>;
 
@@ -34,7 +33,7 @@ export class MarkdownParser {
      * Can be useful to copy and modify to base other parsers on.
      */
     constructor(schema: Schema,
-                tokenizer: MarkdownIt,
+                tokenizer: InstanceType<typeof MarkdownIt>,
                 tokens: Record<string, ParseSpec>) {
         this.schema = schema;
         this.tokenizer = tokenizer;
@@ -56,7 +55,7 @@ export class MarkdownParser {
      * @param markdownEnv - Optional environment object passed to the markdown-it parser.
      * @returns The parsed ProseMirror document node.
      */
-    public parse(text: string, markdownEnv: object = {}): Node {
+    public parse(text: string, markdownEnv: Env = {}): Node {
         const state = new MarkdownParseState(this.schema, this.tokenHandlers);
         let doc: Node;
         // Parse markdown text into tokens and process them

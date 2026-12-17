@@ -1,6 +1,8 @@
 import {describe, expect, it} from 'vitest';
 import {AddMarkStep} from "@src/change-steps/AddMarkStep";
 import {RemoveMarkStep} from "@src/change-steps/RemoveMarkStep";
+import {Step} from "@src/change-steps/Step";
+import "@src/change-steps/MarkSetStep";
 import {AddNodeMarkStep} from "@src/change-steps/AddNodeMarkStep";
 import {RemoveNodeMarkStep} from "@src/change-steps/RemoveNodeMarkStep";
 import {schema} from '@type-editor/test-builder';
@@ -72,10 +74,11 @@ describe('Mark Steps', () => {
         it('should invert to RemoveMarkStep', () => {
 
             const mark = schema.marks.strong.create();
+            const doc = schema.nodes.doc.create(null, [
+                schema.nodes.paragraph.create(null, [schema.text('hello world')])
+            ]);
             const step = new AddMarkStep(1, 6, mark);
-            const inverted = step.invert();
-
-            expect(inverted).toBeInstanceOf(RemoveMarkStep);
+            const inverted = step.invert(doc);
             expect((inverted as RemoveMarkStep).mark).toBe(mark);
         });
 
@@ -255,7 +258,7 @@ describe('Mark Steps', () => {
             ]);
 
             const step = new RemoveMarkStep(1, 6, mark);
-            const inverted = step.invert();
+            const inverted = step.invert(doc);
 
             expect(inverted).toBeInstanceOf(AddMarkStep);
             // Verify the inverted step has the same mark via JSON
@@ -571,7 +574,7 @@ describe('Mark Steps', () => {
             const result1 = step.apply(doc);
             expect(result1.failed).toBeNull();
 
-            const inverted = step.invert();
+            const inverted = step.invert(doc);
             const result2 = inverted.apply(result1.doc!);
             expect(result2.failed).toBeNull();
 
@@ -593,7 +596,7 @@ describe('Mark Steps', () => {
             const result1 = step.apply(doc);
             expect(result1.failed).toBeNull();
 
-            const inverted = step.invert();
+            const inverted = step.invert(doc);
             const result2 = inverted.apply(result1.doc!);
             expect(result2.failed).toBeNull();
 
@@ -605,5 +608,32 @@ describe('Mark Steps', () => {
 
 
     });
-});
 
+    describe('Doc-aware invert', () => {
+        it('only removes the mark where AddMarkStep actually added it', () => {
+            const strong = schema.marks.strong.create();
+            const doc = schema.nodes.doc.create(null, [
+                schema.nodes.paragraph.create(null, [
+                    schema.text('ab', [strong]), schema.text('cd')
+                ])
+            ]);
+            const step = new AddMarkStep(1, 5, strong);
+            const applied = step.apply(doc).doc!;
+            const restored = step.invert(doc).apply(applied).doc!;
+            expect(restored.eq(doc)).toBe(true);
+        });
+
+        it('round-trips through JSON as markSet', () => {
+            const strong = schema.marks.strong.create();
+            const doc = schema.nodes.doc.create(null, [
+                schema.nodes.paragraph.create(null, [
+                    schema.text('ab', [strong]), schema.text('cd'), schema.text('ef', [strong])
+                ])
+            ]);
+            const inverted = new RemoveMarkStep(1, 7, strong).invert(doc);
+            const json = inverted.toJSON();
+            expect(json.stepType).toBe('markSet');
+            expect(Step.fromJSON(schema, json).toJSON()).toEqual(json);
+        });
+    });
+});

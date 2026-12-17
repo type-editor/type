@@ -3,20 +3,24 @@ import {type Attrs, Fragment, type Node, type NodeType, type ResolvedPos, Slice}
 import {Selection} from '@type-editor/state';
 import {canSplit} from '@type-editor/transform';
 
+import {isListItemType} from './is-list-item-type';
+
 /**
  * Build a command that splits a list item at the current selection position.
  *
  * This command handles two scenarios:
  * 1. Regular list item split: Splits the list item at the cursor position,
  *    creating a new list item below with the content after the cursor.
+ *    The new item gets the same type as the item that was split.
  * 2. Empty nested list item: When pressing enter in an empty nested list item,
  *    it lifts the item out of the nested list structure.
  *
- * @param itemType - The node type of the list item to split
+ * @param itemType - The node type of the list item to split, or an array of
+ *                   types when several node types act as list items
  * @param itemAttrs - Optional attributes to apply to the newly created list item
  * @returns A command function that can be dispatched to the editor state
  */
-export function splitListItem(itemType: NodeType, itemAttrs?: Attrs): Command {
+export function splitListItem(itemType: NodeType | ReadonlyArray<NodeType>, itemAttrs?: Attrs): Command {
     return (state: PmEditorState, dispatch?: DispatchFunction): boolean => {
         const {$from, $to, node} = state.selection;
 
@@ -27,7 +31,7 @@ export function splitListItem(itemType: NodeType, itemAttrs?: Attrs): Command {
         // Handle empty nested list item
         if (isInEmptyNestedListItem($from, itemType)) {
             if (dispatch) {
-                splitNestedEmptyListItem(state, dispatch, $from, itemType);
+                splitNestedEmptyListItem(state, dispatch, $from);
             }
             return true;
         }
@@ -41,7 +45,7 @@ export function splitListItem(itemType: NodeType, itemAttrs?: Attrs): Command {
         // Handle regular list item split
         const transaction: PmTransaction = state.transaction.delete($from.pos, $to.pos);
         const types = itemAttrs
-            ? [{type: itemType, attrs: itemAttrs}, null]
+            ? [{type: $from.node(-1).type, attrs: itemAttrs}, null]
             : undefined;
 
         if (!canSplit(transaction.doc, $from.pos, 2, types)) {
@@ -75,13 +79,13 @@ export function splitListItem(itemType: NodeType, itemAttrs?: Attrs): Command {
 function canSplitListItem($from: ResolvedPos,
                           $to: ResolvedPos,
                           node: Node | null,
-                          itemType: NodeType): boolean {
+                          itemType: NodeType | ReadonlyArray<NodeType>): boolean {
     if (node?.isBlock || $from.depth < 2 || !$from.sameParent($to)) {
         return false;
     }
 
     const grandParent: Node = $from.node(-1);
-    return grandParent.type === itemType;
+    return isListItemType(itemType, grandParent.type);
 }
 
 /**
@@ -100,7 +104,7 @@ function canSplitListItem($from: ResolvedPos,
  * @param itemType - The node type of the list item
  * @returns True if the cursor is in an empty nested list item that should be lifted, false otherwise
  */
-function isInEmptyNestedListItem($from: ResolvedPos, itemType: NodeType): boolean {
+function isInEmptyNestedListItem($from: ResolvedPos, itemType: NodeType | ReadonlyArray<NodeType>): boolean {
     const isEmptyBlock: boolean =
         $from.parent.content.size === 0
         && $from.node(-1).childCount === $from.indexAfter(-1);
@@ -110,7 +114,7 @@ function isInEmptyNestedListItem($from: ResolvedPos, itemType: NodeType): boolea
     }
 
     return $from.depth >= 3
-        && $from.node(-3).type === itemType
+        && isListItemType(itemType, $from.node(-3).type)
         && $from.index(-2) === $from.node(-2).childCount - 1;
 }
 
@@ -146,12 +150,10 @@ function isInEmptyTopLevelListItem($from: ResolvedPos): boolean {
  * @param state - The current editor state
  * @param dispatch - Function to dispatch the transaction to apply changes
  * @param $from - The resolved position at the cursor location
- * @param itemType - The node type of the list item to create
  */
 function splitNestedEmptyListItem(state: PmEditorState,
                                   dispatch: DispatchFunction,
-                                  $from: ResolvedPos,
-                                  itemType: NodeType): void {
+                                  $from: ResolvedPos): void {
     let wrap: Fragment = Fragment.empty;
     const depthBefore: number = calculateDepthBefore($from);
 
@@ -164,7 +166,7 @@ function splitNestedEmptyListItem(state: PmEditorState,
     const depthAfter: number = calculateDepthAfter($from);
 
     // Add a second list item with an empty default start node
-    wrap = wrap.append(Fragment.from(itemType.createAndFill()));
+    wrap = wrap.append(Fragment.from($from.node(-3).type.createAndFill()));
     const start: number = $from.before($from.depth - (depthBefore - 1));
     const transaction: PmTransaction = state.transaction.replace(
         start,

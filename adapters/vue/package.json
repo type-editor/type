@@ -1,7 +1,7 @@
 {
     "name": "@type-editor/adapter-vue",
     "description": "Type editor Vue adapter",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "license": "MIT",
     "homepage": "https://type-editor.io",
     "maintainers": [
@@ -39,8 +39,8 @@
         "@type-editor/dom-util": "workspace:^",
         "@type-editor/model": "workspace:^",
         "@type-editor/transform": "workspace:^",
-        "nanoid": "^5.1.6",
-        "vue": "^3.0.0"
+        "nanoid": "catalog:",
+        "vue": "catalog:"
     },
     "peerDevDependencies": {
         "@type-editor/editor-types": "workspace:^"
@@ -59,9 +59,9 @@
         "@type-editor/model": "workspace:^",
         "@type-editor/transform": "workspace:^",
         "@type-editor/test-builder": "workspace:^",
-        "@vitejs/plugin-vue": "^6.0.3",
-        "nanoid": "^5.1.6",
-        "vue": "^3.5.26"
+        "@vitejs/plugin-vue": "catalog:",
+        "nanoid": "catalog:",
+        "vue": "catalog:"
     },
     "scripts": {
         "build": "vite build",

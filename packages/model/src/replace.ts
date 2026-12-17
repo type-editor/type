@@ -2,7 +2,7 @@ import {Fragment} from './elements/Fragment';
 import type {Node as PmNode} from './elements/Node';
 import type {ResolvedPos} from './elements/ResolvedPos';
 import type {Slice} from './elements/Slice';
-import type {TextNode} from './elements/TextNode';
+import {TextNode} from './elements/TextNode';
 
 
 /**
@@ -132,8 +132,14 @@ function addNode(child: PmNode, target: Array<PmNode>): void {
     const lastNode: PmNode | undefined = target[lastIndex];
 
     // Merge adjacent text nodes with same markup
-    if (lastIndex >= 0 && child.isText && lastNode && child.sameMarkup(lastNode)) {
-        target[lastIndex] = (child as TextNode).withText(lastNode.text + child.text);
+    if (
+        lastIndex >= 0 &&
+        lastNode &&
+        TextNode.isTextNode(child) &&
+        TextNode.isTextNode(lastNode) &&
+        child.sameMarkup(lastNode)
+    ) {
+        target[lastIndex] = child.withText(lastNode.text + child.text);
     } else {
         target.push(child);
     }
@@ -198,10 +204,14 @@ function addRange($start: ResolvedPos | null,
  * @param node The node to copy.
  * @param content The new content for the node.
  * @returns A new node with the given content.
- * @throws {Error} If the content doesn't match the node's content constraints.
+ * @throws {ReplaceError} If the content doesn't match the node's content constraints.
  */
 function close(node: PmNode, content: Fragment): PmNode {
-    node.type.checkContent(content);
+    if (!node.type.validContent(content)) {
+        throw new ReplaceError(
+            `Invalid content for node ${node.type.name}`
+        );
+    }
     return node.copy(content);
 }
 

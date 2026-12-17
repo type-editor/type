@@ -23,7 +23,7 @@ export function replaceNewlines(transform: TransformDocument,
 
     node.forEach((child: PmNode, offset: number): void => {
         if (child.isText) {
-            const newline = /\r?\n|\r/g;
+            const newline = /[\r\n]/g;
             let newLineMatch: RegExpExecArray | null;
 
             while ((newLineMatch = newline.exec(child.text)) !== null) {

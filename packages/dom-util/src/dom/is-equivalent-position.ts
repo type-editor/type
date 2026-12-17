@@ -1,7 +1,7 @@
 import {ELEMENT_NODE} from '@type-editor/commons';
 
 import {domIndex} from './dom-index';
-import {hasBlockDesc} from './has-block-desc';
+import {hasNodeDesc} from './has-node-desc';
 import {nodeSize} from './node-size';
 
 // Direction constants for DOM traversal
@@ -26,6 +26,8 @@ const ATOMIC_ELEMENTS = /^(img|br|input|textarea|hr)$/i;
  * @param off - The offset within the starting node
  * @param targetNode - The target DOM node to compare against
  * @param targetOff - The offset within the target node
+ * @param ignoreSep - When true, atomic/non-editable `img` elements without a `src`
+ *                    (separator hack images) don't block the scan
  * @returns True if the positions are equivalent, false otherwise
  *
  * @example
@@ -39,7 +41,8 @@ const ATOMIC_ELEMENTS = /^(img|br|input|textarea|hr)$/i;
 export function isEquivalentPosition(node: Node,
                                      off: number,
                                      targetNode: Node,
-                                     targetOff: number): boolean {
+                                     targetOff: number,
+                                     ignoreSep = false): boolean {
     // Fast path: if same node and offset, positions are equivalent
     if (node === targetNode && off === targetOff) {
         return true;
@@ -51,8 +54,8 @@ export function isEquivalentPosition(node: Node,
     }
 
     // Scan in both directions to find equivalent positions
-    return scanFor(node, off, targetNode, targetOff, DIRECTION_BACKWARD)
-        || scanFor(node, off, targetNode, targetOff, DIRECTION_FORWARD);
+    return scanFor(node, off, targetNode, targetOff, DIRECTION_BACKWARD, ignoreSep)
+        || scanFor(node, off, targetNode, targetOff, DIRECTION_FORWARD, ignoreSep);
 }
 
 /**
@@ -67,13 +70,15 @@ export function isEquivalentPosition(node: Node,
  * @param targetNode - The target DOM node to find
  * @param targetOffset - The offset within the target node
  * @param direction - The direction to scan: -1 for backward, 1 for forward
+ * @param ignoreSep - Whether `img` separator nodes without a `src` are traversable
  * @returns True if the target position is found, false otherwise
  */
 function scanFor(node: Node,
                  offset: number,
                  targetNode: Node,
                  targetOffset: number,
-                 direction: number): boolean {
+                 direction: number,
+                 ignoreSep: boolean): boolean {
     const isBackward = direction < 0;
 
     for (; ;) {
@@ -89,9 +94,9 @@ function scanFor(node: Node,
 
             // Stop if we've reached a boundary that prevents traversal
             if (parent?.nodeType !== ELEMENT_NODE
-                || hasBlockDesc(node)
-                || ATOMIC_ELEMENTS.test(node.nodeName)
-                || (node as HTMLElement).contentEditable === 'false') {
+                || (node.nodeType === ELEMENT_NODE && hasNodeDesc(node))
+                || ((ATOMIC_ELEMENTS.test(node.nodeName) || (node as HTMLElement).contentEditable === 'false')
+                    && (!ignoreSep || node.nodeName !== 'IMG' || !!(node as HTMLImageElement).src))) {
                 return false;
             }
 
@@ -113,6 +118,11 @@ function scanFor(node: Node,
                 } else {
                     return false;
                 }
+            } else if ((child.nodeType === ELEMENT_NODE && hasNodeDesc(child))
+                || (ATOMIC_ELEMENTS.test(child.nodeName)
+                    && (!ignoreSep || child.nodeName !== 'IMG' || !!(child as HTMLImageElement).src))) {
+                // Don't scan into a node view or atomic element
+                return false;
             } else {
                 node = child;
                 offset = isBackward ? nodeSize(node) : 0;

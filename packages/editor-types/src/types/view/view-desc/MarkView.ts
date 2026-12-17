@@ -13,7 +13,7 @@ export interface MarkView {
     /**
      * The outer DOM node that represents the document node.
      */
-    dom: Node;
+    dom: HTMLElement;
 
     /**
      * The DOM node that should hold the mark's content. When this is not

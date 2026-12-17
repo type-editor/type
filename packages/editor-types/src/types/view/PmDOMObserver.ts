@@ -14,8 +14,10 @@ export interface PmDOMObserver {
 
     /**
      * Cancels any pending flush and immediately processes all mutations.
+     *
+     * @param always - If true, flush even when no flush was scheduled.
      */
-    forceFlush(): void;
+    forceFlush(always?: boolean): void;
 
     /**
      * Starts observing DOM and selection changes.
@@ -28,6 +30,12 @@ export interface PmDOMObserver {
      * Any pending mutations are flushed asynchronously.
      */
     stop(): void;
+
+    /**
+     * Runs the given function with the observer stopped, restarting it
+     * afterwards. Runs the function directly when the observer isn't started.
+     */
+    stopped<T>(f: () => T): T;
 
     /**
      * Starts listening to selection change events.

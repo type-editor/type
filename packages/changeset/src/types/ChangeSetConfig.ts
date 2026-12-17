@@ -15,5 +15,6 @@ export interface ChangeSetConfig<Data> {
     combine: (dataA: Data, dataB: Data) => Data;
     /** Encoder for tokenizing document content during diff operations. */
     encoder: TokenEncoder<any>;
-    
+    /** Number of insertions or deletions above which diffing is skipped. */
+    maxDiffSize: number;
 }

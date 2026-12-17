@@ -734,13 +734,68 @@ describe("DOMSerializer", () => {
             "<strong>foo<code>bar</code></strong><em><i data-emphasis=\"true\"><strong><code>baz</code></strong>quux</i></em>xyz");
     });
 
-    it("refuses to use values from attributes as DOM specs", () => {
+    it('supports {dom, contentDOM} DOMOutputSpec with element nodes', () => {
+        let wrapperSchema = new Schema({
+            nodes: {
+                doc: { content: 'wrapper+' },
+                wrapper: {
+                    content: 'text*',
+                    toDOM() {
+                        let outer = document.createElement('div');
+                        outer.className = 'outer';
+                        let inner = document.createElement('p');
+                        inner.className = 'inner';
+                        outer.appendChild(inner);
+                        return { dom: outer, contentDOM: inner };
+                    },
+                    parseDOM: [{ tag: 'div.outer', contentElement: 'p.inner' }],
+                },
+                text: {},
+            },
+        });
+        let b = builders(wrapperSchema);
+        let dom = document.createElement('div');
+        dom.appendChild(
+            DOMSerializer.fromSchema(wrapperSchema).serializeFragment(
+                b.doc(b.wrapper('hello')).content,
+                { document }
+            )
+        );
+        ist(dom.innerHTML, '<div class="outer"><p class="inner">hello</p></div>');
+    });
+
+    it('supports raw HTMLElement DOMOutputSpec', () => {
+        let leafSchema = new Schema({
+            nodes: {
+                doc: { content: 'leaf+' },
+                leaf: {
+                    toDOM() {
+                        let el = document.createElement('hr');
+                        return el;
+                    },
+                    parseDOM: [{ tag: 'hr' }],
+                },
+                text: {},
+            },
+        });
+        let b = builders(leafSchema);
+        let dom = document.createElement('div');
+        dom.appendChild(
+            DOMSerializer.fromSchema(leafSchema).serializeFragment(b.doc(b.leaf()).content, {
+                document,
+            })
+        );
+        ist(dom.innerHTML, '<hr>');
+    });
+
+    it('refuses to use values from attributes as DOM specs', () => {
         let weird = new DOMSerializer(Object.assign({}, serializer.nodes, {
             image: (node: PmNode) => ["span", ["img", { src: node.attrs.src }], node.attrs.alt]
         }), serializer.marks);
-        // Use type assertion since we're intentionally testing runtime validation of invalid attribute types
-        ist.throws(() => weird.serializeNode(img({ src: "x.png", alt: ["script", { src: "http://evil.com/inject.js" }] } as unknown as Attrs),
-            { document }),
+        const image = img({ src: "x.png", alt: "foo" });
+        // Bypass attribute validation to simulate evil code
+        (image as unknown as { attrs: Attrs }).attrs.alt = ["script", { src: "http://evil.com/inject.js" }] as unknown as string;
+        ist.throws(() => weird.serializeNode(image, { document }),
             /Using an array from an attribute object as a DOM spec/);
     });
 });

@@ -147,7 +147,7 @@ export class SearchQuery {
             }
 
             // Move past this match to continue searching
-            from = result.from + 1;
+            from = Math.max(from, result.from) + 1;
         }
 
         return null;
@@ -180,7 +180,7 @@ export class SearchQuery {
             }
 
             // Move before this match to continue searching backward
-            from = result.to - 1;
+            from = Math.min(from, result.to) - 1;
         }
 
         return null;
@@ -239,6 +239,7 @@ export class SearchQuery {
         let pos: number = result.from;
         const {match} = result;
         const groups: Array<[number, number] | undefined> = match ? this.getGroupIndices(match as RegExpMatchArrayWithIndices) : [[0, result.to - result.from]];
+        const groupBase: number = match ? result.matchStart : result.from;
         const replParts: Array<string | ReplacementGroup> = this.parseReplacement(this.unquote(this.replace));
 
         for (const part of replParts) {
@@ -248,8 +249,8 @@ export class SearchQuery {
             } else {
                 const groupSpan: [number, number] = groups[part.group];
                 if (groupSpan) {
-                    const from: number = result.matchStart + groupSpan[0];
-                    const to: number = result.matchStart + groupSpan[1];
+                    const from: number = groupBase + groupSpan[0];
+                    const to: number = groupBase + groupSpan[1];
 
                     if (part.copy) { // Copied content
                         frag = frag.append(state.doc.slice(from, to).content);

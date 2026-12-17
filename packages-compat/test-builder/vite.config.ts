@@ -1,17 +1,16 @@
 import dts from 'vite-plugin-dts';
 import {defineProject} from 'vitest/config';
-import tsconfigPaths from "vite-tsconfig-paths";
 
 
 export default defineProject({
+    resolve: {
+        tsconfigPaths: true,
+    },
     plugins: [
         dts({
-            rollupTypes: false,
+            bundleTypes: false,
             outDir: 'dist',
             entryRoot: 'src',
-        }),
-        tsconfigPaths({
-            projects: ['./tsconfig.json']
         })
     ],
     build: {
@@ -19,7 +18,7 @@ export default defineProject({
         assetsDir: '',
         emptyOutDir: true,
         minify: 'oxc',
-        rollupOptions: {
+        rolldownOptions: {
             input: 'src/index.ts',
             preserveEntrySignatures: "allow-extension",
             output: [

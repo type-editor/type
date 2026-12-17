@@ -27,7 +27,7 @@ import {splitListItem} from './split-list-item';
  * command(state, dispatch);
  * ```
  */
-export function splitListItemKeepMarks(itemType: NodeType, itemAttrs?: Attrs): Command {
+export function splitListItemKeepMarks(itemType: NodeType | ReadonlyArray<NodeType>, itemAttrs?: Attrs): Command {
     const split: Command = splitListItem(itemType, itemAttrs);
 
     /**

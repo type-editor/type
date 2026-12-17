@@ -40,7 +40,6 @@ export function parseFromClipboard(view: PmEditorView,
     const asText: boolean = Boolean(text) && (plainText || inCode || !html);
 
     if (asText) {
-        console.log('Parsing clipboard as plain text');
         // Allow plugin hooks to transform pasted text first
         view.someProp('transformPastedText', f => { text = f(text, inCode || plainText, view); });
 
@@ -60,7 +59,6 @@ export function parseFromClipboard(view: PmEditorView,
             dom = createDOMFromPlainText(view, text, $context);
         }
     } else {
-        console.log('Parsing clipboard as HTML');
         // HTML path
         view.someProp('transformPastedHTML', f => { html = f(html, view); });
         if (html) {
@@ -134,7 +132,7 @@ export function parseFromClipboard(view: PmEditorView,
         }
     }
 
-    view.someProp('transformPasted', f => { slice = f(slice, view, asText); });
+    view.someProp('transformPasted', f => { slice = f(slice, view, plainText); });
 
     return slice;
 }

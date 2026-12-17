@@ -2,6 +2,7 @@ export const BLOCK_TAGS: Record<string, boolean> = {
     address: true,
     article: true,
     aside: true,
+    body: true,
     blockquote: true,
     canvas: true,
     dd: true,

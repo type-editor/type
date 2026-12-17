@@ -1,11 +1,12 @@
 import {isUndefinedOrNull} from '@type-editor/commons';
 import type {DecorationSource, DecorationSpec, PmDecoration} from '@type-editor/editor-types';
 import type {Node} from '@type-editor/model';
-import type {Mapping} from '@type-editor/transform';
+import {type Mapping, StepMap} from '@type-editor/transform';
 
 import {AbstractDecorationSource} from './AbstractDecorationSource';
 import {Decoration} from './Decoration';
 import {DecorationGroup} from './DecorationGroup';
+import {DefaultFragmentCursor} from './DefaultFragmentCursor';
 import {InlineType} from './InlineType';
 
 /**
@@ -141,16 +142,21 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
                       offset: number,
                       predicate?: (spec: DecorationSpec) => boolean): void {
         for (const span of this._local) {
-            if (span.from <= end
-                && span.to >= start
-                && (!predicate || predicate(span.spec))) {
-
+            // Locals are sorted by start position
+            if (span.from > end) {
+                break;
+            }
+            if (span.to >= start && (!predicate || predicate(span.spec))) {
                 result.push(span.copy(span.from + offset, span.to + offset));
             }
         }
 
         for (let i = 0; i < this._children.length; i += 3) {
-            if ((this._children[i] as number) < end && (this._children[i + 1] as number) > start) {
+            // Children are sorted by start position
+            if ((this._children[i] as number) >= end) {
+                break;
+            }
+            if ((this._children[i + 1] as number) > start) {
                 const childOff: number = (this._children[i] as number) + 1;
                 (this._children[i + 2] as DecorationSet).findInner(start - childOff, end - childOff, result, offset + childOff, predicate);
             }
@@ -173,13 +179,18 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
         if (this === DecorationSet.empty || mapping.maps.length === 0) {
             return this;
         }
-        return this.mapInner(mapping, doc, 0, 0, options || DecorationSet.EMPTY_DECORATION_WIDGET_OPTIONS);
+        let composed: StepMap = StepMap.empty;
+        for (let i = mapping.from; i < mapping.to; i++) {
+            composed = composed.compose(mapping.maps[i]);
+        }
+        return this.mapInner(mapping, composed, doc, 0, 0, options || DecorationSet.EMPTY_DECORATION_WIDGET_OPTIONS);
     }
 
     /**
      * Internal recursive method to map decorations through document changes.
      *
      * @param mapping - The mapping object
+     * @param composed - All step maps of the mapping composed into one
      * @param node - The current node being processed
      * @param offset - Current position offset in the new document
      * @param oldOffset - Position offset in the old document
@@ -187,28 +198,32 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
      * @returns A new mapped decoration set
      */
     public mapInner(mapping: Mapping,
+                    composed: StepMap,
                     node: Node,
                     offset: number,
                     oldOffset: number,
                     options: { onRemove?: (decorationSpec: DecorationSpec) => void; }): DecorationSet {
         let newLocal: Array<PmDecoration> | undefined;
 
-        // Map local decorations
-        for (const item of this._local) {
-            const mapped: PmDecoration = item.map(mapping, offset, oldOffset);
-            if (mapped?.type.valid(node, mapped)) {
-                if (!newLocal) {
-                    newLocal = [];
+        // Map local decorations (_local is sorted and mapping is monotonic, so the cursor can move forward only)
+        if (this._local.length) {
+            const cursor = new DefaultFragmentCursor(node.content);
+            for (const item of this._local) {
+                const mapped: PmDecoration = item.map(mapping, offset, oldOffset);
+                if (mapped?.type.valid(node, mapped, cursor)) {
+                    if (!newLocal) {
+                        newLocal = [];
+                    }
+                    newLocal.push(mapped);
+                } else if (options.onRemove) {
+                    options.onRemove(item.spec);
                 }
-                newLocal.push(mapped);
-            } else if (options.onRemove) {
-                options.onRemove(item.spec);
             }
         }
 
         // Handle children if present
         if (this._children.length) {
-            return this.mapChildren(this._children, newLocal || [], mapping, node, offset, oldOffset, options);
+            return this.mapChildren(this._children, newLocal || [], mapping, composed, node, offset, oldOffset, options);
         }
 
         // No children - return new set with only local decorations
@@ -276,9 +291,14 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
         });
 
         const local: Array<PmDecoration> = DecorationSet.moveSpans(childIndex ? DecorationSet.withoutNulls(decorations) : decorations, -offset);
-        for (let i = 0; i < local.length; i++) {
-            if (!local[i].type.valid(doc, local[i])) {
-                local.splice(i--, 1);
+        if (local.length) {
+            // The cursor only moves forward, so the decorations must be sorted
+            DecorationSet.sortDecorations(local);
+            const cursor = new DefaultFragmentCursor(doc.content);
+            for (let i = 0; i < local.length; i++) {
+                if (!local[i].type.valid(doc, local[i], cursor)) {
+                    local.splice(i--, 1);
+                }
             }
         }
 
@@ -396,12 +416,19 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
         let child: DecorationSet | undefined;
         let local: Array<PmDecoration> | undefined;
 
-        // Find the child decoration set at this offset
-        for (let i = 0; i < this._children.length; i += 3) {
-            if ((this._children[i] as number) >= offset) {
-                if (this._children[i] === offset) {
-                    child = this._children[i + 2] as DecorationSet;
-                }
+        // Find the child decoration set at this offset (children are sorted triples of start, end, set)
+        let low = 0;
+        let high = this._children.length / 3;
+        while (low < high) {
+            const mid: number = (low + high) >>> 1;
+            const index: number = mid * 3;
+            const childStart = this._children[index] as number;
+            if (childStart < offset) {
+                low = mid + 1;
+            } else if (childStart > offset) {
+                high = mid;
+            } else {
+                child = this._children[index + 2] as DecorationSet;
                 break;
             }
         }
@@ -527,6 +554,7 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
      * @param oldChildren - Original child decoration sets
      * @param newLocal - Array to collect newly mapped local decorations
      * @param mapping - The mapping representing document changes
+     * @param composed - All step maps of the mapping composed into one
      * @param node - The current node
      * @param offset - Current position offset in new document
      * @param oldOffset - Position offset in old document
@@ -536,6 +564,7 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
     private mapChildren(oldChildren: ReadonlyArray<number | DecorationSet>,
                         newLocal: Array<PmDecoration>,
                         mapping: Mapping,
+                        composed: StepMap,
                         node: Node,
                         offset: number,
                         oldOffset: number,
@@ -544,40 +573,39 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
         let childrenCopied = false;
 
         // Mark the children that are directly touched by changes, and
-        // move those that are after the changes.
-        let baseOffset: number = oldOffset;
-        for (const item of mapping.maps) {
-            let moved = 0;
-            item.forEach((oldStart: number, oldEnd: number, newStart: number, newEnd: number): void => {
-                const dSize: number = (newEnd - newStart) - (oldEnd - oldStart);
-                for (let i = 0; i < children.length; i += 3) {
-                    const end = children[i + 1] as number;
-                    if (end < 0 || oldStart > end + baseOffset - moved) {
-                        continue;
-                    }
-
-                    const start: number = (children[i] as number) + baseOffset - moved;
-                    if (oldEnd >= start) {
-                        // Child is touched by this change
-                        if (!childrenCopied) {
-                            children = oldChildren.slice();
-                            childrenCopied = true;
-                        }
-                        children[i + 1] = oldStart <= start ? DecorationSet.CHILD_DELETED : DecorationSet.CHILD_TOUCHED;
-                    } else if (oldStart >= baseOffset && dSize) {
-                        // Child is after the change, adjust positions
-                        if (!childrenCopied) {
-                            children = oldChildren.slice();
-                            childrenCopied = true;
-                        }
-                        (children[i] as number) += dSize;
-                        (children[i + 1] as number) += dSize;
+        // move those that are after the changes. CHILD_TOUCHED means a
+        // child has changes inside but none crossing its boundaries;
+        // CHILD_DELETED means its boundaries changed.
+        const ranges: ReadonlyArray<number> = composed.ranges;
+        for (let i = 0; i < children.length; i += 3) {
+            let start = children[i] as number;
+            let end = children[i + 1] as number;
+            const startPos: number = start + oldOffset;
+            const endPos: number = end + oldOffset;
+            for (let j = 0; j < ranges.length;) {
+                const from: number = ranges[j++];
+                const del: number = ranges[j++];
+                const ins: number = ranges[j++];
+                if (from > endPos) {
+                    break;
+                }
+                if (from + del >= startPos) {
+                    end = Math.min(end, from <= startPos ? DecorationSet.CHILD_DELETED : DecorationSet.CHILD_TOUCHED);
+                } else if (from >= oldOffset && ins !== del) {
+                    start += ins - del;
+                    if (end > -1) {
+                        end += ins - del;
                     }
                 }
-                moved += dSize;
-            });
-
-            baseOffset = item.map(baseOffset, -1);
+            }
+            if (start !== children[i] || end !== children[i + 1]) {
+                if (!childrenCopied) {
+                    children = oldChildren.slice();
+                    childrenCopied = true;
+                }
+                children[i] = start;
+                children[i + 1] = end;
+            }
         }
 
         // Find the child nodes that still correspond to a single node,
@@ -624,6 +652,7 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
             if (childNode && childOffset === fromLocal && childOffset + childNode.nodeSize === toLocal) {
                 const mapped: DecorationSet = (children[i + 2] as DecorationSet).mapInner(
                     mapping,
+                    composed,
                     childNode,
                     from + 1,
                     (oldChildren[i] as number) + oldOffset + 1,
@@ -708,12 +737,15 @@ export class DecorationSet extends AbstractDecorationSource implements Decoratio
         }
 
         const locals: Array<PmDecoration> = DecorationSet.sortDecorations(DecorationSet.moveSpans(spans, -offset));
-        for (let i = 0; i < locals.length; i++) {
-            if (!locals[i].type.valid(node, locals[i])) {
-                if (options.onRemove) {
-                    options.onRemove(locals[i].spec);
+        if (locals.length) {
+            const cursor = new DefaultFragmentCursor(node.content);
+            for (let i = 0; i < locals.length; i++) {
+                if (!locals[i].type.valid(node, locals[i], cursor)) {
+                    if (options.onRemove) {
+                        options.onRemove(locals[i].spec);
+                    }
+                    locals.splice(i--, 1);
                 }
-                locals.splice(i--, 1);
             }
         }
         return locals.length || children.length ? new DecorationSet(locals, children) : DecorationSet.empty;

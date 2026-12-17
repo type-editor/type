@@ -7,7 +7,7 @@ import type {NodeJSON} from '../types/elements/NodeJSON';
 import type {PmElement} from '../types/elements/PmElement';
 import {ElementType} from './ElementType';
 import type {Node as PmNode} from './Node';
-import type {TextNode} from './TextNode';
+import {TextNode} from './TextNode';
 
 /**
  * A fragment represents a node's collection of child nodes.
@@ -207,7 +207,7 @@ export class Fragment implements PmElement {
         if (!Array.isArray(value)) {
             throw new RangeError(`Invalid input for Fragment.fromJSON: expected array, got ${typeof value}`);
         }
-        return new Fragment(value.map(schema.nodeFromJSON));
+        return Fragment.fromArray(value.map(schema.nodeFromJSON));
     }
 
     /**
@@ -322,9 +322,10 @@ export class Fragment implements PmElement {
                     joined = array.slice(0, i);
                 }
                 // Merge current text node with previous
-                const textNode = node as TextNode;
-                const joinedTextNode = joined[joined.length - 1] as TextNode;
-                joined[joined.length - 1] = textNode.withText(joinedTextNode.text + textNode.text);
+                const joinedTextNode = joined[joined.length - 1];
+                if (TextNode.isTextNode(node) && TextNode.isTextNode(joinedTextNode)) {
+                    joined[joined.length - 1] = node.withText(joinedTextNode.text + node.text);
+                }
             } else if (joined) {
                 joined.push(node);
             }
@@ -1044,12 +1045,13 @@ export class Fragment implements PmElement {
      */
     private appendWithTextMerge(other: Fragment): Fragment {
         const content: Array<PmNode> = this.content.slice();
-        // Safe to cast because this method is only called after verifying nodes exist and are text nodes
-        const lastNode = this.content[this.content.length - 1] as TextNode;
-        const firstNode = other.content[0] as TextNode;
+        const lastNode = this.content[this.content.length - 1];
+        const firstNode = other.content[0];
 
         // Merge the two text nodes
-        content[content.length - 1] = lastNode.withText(lastNode.text + firstNode.text);
+        if (TextNode.isTextNode(lastNode) && TextNode.isTextNode(firstNode)) {
+            content[content.length - 1] = lastNode.withText(lastNode.text + firstNode.text);
+        }
 
         // Add remaining nodes from other fragment
         for (let i = 1; i < other.content.length; i++) {
@@ -1127,8 +1129,14 @@ export class Fragment implements PmElement {
 
             // For text nodes, find the exact character position where they differ
             if (childSelf.isText && childSelf.text !== childOther.text) {
-                for (let j = 0; j < childSelf.text.length && j < childOther.text.length && childSelf.text[j] === childOther.text[j]; j++) {
+                let j = 0;
+                for (; j < childSelf.text.length && j < childOther.text.length && childSelf.text[j] === childOther.text[j]; j++) {
                     pos++;
+                }
+                // Don't split a UTF-16 surrogate pair: if we stopped right after matching
+                // a high surrogate (0xD800–0xDBFF), back up one position so the pair is not split.
+                if (j > 0 && (childSelf.text.charCodeAt(j - 1) & 0xFC00) === 0xD800) {
+                    pos--;
                 }
                 return pos;
             }
@@ -1192,6 +1200,17 @@ export class Fragment implements PmElement {
                     same++;
                     posSelf--;
                     posOther--;
+                }
+                // Don't split a UTF-16 surrogate pair: if the common suffix starts at a low
+                // surrogate (0xDC00–0xDFFF) whose matching high surrogate is NOT in the suffix,
+                // undo the last step so the pair boundary is kept intact.
+                const splitIdx: number = childSelf.text.length - same;
+                if (same > 0
+                    && (childSelf.text.charCodeAt(splitIdx) & 0xFC00) === 0xDC00
+                    && splitIdx > 0
+                    && (childSelf.text.charCodeAt(splitIdx - 1) & 0xFC00) === 0xD800) {
+                    posSelf++;
+                    posOther++;
                 }
                 return {selfPos: posSelf, otherPos: posOther, a: posSelf, b: posOther};
             }

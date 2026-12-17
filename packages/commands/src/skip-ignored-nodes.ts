@@ -211,18 +211,15 @@ function getNodeLength(node: Node): number {
  */
 function isIgnorableNode(dom: Node, direction: Direction): boolean {
     const viewDesc: PmViewDesc = dom.pmViewDesc;
-    // Only ignorable if the descriptor exists and has zero size
-    if (viewDesc?.size !== 0) {
-        return false;
+    if (viewDesc) {
+        // When moving backward, always ignorable if size is 0
+        // When moving forward, ignorable unless it's a trailing BR with no next sibling
+        return viewDesc.size === 0
+            && (direction === Direction.Backward || !isUndefinedOrNull(dom.nextSibling) || dom.nodeName !== 'BR');
     }
 
-    if (!viewDesc) {
-        return false;
-    }
-
-    // When moving backward, always ignorable if size is 0
-    // When moving forward, ignorable unless it's a trailing BR with no next sibling
-    return direction === Direction.Backward || !isUndefinedOrNull(dom.nextSibling) || dom.nodeName !== 'BR';
+    // Without a descriptor, only non-editable elements are ignorable
+    return dom.nodeType === ELEMENT_NODE && (dom as HTMLElement).contentEditable === 'false';
 }
 
 /**
@@ -232,8 +229,14 @@ function isIgnorableNode(dom: Node, direction: Direction): boolean {
  * @returns True if the node is a block node
  */
 function isBlockNode(dom: Node): boolean {
-    const viewDesc: PmViewDesc = dom.pmViewDesc;
-    return viewDesc?.node?.isBlock ?? false;
+    // Walk up to the nearest ancestor with a view descriptor
+    for (let scan: Node | null = dom; scan; scan = scan.parentNode) {
+        const viewDesc: PmViewDesc = scan.pmViewDesc;
+        if (viewDesc) {
+            return viewDesc.node?.isBlock ?? false;
+        }
+    }
+    return false;
 }
 
 /**
@@ -292,6 +295,7 @@ function setSelectionFocus(view: PmEditorView, node: Node, offset: number): void
     }
 
     const selection: DOMSelection = view.domSelection();
+    const selectionRange: DOMSelectionRange = view.domSelectionRange();
     if (!selection) {
         return;
     }
@@ -304,6 +308,8 @@ function setSelectionFocus(view: PmEditorView, node: Node, offset: number): void
         selection.removeAllRanges();
         selection.addRange(range);
     } else if (selection.extend) {
+        // Re-anchor first so extend() starts from the known anchor
+        selection.collapse(selectionRange.anchorNode, selectionRange.anchorOffset);
         selection.extend(node, offset);
     }
 

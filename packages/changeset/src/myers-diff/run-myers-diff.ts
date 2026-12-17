@@ -13,11 +13,10 @@ interface ChangeAccumulator {
 }
 
 /**
- * The code below will refuse to compute a diff with more than 5000
- * insertions or deletions, which takes about 300ms to reach on my
- * machine. This is a safeguard against runaway computations.
+ * The default number of insertions or deletions above which no diff is
+ * computed. This is a safeguard against runaway computations.
  */
-const MAX_DIFF_SIZE = 5000;
+export const MAX_DIFF_SIZE = 2500;
 
 
 /**
@@ -35,19 +34,21 @@ const MAX_DIFF_SIZE = 5000;
  * @param range - The trimmed range to process.
  * @param compareTokens - The function to compare tokens for equality.
  * @param changeRange - The original change range for creating result changes.
- * @returns An array of changes, or null if the algorithm exceeded MAX_DIFF_SIZE.
+ * @param maxSize - The maximum number of insertions or deletions to explore.
+ * @returns An array of changes, or null if the algorithm exceeded maxSize.
  */
 export function runMyersDiff<T>(tokensA: Array<T>,
                                 tokensB: Array<T>,
                                 range: TrimmedRange,
                                 compareTokens: (a: T, b: T) => boolean,
-                                changeRange: Change): Array<Change> | null {
+                                changeRange: Change,
+                                maxSize: number = MAX_DIFF_SIZE): Array<Change> | null {
     const lengthA: number = range.endA - range.start;
     const lengthB: number = range.endB - range.start;
-    const maxOperations: number = Math.min(MAX_DIFF_SIZE, lengthA + lengthB);
+    const maxOperations: number = Math.min(maxSize, lengthA + lengthB);
     const offset: number = maxOperations + 1;
-    const history: Array<Array<number>> = [];
-    const frontier: Array<number> = initializeFrontier(offset * 2);
+    const history: Array<Int16Array> = [];
+    const frontier: Int16Array = initializeFrontier(offset * 2);
 
     for (let editDistance = 0; editDistance <= maxOperations; editDistance++) {
         for (let diagonal = -editDistance; diagonal <= editDistance; diagonal += 2) {
@@ -92,8 +93,8 @@ export function runMyersDiff<T>(tokensA: Array<T>,
  * @param size - The size of the frontier array.
  * @returns The initialized frontier array.
  */
-function initializeFrontier(size: number): Array<number> {
-    return new Array<number>(size).fill(-1);
+function initializeFrontier(size: number): Int16Array {
+    return new Int16Array(size).fill(-1);
 }
 
 /**
@@ -112,7 +113,7 @@ function initializeFrontier(size: number): Array<number> {
  */
 function exploreDiagonal<T>(tokensA: Array<T>,
                             tokensB: Array<T>,
-                            frontier: Array<number>,
+                            frontier: Int16Array,
                             diagonal: number,
                             offset: number,
                             range: TrimmedRange,
@@ -153,8 +154,8 @@ function exploreDiagonal<T>(tokensA: Array<T>,
  * @param changeRange - The original change range.
  * @returns An array of changes in forward order.
  */
-function tracebackChanges(history: Array<Array<number>>,
-                          frontier: Array<number>,
+function tracebackChanges(history: Array<Int16Array>,
+                          frontier: Int16Array,
                           diagonal: number,
                           offset: number,
                           editDistance: number,
@@ -172,7 +173,7 @@ function tracebackChanges(history: Array<Array<number>>,
     };
 
     let currentDiagonal: number = diagonal;
-    let currentFrontier: Array<number> = frontier;
+    let currentFrontier: Int16Array = frontier;
 
     for (let i = editDistance - 1; i >= 0; i--) {
         const nextValue: number = currentFrontier[currentDiagonal + 1 + offset];

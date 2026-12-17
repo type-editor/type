@@ -8,6 +8,7 @@ import type {
 } from '@type-editor/editor-types';
 import type {Attrs, Node} from '@type-editor/model';
 
+import {isContentDOMRemoval} from '../utils/isContentDOMRemoval';
 import type {CoreNodeViewSpec, CoreNodeViewUserOptions, NodeViewDOMSpec} from './CoreNodeViewOptions';
 
 /**
@@ -45,6 +46,9 @@ export class CoreNodeView<ComponentType> implements NodeView {
 
     private readonly _dom: HTMLElement;
     private readonly _contentDOM: HTMLElement | null;
+
+    /** Whether the browser removed `contentDOM` from the DOM during native editing. */
+    private contentDOMWasRemoved = false;
 
     /**
      * @param nodeViewSpec - The specification object containing the node, view,
@@ -222,6 +226,10 @@ export class CoreNodeView<ComponentType> implements NodeView {
             return true;
         }
 
+        if (this._dom.contains(this._contentDOM)) {
+            this.contentDOMWasRemoved = false;
+        }
+
         if (this.node.isLeaf || this.node.isAtom) {
             return true;
         }
@@ -238,7 +246,14 @@ export class CoreNodeView<ComponentType> implements NodeView {
             return false;
         }
 
-        return true;
+        if (isContentDOMRemoval(mutation, this._contentDOM)) {
+            this.contentDOMWasRemoved = true;
+            return false;
+        }
+
+        // After the browser removed contentDOM, follow-up mutations (e.g. the typed text
+        // inserted into its parent) must be reported as well.
+        return !(this.contentDOMWasRemoved && this._dom.contains(mutation.target));
     }
 
     /**
@@ -279,14 +294,14 @@ export class CoreNodeView<ComponentType> implements NodeView {
             return document.createElement(node.isInline ? 'span' : 'div');
         }
 
-        if (nodeViewSpec instanceof HTMLElement) {
-            return nodeViewSpec;
+        if (typeof nodeViewSpec === 'string') {
+            return document.createElement(nodeViewSpec);
         }
 
         if (typeof nodeViewSpec === 'function') {
             return nodeViewSpec(node);
         }
 
-        return document.createElement(nodeViewSpec);
+        return nodeViewSpec;
     }
 }

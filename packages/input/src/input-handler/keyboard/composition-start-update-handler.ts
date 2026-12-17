@@ -105,7 +105,7 @@ function adjustFirefoxCursorForMarks(view: PmEditorView, selectionRange: DOMSele
         if (before.nodeType === TEXT_NODE) {
             // Found a text node - move the cursor to the end of it
             // so composed text will inherit its marks
-            const selection: DOMSelection = view.domSelection();
+            const selection: Selection = view.domSelection();
             if (selection) {
                 selection.collapse(before, before.nodeValue.length);
             }

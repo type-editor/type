@@ -32,6 +32,7 @@ export class HistoryState {
     private readonly _prevRanges: ReadonlyArray<number> | null;
     private readonly _prevTime: number;
     private readonly _prevComposition: number;
+    private readonly _selectionMoved: boolean;
 
     /**
      * Creates a new history state.
@@ -40,17 +41,29 @@ export class HistoryState {
      * @param prevRanges - The position ranges of the previous transaction
      * @param prevTime - The timestamp of the previous transaction
      * @param prevComposition - The composition ID of the previous transaction
+     * @param selectionMoved - Whether the selection was explicitly moved since the last change
      */
     constructor(done: Branch,
                 undone: Branch,
                 prevRanges: ReadonlyArray<number> | null,
                 prevTime: number,
-                prevComposition: number) {
+                prevComposition: number,
+                selectionMoved: boolean) {
         this._done = done;
         this._undone = undone;
         this._prevRanges = prevRanges;
         this._prevTime = prevTime;
         this._prevComposition = prevComposition;
+        this._selectionMoved = selectionMoved;
+    }
+
+    /**
+     * Whether the selection was explicitly moved since the last change.
+     * When it wasn't, undo/redo derive the selection bookmark for the
+     * opposite branch from the changes instead of the current selection.
+     */
+    get selectionMoved(): boolean {
+        return this._selectionMoved;
     }
 
     /**
@@ -101,7 +114,7 @@ export class HistoryState {
      * @returns A new HistoryState with empty branches and initial metadata
      */
     static createEmpty(): HistoryState {
-        return new HistoryState(Branch.empty, Branch.empty, null, 0, -1);
+        return new HistoryState(Branch.empty, Branch.empty, null, 0, -1, false);
     }
 
     /**
@@ -110,9 +123,10 @@ export class HistoryState {
      *
      * @param done - The undo history branch to preserve
      * @param undone - The redo history branch to preserve
+     * @param selectionMoved - Whether the selection was moved since the last change
      * @returns A new HistoryState with reset metadata to prevent grouping
      */
-    static createClosed(done: Branch, undone: Branch): HistoryState {
-        return new HistoryState(done, undone, null, 0, -1);
+    static createClosed(done: Branch, undone: Branch, selectionMoved = false): HistoryState {
+        return new HistoryState(done, undone, null, 0, -1, selectionMoved);
     }
 }

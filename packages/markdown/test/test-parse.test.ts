@@ -3,7 +3,7 @@ import {describe, it,} from 'vitest';
 import {defaultMarkdownParser} from '@src/from-markdown/default-markdown-parser';
 import {defaultMarkdownSerializer} from '@src/to-markdown/default-markdown-serializer.js';
 import {schema} from '@src/schema';
-import {Node} from '@type-editor/model';
+import {Node, Schema} from '@type-editor/model';
 import {eq} from '@type-editor/test-builder';
 import {a, blockquote, br, code, doc, em, h1, h2, hr, img, li, link, ol, ol3, p, pre, strong, ul,} from './build.js';
 import {MarkdownSerializer} from "@src/to-markdown/MarkdownSerializer";
@@ -34,12 +34,15 @@ describe("markdown", () => {
         same("> once\n\n> > twice",
             doc(blockquote(p("once")), blockquote(blockquote(p("twice"))))));
 
-    // FIXME bring back testing for preserving bullets and tight attrs
-    // when supported again
-
     it("parses a bullet list", () =>
         same("* foo\n\n  * bar\n\n  * baz\n\n* quux",
             doc(ul(li(p("foo"), ul(li(p("bar")), li(p("baz")))), li(p("quux"))))));
+
+    it("preserves the bullet character", () => {
+        same("- foo\n- bar", doc(ul({ bullet: '-', tight: true }, li(p("foo")), li(p("bar")))));
+        same("+ foo\n+ bar", doc(ul({ bullet: '+', tight: true }, li(p("foo")), li(p("bar")))));
+        same("* foo\n* bar", doc(ul({ bullet: '*', tight: true }, li(p("foo")), li(p("bar")))));
+    });
 
     it("parses an ordered list", () =>
         same("1. Hello\n\n2. Goodbye\n\n3. Nest\n\n   1. Hey\n\n   2. Aye",
@@ -269,5 +272,64 @@ describe("markdown", () => {
         const originalText = "1\n";
         const mdText = defaultMarkdownSerializer.serialize(doc(schema.node("code_block", { params: "" }, [schema.text(originalText)])));
         same(mdText, doc(schema.node("code_block", { params: "" }, [schema.text(originalText)])));
+    });
+
+    it("puts a blank line between paragraphs", () =>
+        same("one\n\ntwo", doc(p("one"), p("two"))));
+
+    it("doesn't emit empty paragraphs", () => serialize(doc(p('a'), p()), 'a'));
+
+    it('does emit empty headers', () => same('# \n\nok', doc(h1(), p('ok'))))
+    ;
+    it("leaves emphasis inside words alone", () =>
+        same("ab**cd**ef", doc(p("ab", strong("cd"), "ef"))));
+
+    it("introduces spaces when necessary", () =>
+        serialize(doc(p("a", em("(b)"), "c")), "a *(b)* c"));
+
+    it("escapes a ! with backslashes before it in front of a link", () =>
+        same("\\\\\\\\\\![text](foo)", doc(p("\\\\!", a("text")))));
+
+    it("preserves an order of zero in numbered lists", () =>
+        serialize(doc(schema.node("ordered_list", {order: 0}, [li(p("a")), li(p("b"))])), "0. a\n\n1. b"));
+
+    it("can expel leading whitespace from overlapping emphasis", () =>
+        serialize(doc(p(strong("f"), em(strong("oo"), " bar"))), "**f*oo*** *bar*"));
+
+    it("can expel trailing whitespace from overlapping emphasis", () =>
+        serialize(doc(p(strong("f"), em(strong("oo "), "bar"))), "**f*oo*** *bar*"));
+
+    it("should not expel whitespace from more tightly binding markup", () =>
+        serialize(doc(p(em(a(" a ")), " ", strong(code(" b ")))), "*[ a ](foo)* **` b `**"));
+
+    it("properly moves whitespace out of a link", () =>
+        serialize(doc(p("one", a(strong(" two ")), "three")), "one **[two](foo)** three"));
+
+    it("doesn't corrupt mark arrays when mixing marks going into a smaller set of marks", () => {
+        const s = new Schema({
+            nodes: schema.spec.nodes,
+            marks: schema.spec.marks.addBefore("code", "strike", {
+                parseDOM: [{tag: "s"}],
+                toDOM: () => ["s", 0]
+            })
+        });
+        const ms = new MarkdownSerializer(defaultMarkdownSerializer.nodes, {
+            ...defaultMarkdownSerializer.marks,
+            strike: {open: "~~", close: "~~", mixable: true, expelEnclosingWhitespace: true}
+        });
+        ist(ms.serialize(s.node("doc", null, [s.node("paragraph", null, [
+            s.text("a", [s.mark("em"), s.mark("strong"), s.mark("strike")]),
+            s.text("b", [s.mark("strike"), s.mark("code")])
+        ])])), "***~~a~~***~~`b`~~");
+    });
+
+    it("fixes flanking problems introduced by collapsed markup", () =>
+        serialize(doc(p(em("a "), strong(em(" ")))), "*a*  "));
+
+    it("doesn't emit block context for inline leaves", () => {
+        same("first\n\nsecond ![x](img.png) end", doc(p("first"), p("second ", img(), " end")));
+        same("first\n\nsecond\\\nthird", doc(p("first"), p("second", br(), "third")));
+        same("> q1\\\n> q2", doc(blockquote(p("q1", br(), "q2"))));
+        same("a\n\n> b\\\n> c ![x](img.png)", doc(p("a"), blockquote(p("b", br(), "c ", img()))));
     });
 });

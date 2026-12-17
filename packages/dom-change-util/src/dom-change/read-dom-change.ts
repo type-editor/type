@@ -7,7 +7,7 @@
  *
  * Key responsibilities:
  * - Parse DOM changes and convert them to ProseMirror document changes
- * - Handle browser-specific quirks (Chrome, Safari, IE11, Android, iOS)
+ * - Handle browser-specific quirks (Chrome, Safari, Android, iOS)
  * - Detect and optimize mark changes (bold, italic, etc.)
  * - Manage selection reconstruction after DOM mutations
  * - Handle composition events and IME input
@@ -17,13 +17,11 @@
  * in the meantime, the modification is mapped over those before it is applied.
  */
 
-import {browser, ENTER_KEY_CODE} from '@type-editor/commons';
+import {browser} from '@type-editor/commons';
 import type {PmEditorView, PmSelection, PmTransaction} from '@type-editor/editor-types';
 import type {Mark, Node, ResolvedPos, Slice} from '@type-editor/model';
-import {selectionToDOM} from '@type-editor/selection-util';
 
 import {isAndroidEnterSuggestionQuirk} from './browser-hacks/is-android-enter-suggestion-quirk';
-import {isIE11NonBreakingSpaceBug} from './browser-hacks/is-ie11-non-breaking-space-bug';
 import {shouldHandleMobileEnterKey} from './browser-hacks/should-handle-mobile-enter-key';
 import {shouldSuppressSelectionDuringComposition} from './browser-hacks/should-suppress-selection-during-composition';
 import {findDiff} from './parse-change/find-diff';
@@ -41,7 +39,7 @@ import {shouldCreateTypeOverChange} from './parse-change/should-create-type-over
 import type {DocumentChange} from './types/dom-change/DocumentChange';
 import type {MarkChangeInfo} from './types/dom-change/MarkChangeInfo';
 import type {ParseBetweenResult} from './types/dom-change/ParseBetweenResult';
-import {keyEvent} from './util/key-event';
+import {dispatchKey} from './util/dispatch-key';
 
 
 /**
@@ -64,7 +62,7 @@ import {keyEvent} from './util/key-event';
  * - Type-over selection behavior
  * - Mark-only changes (bold, italic, etc.)
  * - Backspace/Enter key event delegation
- * - Browser-specific quirks (Chrome, Safari, IE11, Android)
+ * - Browser-specific quirks (Chrome, Safari, Android)
  * - IME composition tracking
  *
  * **Transaction Types:**
@@ -166,15 +164,6 @@ export function readDOMChange(view: PmEditorView,
         }
     }
 
-    // IE11 will insert a non-breaking space _ahead_ of the space after
-    // the cursor space when adding a space before another space. When
-    // that happened, adjust the change to cover the space instead.
-    if (isIE11NonBreakingSpaceBug(change, parse)) {
-        change.start--;
-        change.endA--;
-        change.endB--;
-    }
-
     const $from: ResolvedPos = parse.doc.resolveNoCache(change.start - parse.from);
     let $to: ResolvedPos = parse.doc.resolveNoCache(change.endB - parse.from);
     const $fromA: ResolvedPos = doc.resolve(change.start);
@@ -213,7 +202,7 @@ export function readDOMChange(view: PmEditorView,
         $to = parse.doc.resolveNoCache(change.endB - parse.from);
 
         setTimeout(() => {
-            view.someProp('handleKeyDown', function (f) { return f(view, keyEvent(ENTER_KEY_CODE, 'Enter')); });
+            dispatchKey(view, 'Enter');
         }, 20);
     }
 
@@ -224,13 +213,6 @@ export function readDOMChange(view: PmEditorView,
     let markChange: MarkChangeInfo | null;
     if (inlineChange) {
         if ($from.pos === $to.pos) { // Deletion
-            // IE11 sometimes weirdly moves the DOM selection around after
-            // backspacing out the first element in a textblock
-            if (browser.ie && browser.ie_version <= 11 && $from.parentOffset === 0) {
-                view.domObserver.suppressSelectionUpdates();
-                setTimeout(() => { selectionToDOM(view); }, 20);
-            }
-
             const transaction: PmTransaction = createTransactionForDOMChange(view, parse, change, chFrom, chTo, compositionID, view.state.transaction.delete(chFrom, chTo));
             const marks: ReadonlyArray<Mark> = doc.resolve(change.start).marksAcross(doc.resolve(change.endA));
             if (marks) {

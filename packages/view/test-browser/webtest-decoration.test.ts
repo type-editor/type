@@ -118,102 +118,144 @@ describe("DecorationSet", () => {
       ist(arrayStr(set.find(2, 3)), "3-3, 1-2");
     });
 
-    it("returns the correct offset for deeply nested decorations", () => {
-      let set = build(doc(blockquote(blockquote(p("a")))), { from: 3, to: 4 });
-      ist(arrayStr(set.find()), "3-4");
+      it('includes all local decorations starting at the end of the range', () => {
+          let set = build(
+              doc(p('abcdef')),
+              { pos: 6 },
+              { pos: 2, name: 'X' },
+              { pos: 1 },
+              { pos: 2, name: 'Y' },
+              { pos: 4 }
+          );
+          ist(arrayStr(set.find(1, 2)), '1-1, 2-2, 2-2');
+          ist(
+              set
+                  .find(1, 2, (spec) => spec.name == 'Y')
+                  .map((d) => d.spec.name)
+                  .join(),
+              'Y'
+          );
+      });
+
+      it('finds decorations at a zero-width range', () => {
+          let set = build(
+              doc(p('abcdef')),
+              { from: 1, to: 3 },
+              { pos: 3 },
+              { from: 3, to: 5 },
+              { pos: 6 }
+          );
+          ist(arrayStr(set.find(3, 3)), '1-3, 3-3, 3-5');
+      });
+
+      it('finds nested decorations before a child starting at the range end', () => {
+          let set = build(
+              doc(blockquote(p('a')), blockquote(p('b')), blockquote(p('c'))),
+              { from: 2, to: 3 },
+              { pos: 5 },
+              { from: 7, to: 8 },
+              { from: 12, to: 13 }
+          );
+          ist(arrayStr(set.find(3, 5)), '5-5, 2-3');
+          ist(arrayStr(set.find(5, 5)), '5-5');
+      });
+
+    it('returns the correct offset for deeply nested decorations', () => {
+      let set = build(doc(blockquote(blockquote(p('a')))), { from: 3, to: 4 });
+      ist(arrayStr(set.find()), '3-4');
     });
 
-    it("can filter by predicate", () => {
-      let set = build(doc(blockquote(blockquote(p("a")))), { from: 3, to: 4, name: "X" }, { from: 3, to: 4, name: "Y" });
-      ist(set.find(undefined, undefined, x => x.name == "Y").map(d => d.spec.name).join(), "Y");
+    it('can filter by predicate', () => {
+      let set = build(doc(blockquote(blockquote(p('a')))), { from: 3, to: 4, name: 'X' }, { from: 3, to: 4, name: 'Y' });
+      ist(set.find(undefined, undefined, x => x.name == 'Y').map(d => d.spec.name).join(), 'Y');
     });
   });
 
-  describe("map", () => {
-    it("supports basic mapping", () => {
-      let { oldSet, set } = buildMap(doc(p("foo"), p("bar")),
+  describe('map', () => {
+    it('supports basic mapping', () => {
+      let { oldSet, set } = buildMap(doc(p('foo'), p('bar')),
         { from: 2, to: 3 }, { from: 7, to: 8 },
-        tr => tr.replaceWith(4, 4, schema.text("!!")));
-      ist(str(oldSet), "[0: [1-2], 5: [1-2]]");
-      ist(str(set), "[0: [1-2], 7: [1-2]]");
+        tr => tr.replaceWith(4, 4, schema.text('!!')));
+      ist(str(oldSet), '[0: [1-2], 5: [1-2]]');
+      ist(str(set), '[0: [1-2], 7: [1-2]]');
     });
 
-    it("drops deleted decorations", () => {
-      let { set } = buildMap(doc(p("foobar")), { from: 2, to: 3 }, tr => tr.delete(1, 4));
-      ist(str(set), "[]");
+    it('drops deleted decorations', () => {
+      let { set } = buildMap(doc(p('foobar')), { from: 2, to: 3 }, tr => tr.delete(1, 4));
+      ist(str(set), '[]');
     });
 
-    it("can map node decorations", () => {
-      let { set } = buildMap(doc(blockquote(p("a"), p("b"))), { from: 4, to: 7, node: true }, tr => tr.delete(1, 4));
-      ist(str(set), "[0: [0-3]]");
+    it('can map node decorations', () => {
+      let { set } = buildMap(doc(blockquote(p('a'), p('b'))), { from: 4, to: 7, node: true }, tr => tr.delete(1, 4));
+      ist(str(set), '[0: [0-3]]');
     });
 
-    it("can map inside node decorations", () => {
-      let { set } = buildMap(doc(blockquote(p("a"), p("b"))), { from: 4, to: 7, node: true }, tr => tr.replaceWith(5, 5, schema.text("c")));
-      ist(str(set), "[0: [3-7]]");
+    it('can map inside node decorations', () => {
+      let { set } = buildMap(doc(blockquote(p('a'), p('b'))), { from: 4, to: 7, node: true }, tr => tr.replaceWith(5, 5, schema.text('c')));
+      ist(str(set), '[0: [3-7]]');
     });
 
-    it("removes partially overwritten node decorations", () => {
-      let { set } = buildMap(doc(p("a"), p("b")), { from: 0, to: 3, node: true }, tr => tr.delete(2, 4));
-      ist(str(set), "[]");
+    it('removes partially overwritten node decorations', () => {
+      let { set } = buildMap(doc(p('a'), p('b')), { from: 0, to: 3, node: true }, tr => tr.delete(2, 4));
+      ist(str(set), '[]');
     });
 
-    it("removes exactly overwritten node decorations", () => {
-      let { set } = buildMap(doc(p("a"), p("b")), { from: 0, to: 3, node: true },
+    it('removes exactly overwritten node decorations', () => {
+      let { set } = buildMap(doc(p('a'), p('b')), { from: 0, to: 3, node: true },
         tr => tr.replaceWith(0, 3, schema.nodes.horizontal_rule.create()));
-      ist(str(set), "[]");
+      ist(str(set), '[]');
     });
 
     it("isn't inclusive by default", () => {
-      let { set } = buildMap(doc(p("foo")), { from: 2, to: 3 },
-        tr => tr.replaceWith(2, 2, schema.text(".")).replaceWith(4, 4, schema.text("?")));
-      ist(str(set), "[0: [2-3]]");
+      let { set } = buildMap(doc(p('foo')), { from: 2, to: 3 },
+        tr => tr.replaceWith(2, 2, schema.text('.')).replaceWith(4, 4, schema.text('?')));
+      ist(str(set), '[0: [2-3]]');
     });
 
-    it("understands unclusiveLeft", () => {
-      let { set } = buildMap(doc(p("foo")), { from: 2, to: 3, inclusiveStart: true },
-        tr => tr.replaceWith(2, 2, schema.text(".")).replaceWith(4, 4, schema.text("?")));
-      ist(str(set), "[0: [1-3]]");
+    it('understands unclusiveLeft', () => {
+      let { set } = buildMap(doc(p('foo')), { from: 2, to: 3, inclusiveStart: true },
+        tr => tr.replaceWith(2, 2, schema.text('.')).replaceWith(4, 4, schema.text('?')));
+      ist(str(set), '[0: [1-3]]');
     });
 
-    it("understands unclusiveRight", () => {
-      let { set } = buildMap(doc(p("foo")), { from: 2, to: 3, inclusiveEnd: true },
-        tr => tr.replaceWith(2, 2, schema.text(".")).replaceWith(4, 4, schema.text("?")));
-      ist(str(set), "[0: [2-4]]");
+    it('understands unclusiveRight', () => {
+      let { set } = buildMap(doc(p('foo')), { from: 2, to: 3, inclusiveEnd: true },
+        tr => tr.replaceWith(2, 2, schema.text('.')).replaceWith(4, 4, schema.text('?')));
+      ist(str(set), '[0: [2-4]]');
     });
 
-    it("preserves subtrees not touched by mapping", () => {
-      let { oldSet, set } = buildMap(doc(p("foo"), blockquote(p("bar"), p("baz"))),
+    it('preserves subtrees not touched by mapping', () => {
+      let { oldSet, set } = buildMap(doc(p('foo'), blockquote(p('bar'), p('baz'))),
         { from: 2, to: 3 }, { from: 8, to: 9 }, { from: 13, to: 14 },
         tr => tr.delete(8, 9));
-      ist(str(set), "[0: [1-2], 5: [4: [1-2]]]");
+      ist(str(set), '[0: [1-2], 5: [4: [1-2]]]');
       ist(set.children[2], oldSet.children[2]); // FIXME sane accessors?
       ist((set as any).children[5].children[2], (oldSet as any).children[5].children[5]);
     });
 
-    it("rebuilds when a node is joined", () => {
-      let { set } = buildMap(doc(p("foo"), p("bar")),
+    it('rebuilds when a node is joined', () => {
+      let { set } = buildMap(doc(p('foo'), p('bar')),
         { from: 2, to: 3 }, { from: 7, to: 8 },
         tr => tr.join(5));
-      ist(str(set), "[0: [1-2, 4-5]]");
+      ist(str(set), '[0: [1-2, 4-5]]');
     });
 
-    it("rebuilds when a node is split", () => {
-      let { set } = buildMap(doc(p("foobar")), { from: 2, to: 3 }, { from: 5, to: 6 }, tr => tr.split(4));
-      ist(str(set), "[0: [1-2], 5: [1-2]]");
+    it('rebuilds when a node is split', () => {
+      let { set } = buildMap(doc(p('foobar')), { from: 2, to: 3 }, { from: 5, to: 6 }, tr => tr.split(4));
+      ist(str(set), '[0: [1-2], 5: [1-2]]');
     });
 
-    it("correctly rebuilds a deep structure", () => {
-      let { oldSet, set } = buildMap(doc(blockquote(p("foo")), blockquote(blockquote(p("bar")))),
+    it('correctly rebuilds a deep structure', () => {
+      let { oldSet, set } = buildMap(doc(blockquote(p('foo')), blockquote(blockquote(p('bar')))),
         { from: 3, to: 4 }, { from: 11, to: 12 },
         tr => tr.join(7));
-      ist(str(oldSet), "[0: [0: [1-2]], 7: [0: [0: [1-2]]]]");
-      ist(str(set), "[0: [0: [1-2], 5: [0: [1-2]]]]");
+      ist(str(oldSet), '[0: [0: [1-2]], 7: [0: [0: [1-2]]]]');
+      ist(str(set), '[0: [0: [1-2], 5: [0: [1-2]]]]');
     });
 
-    it("calls onRemove when dropping decorations", () => {
-      let d = doc(blockquote(p("hello"), p("abc")));
-      let set = build(d, { from: 3, to: 5, name: "a" }, { pos: 10, name: "b" });
+    it('calls onRemove when dropping decorations', () => {
+      let d = doc(blockquote(p('hello'), p('abc')));
+      let set = build(d, { from: 3, to: 5, name: 'a' }, { pos: 10, name: 'b' });
       let tr = new Transform(d).delete(2, 6), dropped: string[] = [];
       set.map(tr.mapping, tr.doc, { onRemove: o => dropped.push(o.name.toString()) });
       ist(JSON.stringify(dropped), '["a"]');
@@ -222,29 +264,29 @@ describe("DecorationSet", () => {
       ist(JSON.stringify(dropped2.sort()), '["a","b"]');
     });
 
-    it("respects the side option on widgets", () => {
-      let d = doc(p("foo"));
-      let set = build(d, { pos: 3, side: -1, name: "a" }, { pos: 3, name: "b" });
-      let tr = new Transform(d).replaceWith(3, 3, schema.text("ay"));
-      let result = set.map(tr.mapping, tr.doc).find().map(d => d.from + "-" + d.spec.name).sort().join(", ");
-      ist(result, "3-a, 5-b");
+    it('respects the side option on widgets', () => {
+      let d = doc(p('foo'));
+      let set = build(d, { pos: 3, side: -1, name: 'a' }, { pos: 3, name: 'b' });
+      let tr = new Transform(d).replaceWith(3, 3, schema.text('ay'));
+      let result = set.map(tr.mapping, tr.doc).find().map(d => d.from + '-' + d.spec.name).sort().join(', ');
+      ist(result, '3-a, 5-b');
     });
 
     it("doesn't doubly map decorations nested in multiple nodes", () => {
-      let d = doc(h1("u"), blockquote(p()));
+      let d = doc(h1('u'), blockquote(p()));
       let set = build(d, { pos: 5 });
-      let tr = new Transform(d).replaceWith(0, 3, schema.node("heading", { level: 1 }));
-      ist(set.map(tr.mapping, tr.doc).find().map(d => d.from).join(), "4");
+      let tr = new Transform(d).replaceWith(0, 3, schema.node('heading', { level: 1 }));
+      ist(set.map(tr.mapping, tr.doc).find().map(d => d.from).join(), '4');
     });
 
-    it("rebuilds subtrees correctly at an offset", () => {
-      let d = doc(p("foobar"), ul(li(p("abc")), li(p("b"))));
+    it('rebuilds subtrees correctly at an offset', () => {
+      let d = doc(p('foobar'), ul(li(p('abc')), li(p('b'))));
       let set = build(d, { pos: 18 });
       let tr = new Transform(d).join(16);
-      ist(set.map(tr.mapping, tr.doc).find().map(d => d.from).join(), "16");
+      ist(set.map(tr.mapping, tr.doc).find().map(d => d.from).join(), '16');
     });
 
-    it("properly maps decorations after deleted siblings", () => {
+    it('properly maps decorations after deleted siblings', () => {
       let d = doc(blockquote(blockquote(blockquote(p()), blockquote(p())),
         blockquote(blockquote(p()), blockquote(p()))));
       let set = build(d, { pos: 14 });
@@ -252,8 +294,8 @@ describe("DecorationSet", () => {
       ist(set.map(tr.mapping, tr.doc).find().length, 0);
     });
 
-    it("can map the content of nodes that moved in the same transaction", () => {
-      let d = doc(ul(li(p("a"))), p("bc"));
+    it('can map the content of nodes that moved in the same transaction', () => {
+      let d = doc(ul(li(p('a'))), p('bc'));
       let set = build(d, { from: 8, to: 10 });
       let tr = new Transform(d).step(new ReplaceAroundStep(0, 7, 2, 5, Slice.empty, 0, true));
       let mapped = set.map(tr.mapping, tr.doc).find()[0];
@@ -261,7 +303,7 @@ describe("DecorationSet", () => {
       ist(mapped.to, 6);
     });
 
-    it("can handle nodes moving up multiple levels", () => {
+    it('can handle nodes moving up multiple levels', () => {
       let d = doc(ul(li(p())));
       let set = build(d, { node: true, from: 2, to: 4 });
       let range = new NodeRange(d.resolve(2), d.resolve(4), 2);

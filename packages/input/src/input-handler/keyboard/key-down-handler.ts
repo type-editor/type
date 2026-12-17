@@ -10,11 +10,9 @@ import {
 } from '@type-editor/commands';
 import {browser, Direction} from '@type-editor/commons';
 import type {PmEditorView, PmInputState, PmTransaction} from '@type-editor/editor-types';
-import type {EditorState} from '@type-editor/state';
 
 import {
     COMPOSITION_KEY_CODE,
-    ENTER_KEY_CODE,
     KEY_ALT,
     KEY_ARROW_LEFT,
     KEY_ARROW_RIGHT,
@@ -24,7 +22,7 @@ import {
     KEY_META,
     KEY_SHIFT
 } from '../key-codes';
-import {keyEvent} from '../util/key-event';
+import {dispatchKey} from '../util/dispatch-key';
 import {setSelectionOrigin} from '../util/set-selection-origin';
 import {safariDownArrowBug} from './browser-hacks/safari-down-arrow-bug';
 import {isBackspaceKey} from './keys/is-backspace-key';
@@ -35,7 +33,6 @@ import {isLeftArrowKey} from './keys/is-left-arrow-key';
 import {isRightArrowKey} from './keys/is-right-arrow-key';
 import {isUpArrowKey} from './keys/is-up-arrow-key';
 import {findDirection} from './util/find-direction';
-import {inOrNearComposition} from './util/in-or-near-composition';
 
 
 // Delay for iOS Enter key fallback handling (ms)
@@ -49,26 +46,20 @@ const IOS_ENTER_FALLBACK_DELAY = 200;
 export function keyDownHandler(view: PmEditorView, event: KeyboardEvent): boolean {
     setMods(event, view.input);
 
-    // Don't handle key events during or immediately after composition
-    // to avoid interfering with IME input
-    if (inOrNearComposition(view, event)) {
+    // Don't handle key events during composition to avoid interfering with IME input
+    if (view.composing) {
         return false;
     }
 
     view.input.lastKeyCode = event.keyCode;
     view.input.lastKey = event.key;
     view.input.lastKeyCodeTime = Date.now();
+    view.input.lastKeyDispatched = false;
 
     // Chrome Android has a bug where Enter keys during composition get fired separately
     // from the composition events, causing double input. Suppress them here.
     if (browser.android && browser.chrome && event.key === KEY_ENTER) {
         return false;
-    }
-
-    // Flush pending DOM changes before handling the key, unless it's a composition key
-    // (key code 229 on some browsers indicates IME composition is active)
-    if (!event.isComposing || event.keyCode !== COMPOSITION_KEY_CODE) {
-        view.domObserver.forceFlush();
     }
 
     // On iOS, if we preventDefault enter key presses, the virtual
@@ -91,20 +82,24 @@ export function keyDownHandler(view: PmEditorView, event: KeyboardEvent): boolea
         // doesn't produce DOM changes that get handled normally
         view.input.lastIOSEnterFallbackTimeout = window.setTimeout(() => {
             if (view.input.lastIOSEnter === now) {
-                view.someProp('handleKeyDown', callbackFunc => callbackFunc(view, keyEvent(ENTER_KEY_CODE, 'Enter')));
+                dispatchKey(view, 'Enter');
                 view.input.lastIOSEnter = 0;
             }
         }, IOS_ENTER_FALLBACK_DELAY);
-
-    } else if (view.someProp('handleKeyDown', callbackFunc => callbackFunc(view, event))) {
-        event.preventDefault();
-        return true;
-    } else if(captureKeyDown(view, event)) {
-        event.preventDefault();
-        return true;
-    } else {
-        setSelectionOrigin(view, 'key');
+        return false;
     }
+
+    // Flush pending DOM changes before handling the key, unless it's a composition key
+    // (key code 229 on some browsers indicates IME composition is active)
+    if (event.keyCode !== COMPOSITION_KEY_CODE) {
+        view.domObserver.forceFlush(true);
+    }
+
+    if (dispatchKey(view, event) || captureKeyDown(view, event)) {
+        event.preventDefault();
+        return true;
+    }
+    setSelectionOrigin(view, 'key');
     return false;
 }
 
@@ -126,12 +121,12 @@ export function captureKeyDown(view: PmEditorView, event: KeyboardEvent): boolea
     // const mods: string = getMods(event);
 
     const dispatchFunction = (tr: PmTransaction) => { view.dispatch(tr); };
-    const editorState = view.state as EditorState;
+    const editorState = view.state;
 
     // Handle backspace and Mac Ctrl-h
     if (isBackspaceKey(key, event, view.input)) {
         return stopNativeHorizontalDeleteBackward(editorState, dispatchFunction, view) ||
-            skipIgnoredNodesBefore(view.state as EditorState, dispatchFunction, view);
+            skipIgnoredNodesBefore(view.state, dispatchFunction, view);
     }
 
     // Handle delete and Mac Ctrl-d

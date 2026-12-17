@@ -22,14 +22,15 @@ export class VueNodeView extends CoreNodeView<VueNodeViewComponent> implements V
 
         this._context = {
             contentRef: (element): void => {
-                if (element && element instanceof HTMLElement && this.contentDOM && element.firstChild !== this.contentDOM) {
-                    element.appendChild(this.contentDOM);
+                const target = element as Element | null;
+                if (target?.nodeType === Node.ELEMENT_NODE && this.contentDOM && target.firstChild !== this.contentDOM) {
+                    target.appendChild(this.contentDOM);
                 }
             },
             dom: this.dom,
             view: this.view,
-            getPos: this.getPos,
-            setAttrs: this.setAttrs,
+            getPos: (): number | undefined => this.getPos(),
+            setAttrs: (attrs): void => { this.setAttrs(attrs); },
             node: shallowRef(this.node),
             selected: shallowRef(this.selected),
             decorations: shallowRef(this.decorations),
@@ -46,17 +47,11 @@ export class VueNodeView extends CoreNodeView<VueNodeViewComponent> implements V
     }
 
     public updateContext(): void {
-        Object.entries({
-            node: this.node,
-            selected: this.selected,
-            decorations: this.decorations,
-            innerDecorations: this.innerDecorations,
-        }).forEach(([key, value]): void => {
-            const prev = this.context[key as 'node' | 'selected' | 'decorations' | 'innerDecorations'];
-            if (prev.value !== value) {
-                prev.value = value;
-            }
-        });
+        const ctx = this._context;
+        ctx.node.value = this.node;
+        ctx.selected.value = this.selected;
+        ctx.decorations.value = this.decorations;
+        ctx.innerDecorations.value = this.innerDecorations;
     };
 
     public render(): VueRendererComponent {

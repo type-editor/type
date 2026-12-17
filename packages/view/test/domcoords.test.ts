@@ -1,4 +1,4 @@
-import {afterEach, beforeEach, describe, expect, it,} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {JSDOM} from "jsdom";
 import {schema} from '@type-editor/test-builder';
 import {EditorState} from '@type-editor/state';
@@ -24,7 +24,7 @@ describe("domcoords - Bug Fixes and Edge Cases", () => {
         });
         document = dom.window.document;
         container = document.getElementById('editor');
-        global.document = document as any;
+        vi.stubGlobal('document', document);
         global.window = dom.window as any;
         global.Node = dom.window.Node as any;
         global.Range = dom.window.Range as any;

@@ -102,7 +102,8 @@ export class RegExpQuery extends AbstractQueryImpl implements QueryImpl {
                     lastMatch = currentMatch;
                 }
 
-                offset = currentMatch.index + 1;
+                // A Unicode regexp can match before lastIndex when it falls inside a surrogate pair.
+                offset = Math.max(offset, currentMatch.index) + 1;
             }
 
             if (lastMatch) {

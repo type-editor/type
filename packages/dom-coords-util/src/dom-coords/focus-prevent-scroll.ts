@@ -1,4 +1,4 @@
-import {hasOwnProperty, isUndefinedOrNull} from '@type-editor/commons';
+import {isUndefinedOrNull} from '@type-editor/commons';
 
 import type {ScrollPos} from '../types/dom-coords/ScrollPos';
 import {restoreScrollStack} from './util/restore-scroll-stack';
@@ -14,11 +14,6 @@ let preventScrollSupported: false | null | { preventScroll: boolean; } = null;
  * @param dom - The HTML element to focus without scrolling
  */
 export function focusPreventScroll(dom: HTMLElement): void {
-    // IE-specific API for focusing without scroll
-    if(hasOwnProperty(dom, 'setActive')) {
-        return (dom as any).setActive();
-    }
-
     // Use preventScroll if we know it's supported
     if (preventScrollSupported) {
         dom.focus(preventScrollSupported);

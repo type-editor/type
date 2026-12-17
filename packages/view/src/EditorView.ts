@@ -31,7 +31,6 @@ import type {
     PmDecoration,
     PmEditorState,
     PmEditorView,
-    PmInputState,
     PmPlugin,
     PmSelection,
     StateJSON,
@@ -45,7 +44,7 @@ import {
     type Schema,
     type Slice,
 } from '@type-editor/model';
-import { anchorInRightPlace, selectionToDOM, syncNodeSelection } from '@type-editor/selection-util';
+import { selectionToDOM } from '@type-editor/selection-util';
 import { EditorState, SelectionFactory, type Transaction } from '@type-editor/state';
 import { docViewDesc, type NodeViewDesc, type ViewDesc, ViewDescUpdater } from '@type-editor/viewdesc';
 
@@ -82,7 +81,7 @@ export class EditorView implements PmEditorView {
     /**
      * Manages input handling including keyboard, mouse, and composition events.
      */
-    private readonly inputState: PmInputState;
+    private readonly inputState: InputState;
 
     /**
      * Observes the DOM for external changes (e.g., from composition, spellcheck).
@@ -306,33 +305,54 @@ export class EditorView implements PmEditorView {
      * root if the editor is inside one.
      */
     get root(): Document | ShadowRoot {
+        // A detached editor has no meaningful root, so don't trust or keep a cached one
+        const connected: boolean = this._dom.isConnected;
+        if (!connected) {
+            this._root = null;
+        }
+
         // Return cached value if available for performance
         if (this._root) {
             return this._root;
         }
 
         // Walk up the parent chain to find the document or shadow root
-        let search: ParentNode | null = this._dom.parentNode;
+        let search: ParentNode | null = connected ? this._dom.parentNode : null;
         while (search) {
-            if (search.nodeType === DOCUMENT_NODE
-                // DocumentFragment (shadow root has .host property)
-                || (search.nodeType === DOCUMENT_FRAGMENT_NODE && (search as any).host)) {
-
-                // Polyfill getSelection for older browsers that don't support it on shadow roots
-                // This allows selection APIs to work consistently across document and shadow roots
-                if (!(search as any).getSelection) {
-                    Object.getPrototypeOf(search).getSelection = (): Selection => (search as Node).ownerDocument.getSelection();
+            const isDocument: boolean = search.nodeType === DOCUMENT_NODE;
+            const fragment: (DocumentFragment & {
+                host?: Element;
+                getSelection?: () => globalThis.Selection | null;
+            }) | null = search.nodeType === DOCUMENT_FRAGMENT_NODE
+                ? search as DocumentFragment & {
+                    host?: Element;
+                    getSelection?: () => globalThis.Selection | null;
                 }
-                // Cache and return the found root
-                this._root = search as Document | ShadowRoot;
+                : null;
+
+            if (isDocument || fragment?.host) {
+                const root: Document | ShadowRoot = search as Document | ShadowRoot;
+                const rootWithSelection: Document | ShadowRoot & {
+                    getSelection?: () => globalThis.Selection | null;
+                } = root;
+
+                // Polyfill getSelection for older browsers that don't support it on shadow roots.
+                if (typeof rootWithSelection.getSelection !== 'function') {
+                    const prototype: { getSelection?: () => globalThis.Selection | null } =
+                        Object.getPrototypeOf(rootWithSelection);
+                    prototype.getSelection = (): globalThis.Selection | null =>
+                        rootWithSelection.ownerDocument.getSelection();
+                }
+
+                this._root = root;
                 return this._root;
             }
             search = search.parentNode;
         }
 
-        // Fallback to global document if not yet attached to DOM
-        this._root = document;
-        return this._root;
+        // Fallback to global document if not yet attached to DOM (not cached,
+        // so that a later attachment, possibly into a shadow root, is noticed)
+        return document;
     }
 
     /**
@@ -454,7 +474,7 @@ export class EditorView implements PmEditorView {
      * @internal
      */
     get input(): InputState {
-        return this.inputState as InputState;
+        return this.inputState;
     }
 
     /**
@@ -468,8 +488,8 @@ export class EditorView implements PmEditorView {
     /**
      * The view's current editor state.
      */
-    get state(): EditorState {
-        return this.editorState as EditorState;
+    get state(): PmEditorState {
+        return this.editorState;
     }
 
     /**
@@ -492,7 +512,9 @@ export class EditorView implements PmEditorView {
 
     /**
      * Serializes the current editor state to a JSON string.
-     * This can be used to save the editor content and state for persistence.
+     *
+     * Built-in state fields are always included. Pass plugin fields when the
+     * serialized state should also contain plugin-specific data.
      *
      * @param pluginFields - Optional mapping of plugin fields to include in the serialization
      * @returns A JSON string representation of the editor state
@@ -505,7 +527,7 @@ export class EditorView implements PmEditorView {
      * ```
      */
     public toJSON(pluginFields?: Readonly<Record<string, PmPlugin>>): string {
-        return JSON.stringify(this.state.toJSON(pluginFields, true));
+        return JSON.stringify(this.state.toJSON(pluginFields));
     }
 
     /**
@@ -723,7 +745,7 @@ export class EditorView implements PmEditorView {
         if (!isUndefinedOrNull(directProp)) {
             const result = callbackFunc ? callbackFunc(directProp) : directProp;
             if (result) {
-                return result as Result | NonNullable<EditorProps[PropName]>;
+                return result;
             }
         }
 
@@ -733,7 +755,7 @@ export class EditorView implements PmEditorView {
             if (!isUndefinedOrNull(pluginProp)) {
                 const result = callbackFunc ? callbackFunc(pluginProp) : pluginProp;
                 if (result) {
-                    return result as Result | NonNullable<EditorProps[PropName]>;
+                    return result;
                 }
             }
         }
@@ -746,7 +768,7 @@ export class EditorView implements PmEditorView {
                 if (!isUndefinedOrNull(pluginProp)) {
                     const result = callbackFunc ? callbackFunc(pluginProp) : pluginProp;
                     if (result) {
-                        return result as Result | NonNullable<EditorProps[PropName]>;
+                        return result;
                     }
                 }
             }
@@ -771,24 +793,7 @@ export class EditorView implements PmEditorView {
     public hasFocus(): boolean {
         const activeElement: Element = this.root.activeElement;
 
-        // Standard case for non-IE browsers - simple equality check
-        if (!browser.ie) {
-            return activeElement === this._dom;
-        }
-
-        // IE workaround: handle focus correctly when resize handles are shown
-        // In IE, when the cursor is inside an element with resize handles,
-        // activeElement will be that element instead of this.dom
-        if (activeElement === this._dom) {
-            return true;
-        }
-
-        if (!activeElement || !this._dom.contains(activeElement)) {
-            return false;
-        }
-
-        // Consider focused if activeElement is inside editor and not in a contenteditable=false region
-        return this.hasNoNonEditableAncestor(activeElement);
+        return activeElement === this._dom;
     }
 
     /**
@@ -844,7 +849,7 @@ export class EditorView implements PmEditorView {
      * });
      * ```
      */
-    public posAtCoords(coords: { left: number, top: number; }): { pos: number, inside: number; } | null {
+    public posAtCoords(coords: { left: number, top: number; }): { pos: number, inside: number, affinity: -1 | 0 | 1; } | null {
         return posAtCoords(this, coords);
     }
 
@@ -909,7 +914,7 @@ export class EditorView implements PmEditorView {
      */
     public nodeDOM(pos: number): Node | null {
         const desc: ViewDesc = this._docView.descAt(pos);
-        return desc ? (desc as NodeViewDesc).nodeDOM : null;
+        return desc ? desc.nodeDOM : null;
     }
 
     /**
@@ -1049,7 +1054,7 @@ export class EditorView implements PmEditorView {
      * @returns The DOM selection range with focus and anchor information
      */
     public domSelectionRange(): DOMSelectionRange {
-        const selection: Selection = this.domSelection();
+        const selection: Selection | null = this._dom.isConnected ? this.domSelection() : null;
         if (!selection) {
             return {
                 focusNode: null,
@@ -1229,7 +1234,7 @@ export class EditorView implements PmEditorView {
         // Stop observing to prevent our own changes from triggering the observer
         this._domObserver.stop();
 
-        // Work around Chrome/IE/Edge selection issues when DOM changes
+        // Work around Chrome selection issues when DOM changes
         let forceSelUpdate: boolean = this.needsForceSelectionUpdate(prevState, newState, updateDoc);
 
         if (updateDoc) {
@@ -1259,13 +1264,9 @@ export class EditorView implements PmEditorView {
             }
         }
 
-        // Update selection in DOM - skip if mouse is down and selection hasn't changed
-        if (this.shouldUpdateSelection(forceSelUpdate)) {
-            selectionToDOM(this, forceSelUpdate);
-        } else {
-            syncNodeSelection(this, newState.selection);
-            this._domObserver.setCurSelection();
-        }
+        // The mouse handler drives the selection (the default action of mousedown is
+        // prevented), so the DOM selection must always be synced, even while the mouse is down.
+        selectionToDOM(this, forceSelUpdate);
 
         // Resume observing for external DOM changes
         this._domObserver.start();
@@ -1281,24 +1282,11 @@ export class EditorView implements PmEditorView {
      */
     private needsForceSelectionUpdate(prevState: PmEditorState, newState: PmEditorState, updateDoc: boolean): boolean {
         return updateDoc
-            && (browser.ie || browser.chrome)
+            && browser.chrome
             && !this.composing
             && !prevState.selection.empty
             && !newState.selection.empty
             && this.selectionContextChanged(prevState.selection, newState.selection);
-    }
-
-    /**
-     * Determines if selection should be updated in the DOM.
-     *
-     * @param forceUpdate - Whether to force the update
-     * @returns true if selection should be updated
-     */
-    private shouldUpdateSelection(forceUpdate: boolean): boolean {
-        return forceUpdate
-            || !(this.inputState.mouseDown
-                && this._domObserver.currentSelection.eq(this.domSelectionRange())
-                && anchorInRightPlace(this));
     }
 
     /**
@@ -1395,17 +1383,22 @@ export class EditorView implements PmEditorView {
         let foundPosition = -1;
 
         // First try: check if node is still at the same position (common case)
-        if (this.editorState.doc.nodeAt(selection.from) === selection.node) {
+        if (
+            selection.from < this.state.doc.content.size
+            && this.editorState.doc.nodeAt(selection.from) === selection.node
+        ) {
             foundPosition = selection.from;
         } else {
             // Second try: adjust position based on document size change
             // This handles cases where content was added/removed before the dragged node
-            const docSizeDiff: number = this.editorState.doc.content.size - prevState.doc.content.size;
+            const docSizeDiff: number =
+                this.editorState.doc.content.size - prevState.doc.content.size;
             const potentialPosition: number = selection.from + docSizeDiff;
 
             // Verify the adjusted position is valid and contains the same node
             if (potentialPosition >= 0 && potentialPosition <= this.editorState.doc.content.size) {
-                const nodeAtNewPosition: PmNode | null = this.editorState.doc.nodeAt(potentialPosition);
+                const nodeAtNewPosition: PmNode | null =
+                    this.editorState.doc.nodeAt(potentialPosition);
                 if (nodeAtNewPosition === selection.node) {
                     foundPosition = potentialPosition;
                 }
@@ -1420,25 +1413,6 @@ export class EditorView implements PmEditorView {
                 ? SelectionFactory.createNodeSelection(this.editorState.doc, foundPosition)
                 : undefined
         );
-    }
-
-    /**
-     * Checks if the given element has no non-editable ancestors within the editor DOM.
-     *
-     * @param element - The element to check
-     * @returns true if no ancestor has contenteditable="false"
-     */
-    private hasNoNonEditableAncestor(element: Element): boolean {
-        let current: Element | null = element;
-
-        while (current && current !== this._dom && this._dom.contains(current)) {
-            if ((current as HTMLElement).contentEditable === 'false') {
-                return false;
-            }
-            current = current.parentElement;
-        }
-
-        return true;
     }
 
     /**
@@ -1556,7 +1530,7 @@ export class EditorView implements PmEditorView {
 
     /**
      * Checks if the selection context (the parent node at shared depth) has changed.
-     * Used to detect when a forced selection update is needed in Chrome/IE/Edge.
+     * Used to detect when a forced selection update is needed in Chrome.
      *
      * @param oldSelection - The previous selection
      * @param newSelection - The new selection

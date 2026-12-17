@@ -44,6 +44,10 @@ describe("Fragment", () => {
         it("notices a different attribute", () =>
             start(doc(p("a"), "<a>", h1("foo")),
                 doc(p("a"), h2("foo"))));
+
+        it("doesn't start in the middle of a surrogate pair", () => {
+            start(doc(p('<a>𝛿')), doc(p('𝛾')));
+        });
     });
 
     describe("findDiffEnd", () => {
@@ -87,5 +91,9 @@ describe("Fragment", () => {
         it("handles a similar start", () =>
             end(doc("<a>", p("hello")),
                 doc(p("hey"), p("hello"))));
+
+        it("doesn't end in the middle of a surrogate pair", () => {
+            end(doc(p('𝋾<a>')), doc(p('𝛾')));
+        });
     });
 });

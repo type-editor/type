@@ -72,7 +72,7 @@ export default ({mode}) => {
             assetsDir: '',
             emptyOutDir: mode === 'development',
             minify: 'oxc',
-            rollupOptions: {
+            rolldownOptions: {
                 input: {
                     main: mode === 'development' ? 'index.html' : 'index-web.html',
                     plain: 'plain/index.html',

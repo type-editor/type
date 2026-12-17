@@ -1,208 +1,117 @@
-import {browser, ELEMENT_NODE} from '@type-editor/commons';
-import type {PmEditorView, PmMouseDown, PmSelection, PmTransaction} from '@type-editor/editor-types';
-import type {Node, ResolvedPos} from '@type-editor/model';
-import {selectionToDOM} from '@type-editor/selection-util';
+import {browser} from '@type-editor/commons';
+import type {PmEditorView, PmMouseDown, PmSelection} from '@type-editor/editor-types';
+import type {PmNode, ResolvedPos} from '@type-editor/model';
+import {selectionBetween} from '@type-editor/selection-util';
 import {Selection, SelectionFactory} from '@type-editor/state';
-import {type NodeViewDesc, ViewDescUtil} from '@type-editor/viewdesc';
 
+import {type ClickType, runClickHandlers} from './click-handlers';
+import {getWordAt} from './get-word-at';
+import {selectionForTripleClick} from './selection-for-triple-click';
+
+/** A document position found for mouse coordinates. */
+export interface MousePos {
+    pos: number;
+    inside: number;
+    affinity: -1 | 0 | 1;
+}
+
+interface SelectionRange {
+    from: number;
+    to: number;
+}
+
+interface DragInfo {
+    node: PmNode;
+    elt: Element | undefined;
+    pos: number;
+    addAttr: boolean;
+}
+
+// Min mouse movement to consider as drag vs click (px)
+const MOUSE_MOVE_THRESHOLD = 8;
+
+const SELECT_NODE_MODIFIER: 'metaKey' | 'ctrlKey' = browser.mac ? 'metaKey' : 'ctrlKey';
 
 /**
- * Manages mouse down state and handles mouse-based text selection and dragging.
- * Tracks the initial state, sets up drag attributes if needed, and handles
- * mouse move and mouse up events.
+ * Manages a mouse press in the editor. Creates the editor selection for the
+ * pressed position (and for the positions the mouse is dragged over), unless
+ * the press may start dragging a node or the selected content.
  */
 export class MouseDown implements PmMouseDown {
 
-    // Delay for setting contentEditable on Firefox (ms)
-    private static readonly GECKO_DRAGGABLE_DELAY = 20;
-    // Min mouse movement to consider as drag vs click (px)
-    private static readonly MOUSE_MOVE_THRESHOLD = 4;
-
-    /** The document state when the mouse down occurred */
-    private readonly startDoc: Node;
-
-    /** Whether node selection mode is active (modifier key pressed) */
+    /** The document when the mouse press started */
+    private readonly startDoc: PmNode;
+    /** Whether the node selection modifier key was held */
     private readonly selectNode: boolean;
-    /** Information about a potential drag operation, if applicable */
-    private readonly _mightDrag: { node: Node, pos: number, addAttr: boolean, setUneditable: boolean; } | null = null;
-    /** The target DOM element for the mouse down */
-    private readonly target: HTMLElement | null;
-    /** The editor view */
-    private readonly view: PmEditorView;
-    /** The document position where mouse down occurred */
-    private readonly pos: { pos: number, inside: number; };
-    /** The original mouse event */
-    private readonly event: MouseEvent;
-    /** Whether DOM was flushed before this mouse down */
-    private readonly flushed: boolean;
-    /** Bound mouseup handler */
-    private readonly upHandler: (event: MouseEvent) => void;
-    /** Bound mousemove handler */
-    private readonly moveHandler: (event: MouseEvent) => void;
-
-    /** Whether to allow default browser selection behavior */
-    private _allowDefault: boolean;
-    /** Whether selection sync should be delayed until after event handling */
-    private _delayedSelectionSync = false;
+    /** True if this is a shift selection */
+    private readonly extend: boolean;
+    /** Information about the node (or selection) that this press may drag */
+    private _mightDrag: DragInfo | boolean;
+    private didMove = false;
+    private lastPos = -1;
 
     /**
-     * Creates a new MouseDown handler.
-     * @param view - The editor view
-     * @param pos - The document position where the mouse down occurred
-     * @param event - The mouse event
-     * @param flushed - Whether the DOM was flushed before this event
+     * Anchor for the selection. With shift held, this will be the original
+     * start selection. Otherwise, it'll be the selection created for the
+     * initial position.
      */
-    constructor(view: PmEditorView,
-                pos: { pos: number, inside: number; },
-                event: MouseEvent,
-                flushed: boolean) {
-        this.view = view;
-        this.pos = pos;
-        this.event = event;
+    private anchorRange: SelectionRange | null = null;
+    /**
+     * If the document changes during selection, we try to reconstruct an
+     * anchor from the (document-relative) coordinates of the old one.
+     */
+    private anchorDoc: PmNode;
+    private readonly anchorOffset: { x: number, y: number; };
+
+    private readonly upHandler: (event: MouseEvent) => void;
+    private readonly moveHandler: (event: MouseEvent) => void;
+
+    /**
+     * @param view - The editor view
+     * @param startPos - The document position where the mouse press occurred
+     * @param event - The mousedown event
+     * @param type - Whether this is a single, double, or triple click
+     */
+    constructor(private readonly view: PmEditorView,
+                private readonly startPos: MousePos,
+                private readonly event: MouseEvent,
+                private readonly type: ClickType) {
         this.startDoc = view.state.doc;
-        this.selectNode = browser.mac ? event.metaKey : event.ctrlKey;
-        this._allowDefault = event.shiftKey;
+        this.selectNode = event[SELECT_NODE_MODIFIER];
+        this.extend = event.shiftKey;
+        this.anchorDoc = this.startDoc;
 
-        const MOUSE_LEFT_BUTTON = 0;
-
-        let targetNode: Node;
-        let targetPos: number;
-
-        if (pos.inside > -1) {
-            targetNode = view.state.doc.nodeAt(pos.inside);
-            targetPos = pos.inside;
-        } else {
-            const $pos: ResolvedPos = view.state.doc.resolve(pos.pos);
-            targetNode = $pos.parent;
-            targetPos = $pos.depth ? $pos.before() : 0;
-        }
-
-        const target: HTMLElement = flushed ? null : event.target as HTMLElement;
-        const targetDesc: NodeViewDesc = target ? ViewDescUtil.nearestNodeViewDesc(view.docView, target) : null;
-        this.target = targetDesc?.nodeDOM.nodeType === ELEMENT_NODE ? targetDesc.nodeDOM as HTMLElement : null;
-
-        const {selection} = view.state;
-        // Check if this might be the start of a drag operation
-        const isLeftButtonOnDraggableNode: boolean = event.button === MOUSE_LEFT_BUTTON
-            && targetNode.type.spec.draggable
-            && targetNode.type.spec.selectable;
-        const isClickOnSelectedNode: boolean = selection.isNodeSelection()
-            && selection.from <= targetPos
-            && selection.to > targetPos;
-
-        if (isLeftButtonOnDraggableNode || isClickOnSelectedNode) {
-            this._mightDrag = {
-                node: targetNode,
-                pos: targetPos,
-                addAttr: this.target && !this.target.draggable,
-                setUneditable: this.target && browser.gecko && !this.target.hasAttribute('contentEditable')
+        const startBase = docBase(view);
+        if (this.extend) {
+            const sel: PmSelection = view.state.selection;
+            const isNodeSel: boolean = sel.isNodeSelection();
+            this.anchorRange = isNodeSel ? {from: sel.from, to: sel.to} : {from: sel.anchor, to: sel.anchor};
+            const rect = isNodeSel
+                ? (view.nodeDOM(sel.from) as HTMLElement).getBoundingClientRect()
+                : view.coordsAtPos(sel.anchor);
+            this.anchorOffset = {
+                x: (rect.left + rect.right) / 2 - startBase.x,
+                y: (rect.top + rect.bottom) / 2 - startBase.y
             };
+        } else {
+            this.anchorOffset = {x: event.clientX - startBase.x, y: event.clientY - startBase.y};
         }
 
-        // Set up DOM attributes needed for dragging to work properly in different browsers
-        if (this.target
-            && this._mightDrag
-            && (this._mightDrag.addAttr || this._mightDrag.setUneditable)) {
-            this.view.domObserver.stop();
+        this._mightDrag = type === 'singleClick' ? this.findMightDrag() : false;
 
-            // Make element draggable if not already
-            if (this._mightDrag.addAttr) {
-                this.target.draggable = true;
-            }
-
-            // Firefox requires contentEditable=false for drag-and-drop to work on node selections
-            if (this._mightDrag.setUneditable) {
-                setTimeout(() => {
-                    if (this.view.input.mouseDown === this) {
-                        this.target.setAttribute('contentEditable', 'false');
-                    }
-                }, MouseDown.GECKO_DRAGGABLE_DELAY);
-            }
-            this.view.domObserver.start();
-        }
-
-        this.upHandler = this.up.bind(this) as (event: MouseEvent) => void;
-        this.moveHandler = this.move.bind(this) as (event: MouseEvent) => void;
-
+        this.upHandler = this.up.bind(this);
+        this.moveHandler = this.move.bind(this);
         view.root.addEventListener('mouseup', this.upHandler);
         view.root.addEventListener('mousemove', this.moveHandler);
 
-        this.setSelectionOrigin(view, 'pointer');
-    }
-
-
-    /** Whether to allow default browser selection behavior */
-    get allowDefault(): boolean {
-        return this._allowDefault;
-    }
-
-    /** Set whether selection sync should be delayed */
-    set delayedSelectionSync(sync: boolean) {
-        this._delayedSelectionSync = sync;
+        if (!this._mightDrag) {
+            this.select(this.startPos);
+        }
     }
 
     /** Information about a potential drag operation */
-    get mightDrag(): { node: Node, pos: number, addAttr: boolean, setUneditable: boolean; } | null {
+    get mightDrag(): DragInfo | boolean {
         return this._mightDrag;
-    }
-
-    /**
-     * Updates the editor selection, focusing the editor if necessary and
-     * dispatching a transaction if the selection changed.
-     * @param view - The editor view
-     * @param selection - The new selection
-     * @param origin - The origin of the selection change (e.g., 'pointer')
-     */
-    public static updateSelection(view: PmEditorView, selection: PmSelection, origin: string): void {
-        if (!view.focused) {
-            view.focus();
-        }
-
-        if (view.state.selection.eq(selection)) {
-            return;
-        }
-
-        const transaction: PmTransaction = view.state.transaction.setSelection(selection);
-        if (origin === 'pointer') {
-            transaction.setMeta('pointer', true);
-        }
-
-        view.dispatch(transaction);
-    }
-
-    /**
-     * Runs click handlers (handleClickOn, handleDoubleClickOn, handleTripleClickOn)
-     * for nodes in the editor tree, traversing from the clicked position up through
-     * parent nodes.
-     * @param view - The editor view
-     * @param propName - The name of the handler prop to invoke
-     * @param pos - The document position where the click occurred
-     * @param inside - The position inside the clicked node (-1 if not inside a node)
-     * @param event - The mouse event
-     * @returns True if a handler processed the click
-     */
-    public static runHandlerOnContext(view: PmEditorView,
-                                      propName: 'handleClickOn' | 'handleDoubleClickOn' | 'handleTripleClickOn',
-                                      pos: number,
-                                      inside: number,
-                                      event: MouseEvent): boolean {
-        if (inside === -1) {
-            return false;
-        }
-
-        const $pos: ResolvedPos = view.state.doc.resolve(inside);
-
-        // Walk up the node hierarchy from innermost to outermost,
-        // giving each node a chance to handle the click
-        for (let i = $pos.depth + 1; i > 0; i--) {
-            if (view.someProp(propName, callbackFunc => i > $pos.depth
-                ? callbackFunc(view, pos, $pos.nodeAfter, $pos.before(i), event, true)
-                : callbackFunc(view, pos, $pos.node(i), $pos.before(i), event, false))) {
-
-                return true;
-            }
-        }
-        return false;
     }
 
     /**
@@ -213,31 +122,56 @@ export class MouseDown implements PmMouseDown {
         this.view.root.removeEventListener('mouseup', this.upHandler);
         this.view.root.removeEventListener('mousemove', this.moveHandler);
 
-        if (this._mightDrag && this.target) {
-            this.view.domObserver.stop();
-
-            if (this._mightDrag.addAttr) {
-                this.target.removeAttribute('draggable');
-            }
-
-            if (this._mightDrag.setUneditable) {
-                this.target.removeAttribute('contentEditable');
-            }
-
-            this.view.domObserver.start();
+        if (this.view.input.mouseDown === this) {
+            this.view.input.mouseDown = null;
         }
 
-        if (this._delayedSelectionSync) {setTimeout(() => {
-            selectionToDOM(this.view);
-        });}
-
-        this.view.input.mouseDown = null;
+        const drag: DragInfo | boolean = this._mightDrag;
+        if (typeof drag === 'object' && drag.addAttr) {
+            this.view.domObserver.stopped(() => { drag.elt.removeAttribute('draggable'); });
+        }
     }
 
     /**
-     * Handles mouse up events, finalizing the selection or click action.
-     * @param event - The mouse up event
+     * Determines whether the press may be the start of a drag, and prepares
+     * the DOM (makes the element draggable) when it is.
      */
+    private findMightDrag(): DragInfo | boolean {
+        const {view, startPos} = this;
+        const {selection} = view.state;
+        let targetNode: PmNode;
+        let targetPos: number;
+        let targetSelected = false;
+
+        if (selection.isNodeSelection() && selection.from <= startPos.pos && startPos.pos < selection.to) {
+            targetPos = selection.from;
+            targetNode = selection.node;
+            targetSelected = true;
+        } else if (startPos.inside > -1) {
+            targetNode = view.state.doc.nodeAt(startPos.inside);
+            targetPos = startPos.inside;
+        } else {
+            const $pos: ResolvedPos = view.state.doc.resolve(startPos.pos);
+            targetNode = $pos.parent;
+            targetPos = $pos.depth ? $pos.before() : -1;
+        }
+
+        if (targetSelected
+            || (targetPos > -1 && targetNode.type.spec.draggable && targetNode.type.spec.selectable)) {
+
+            const elt = view.docView.descAt(targetPos)?.nodeDOM as HTMLElement | undefined;
+            const info: DragInfo = {node: targetNode, elt, pos: targetPos, addAttr: false};
+            if (elt && !elt.draggable) {
+                info.addAttr = true;
+                view.domObserver.stopped(() => {
+                    elt.draggable = true;
+                });
+            }
+            return info;
+        }
+        return isInSelection(view, this.event);
+    }
+
     private up(event: MouseEvent): void {
         this.done();
 
@@ -245,183 +179,170 @@ export class MouseDown implements PmMouseDown {
             return;
         }
 
-        let pos: { pos: number, inside: number; } | null = this.pos;
+        let pos: MousePos | null = this.startPos;
         if (this.view.state.doc !== this.startDoc) {
-            pos = this.view.posAtCoords({
-                left: event.clientX,
-                top: event.clientY
-            });
+            pos = this.view.posAtCoords({left: event.clientX, top: event.clientY});
         }
-
-        this.updateAllowDefault(event);
-        if (this._allowDefault || !pos) {
-            this.setSelectionOrigin(this.view, 'pointer');
+        if (!pos) {
             return;
         }
 
-        if (this.handleSingleClick(this.view, pos.pos, pos.inside, event, this.selectNode)) {
-            event.preventDefault();
-            return;
+        let handled = false;
+        if (!this.didMove) {
+            handled = runClickHandlers(this.view, this.type, pos.pos, pos.inside, event, this.selectNode);
         }
-
-        const MOUSE_LEFT_BUTTON = 0;
-        const CHROME_SELECTION_TOLERANCE = 2;
-
-        // Determine if we need to force a selection update due to browser quirks
-        const shouldForceSelection = event.button === MOUSE_LEFT_BUTTON && (
-            this.flushed
-            // Safari ignores clicks on draggable elements, so we need to force selection
-            || (browser.safari && this._mightDrag && !this._mightDrag.node.isAtom)
-            // Chrome has a bug where it shows a hidden cursor for node selections
-            // but reports the node as selected. If clicking near that hidden cursor,
-            // force a proper selection to avoid confusing behavior.
-            || (browser.chrome
-                && !this.view.state.selection.visible
-                && Math.min(
-                    Math.abs(pos.pos - this.view.state.selection.from),
-                    Math.abs(pos.pos - this.view.state.selection.to)
-                ) <= CHROME_SELECTION_TOLERANCE)
-        );
-
-        if (shouldForceSelection) {
-            MouseDown.updateSelection(this.view, Selection.near(this.view.state.doc.resolve(pos.pos)), 'pointer');
-            event.preventDefault();
-        } else {
-            this.setSelectionOrigin(this.view, 'pointer');
+        if (!handled && this.lastPos < 0) {
+            this.select(pos);
         }
+        event.preventDefault();
     }
 
-    /**
-     * Handles mouse move events during a mouse down operation.
-     * @param event - The mouse move event
-     */
     private move(event: MouseEvent): void {
-        this.updateAllowDefault(event);
-        this.setSelectionOrigin(this.view, 'pointer');
         if (event.buttons === 0) {
             this.done();
+            return;
         }
+
+        if (!this.didMove
+            && (Math.abs(this.event.clientX - event.clientX) > MOUSE_MOVE_THRESHOLD
+                || Math.abs(this.event.clientY - event.clientY) > MOUSE_MOVE_THRESHOLD)) {
+            this.didMove = true;
+            this._mightDrag = false;
+        }
+
+        if (!this._mightDrag) {
+            const pos = this.view.posAtCoords({left: event.clientX, top: event.clientY});
+            if (pos) {
+                this.select(pos);
+            }
+        }
+        event.preventDefault();
     }
 
     /**
-     * Updates the allowDefault flag if the mouse has moved beyond the threshold,
-     * indicating the user is dragging rather than clicking.
-     * @param event - The current mouse event
+     * Updates the editor selection for the given mouse position, extending
+     * from the anchor range created at the start of the press.
      */
-    private updateAllowDefault(event: MouseEvent): void {
-        if (!this._allowDefault
-            && (Math.abs(this.event.x - event.clientX) > MouseDown.MOUSE_MOVE_THRESHOLD
-                || Math.abs(this.event.y - event.clientY) > MouseDown.MOUSE_MOVE_THRESHOLD)) {
-            this._allowDefault = true;
+    private select(pos: MousePos): void {
+        if (pos.pos === this.lastPos) {
+            return;
         }
-    }
+        const first: boolean = this.lastPos < 0;
+        if (!first) {
+            this.didMove = true;
+        }
+        this.lastPos = pos.pos;
 
-    /**
-     * Handles a single click in the editor. Runs custom handlers first, then
-     * attempts to select a node or leaf based on the selectNode flag.
-     * @param view - The editor view
-     * @param pos - The document position where the click occurred
-     * @param inside - The position inside the clicked node
-     * @param event - The mouse event
-     * @param selectNode - Whether to attempt node selection (when modifier key is pressed)
-     * @returns True if the click was handled
-     */
-    private handleSingleClick(view: PmEditorView,
-                              pos: number,
-                              inside: number,
-                              event: MouseEvent,
-                              selectNode: boolean): boolean {
-        if (MouseDown.runHandlerOnContext(view, 'handleClickOn', pos, inside, event)) {
-            return true;
+        const {view} = this;
+        const {doc} = view.state;
+        let selection: PmSelection | null = this.rangeForPos(doc, pos, first);
+        if (!selection) {
+            return;
         }
 
-        view.someProp('handleClick', callbackFunc => callbackFunc(view, pos, event));
-
-        if (selectNode) {
-            return this.selectClickedNode(view, inside);
-        }
-        return this.selectClickedLeaf(view, inside);
-    }
-
-    /**
-     * Attempts to select a node at the clicked position, cycling through node
-     * selections when clicking on already-selected nodes with selectNode modifier.
-     * @param view - The editor view
-     * @param inside - The position inside the clicked node
-     * @returns True if a selectable node was found and selected
-     */
-    private selectClickedNode(view: PmEditorView, inside: number): boolean {
-        if (inside === -1) {
-            return false;
-        }
-
-        const selection: PmSelection = view.state.selection;
-        let selectedNode: Node;
-        let selectAt: number;
-
-        if (selection.isNodeSelection()) {
-            selectedNode = selection.node;
-        }
-
-        const $pos: ResolvedPos = view.state.doc.resolve(inside);
-
-        // Walk up the node tree to find selectable nodes
-        for (let i = $pos.depth + 1; i > 0; i--) {
-            const node: Node = i > $pos.depth ? $pos.nodeAfter : $pos.node(i);
-
-            if (Selection.isNodeSelectable(node)) {
-                // If we're clicking on an already selected node, select its parent instead
-                // (allowing users to "cycle out" of nested selections)
-                if (selectedNode && selection.$from.depth > 0
-                    && i >= selection.$from.depth
-                    && $pos.before(selection.$from.depth + 1) === selection.$from.pos) {
-
-                    selectAt = $pos.before(selection.$from.depth);
-                } else {
-                    selectAt = $pos.before(i);
-                }
-
-                break;
+        if (first && !this.extend) {
+            this.anchorRange = selection;
+        } else {
+            if (!doc.eq(this.anchorDoc)) {
+                this.restoreAnchor();
+            }
+            if (this.anchorRange && this.anchorRange.from < selection.from) {
+                selection = selectionBetween(view, doc.resolve(this.anchorRange.from), doc.resolve(selection.to));
+            } else if (this.anchorRange && this.anchorRange.to > selection.to) {
+                selection = selectionBetween(view, doc.resolve(this.anchorRange.to), doc.resolve(selection.from));
             }
         }
 
-        if (selectAt !== null) {
-            MouseDown.updateSelection(view, SelectionFactory.createNodeSelection(view.state.doc, selectAt), 'pointer');
-            return true;
-        } else {
-            return false;
+        if (first || !selection.eq(view.state.selection)) {
+            view.input.mouseSelecting = pos;
+            try {
+                view.dispatch(view.state.transaction.setSelection(selection).setMeta('pointer', true).scrollIntoView());
+            } finally {
+                view.input.mouseSelecting = null;
+            }
+        }
+    }
+
+    /** The selection a click of this press's type would create at the position. */
+    private rangeForPos(doc: PmNode, pos: MousePos, first: boolean): PmSelection | null {
+        switch (this.type) {
+            case 'singleClick':
+                return clickedRange(this.view, doc, pos);
+            case 'doubleClick':
+                return getWordAt(doc, pos.pos);
+            default:
+                return selectionForTripleClick(doc, pos.inside, first);
         }
     }
 
     /**
-     * Attempts to select a leaf node (atom) at the clicked position if it's selectable.
-     * @param view - The editor view
-     * @param inside - The position inside the clicked node
-     * @returns True if a selectable leaf node was found and selected
+     * Re-derives the anchor range after the document changed during the
+     * selection, by mapping it through the change when possible, and by
+     * re-querying the screen coordinates when not.
      */
-    private selectClickedLeaf(view: PmEditorView, inside: number): boolean {
-        if (inside === -1) {
-            return false;
+    private restoreAnchor(): void {
+        const range: SelectionRange | null = this.anchorRange;
+        if (!range) {
+            return;
         }
 
-        const $pos: ResolvedPos = view.state.doc.resolve(inside);
-        const node: Node = $pos.nodeAfter;
+        const oldDoc: PmNode = this.anchorDoc;
+        const newDoc: PmNode = this.view.state.doc;
+        const diffStart: number | null = oldDoc.content.findDiffStart(newDoc.content);
+        let diffEnd: { a: number; b: number } | null;
 
-        if (node && node.isAtom && Selection.isNodeSelectable(node)) {
-            MouseDown.updateSelection(view, SelectionFactory.createNodeSelection($pos), 'pointer');
-            return true;
+        if (diffStart !== null && diffStart >= range.to) {
+            // Change is after the anchor, stay in place
+        } else if ((diffEnd = oldDoc.content.findDiffEnd(newDoc.content)) && diffEnd.a <= range.from) {
+            // Change is before the anchor. Offset
+            const offset: number = newDoc.content.size - oldDoc.content.size;
+            this.anchorRange = {from: range.from + offset, to: range.to + offset};
+        } else {
+            // Try to re-query the screen coords
+            const base = docBase(this.view);
+            const pos = this.view.posAtCoords({left: this.anchorOffset.x + base.x, top: this.anchorOffset.y + base.y});
+            this.anchorRange = pos ? this.rangeForPos(newDoc, pos, false) : null;
         }
+        this.anchorDoc = newDoc;
+    }
+}
 
+/** The document-relative origin of the editor, used to track positions across scrolling and layout changes. */
+function docBase(view: PmEditorView): { x: number, y: number; } {
+    const rect: DOMRect = view.dom.getBoundingClientRect();
+    return {x: rect.left - view.dom.scrollLeft, y: rect.top - view.dom.scrollTop};
+}
+
+/** The selection for a plain click at the position: a node selection for selectable atoms, a text selection otherwise. */
+function clickedRange(view: PmEditorView, doc: PmNode, pos: MousePos): PmSelection {
+    if (pos.inside > -1) {
+        const target: PmNode = doc.nodeAt(pos.inside);
+        if (target.isAtom && Selection.isNodeSelectable(target)) {
+            return SelectionFactory.createNodeSelection(doc, pos.inside);
+        }
+    }
+    const $pos: ResolvedPos = doc.resolve(pos.pos);
+    return selectionBetween(view, $pos, $pos, pos.affinity);
+}
+
+/** Whether the mouse event happened on top of the currently selected (non-empty) content. */
+function isInSelection(view: PmEditorView, event: MouseEvent): boolean {
+    const {selection} = view.state;
+    if (selection.empty) {
         return false;
     }
 
-    /**
-     * Records the origin of a selection change for tracking purposes.
-     * @param view - The editor view
-     * @param origin - The origin type (e.g., 'key', 'pointer', 'paste')
-     */
-    private setSelectionOrigin(view: PmEditorView, origin: string): void {
-        view.input.lastSelectionOrigin = origin;
-        view.input.lastSelectionTime = Date.now();
+    const sel: ReturnType<PmEditorView['domSelection']> = view.domSelection();
+    if (!sel || sel.rangeCount === 0) {
+        return true;
     }
+
+    const rects: DOMRectList = sel.getRangeAt(0).getClientRects();
+    for (const rect of rects) {
+        if (rect.left <= event.clientX && rect.right >= event.clientX
+            && rect.top <= event.clientY && rect.bottom >= event.clientY) {
+            return true;
+        }
+    }
+    return false;
 }

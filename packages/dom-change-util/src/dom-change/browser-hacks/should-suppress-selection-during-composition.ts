@@ -7,7 +7,7 @@ import type {DocumentChange} from '../types/dom-change/DocumentChange';
 /**
  * Checks if selection should be suppressed due to Chrome composition issues.
  *
- * During IME composition and in certain edge cases, Chrome and IE have quirks
+ * During IME composition and in certain edge cases, Chrome has quirks
  * where they report incorrect selection positions. This function detects those
  * cases so that the selection update can be skipped.
  *
@@ -19,13 +19,7 @@ import type {DocumentChange} from '../types/dom-change/DocumentChange';
  * - Recent delete operation OR change is not zero-width
  * - Selection head is at the start of the change or at the mapped end
  *
- * **IE edge case:**
- * IE doesn't move the cursor forward when starting to type in an empty block
- * or between BR nodes. Detected by:
- * - IE browser
- * - Empty selection at the start of the change
- *
- * In both cases, the selection update is skipped to avoid placing the cursor
+ * In that case, the selection update is skipped to avoid placing the cursor
  * in the wrong position.
  *
  * @param view - The editor view containing composition state
@@ -43,15 +37,9 @@ export function shouldSuppressSelectionDuringComposition(view: PmEditorView,
                                                          chFrom: number,
                                                          chTo: number,
                                                          transaction: PmTransaction): boolean {
-    // Chrome composition issues
-    const isChromeCompositionIssue = browser.chrome
+    return browser.chrome
         && view.composing
         && selection.empty
         && (change.start !== change.endB || view.input.lastChromeDelete < Date.now() - CHROME_DELETE_TIME_THRESHOLD)
         && (selection.head === chFrom || selection.head === transaction.mapping.map(chTo) - 1);
-
-    // IE edge case
-    const isIEEdgeCase = browser.ie && selection.empty && selection.head === chFrom;
-
-    return isChromeCompositionIssue || isIEEdgeCase;
 }

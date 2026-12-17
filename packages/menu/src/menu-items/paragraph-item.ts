@@ -12,7 +12,7 @@ import { documentIsNotEmpty } from './util/document-is-not-empty';
 /**
  * Menu item for the `paragraph` command.
  */
-export function paragraphItem(title = 'Paragraph',
+export function paragraphItem(title = 'Normal',
                               nodeType: NodeType = schema.nodes.paragraph,
                               ulNodeType: NodeType = schema.nodes.bullet_list,
                               olNodeType: NodeType = schema.nodes.ordered_list): MenuItem {

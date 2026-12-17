@@ -1,7 +1,7 @@
 {
     "name": "@type-editor/menu",
     "description": "This is a refactored version of the ProseMirror's 'menu' module.  Original: https://github.com/ProseMirror/prosemirror-menu",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "license": "MIT",
     "homepage": "https://type-editor.io",
     "maintainers": [
@@ -42,7 +42,7 @@
         "@type-editor/state": "workspace:^",
         "@type-editor/transform": "workspace:^",
         "@type-editor/util": "workspace:^",
-        "pdfjs-dist": "^5.4.530"
+        "pdfjs-dist": "catalog:"
     },
     "peerDevDependencies": {
         "@type-editor/editor-types": "workspace:^"
@@ -60,7 +60,7 @@
         "@type-editor/transform": "workspace:^",
         "@type-editor/util": "workspace:^",
         "@type-editor/view": "workspace:^",
-        "pdfjs-dist": "^5.4.530"
+        "pdfjs-dist": "catalog:"
     },
     "scripts": {
         "build": "vite build",

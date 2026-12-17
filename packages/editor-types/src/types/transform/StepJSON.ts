@@ -5,5 +5,6 @@ export interface StepJSON {
     mark?: MarkJSON,
     from?: number,
     to?: number,
-    pos?: number
+    pos?: number,
+    steps?: Array<StepJSON>
 }

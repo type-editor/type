@@ -19,7 +19,7 @@ export interface NodeView {
     /**
      * The outer DOM node that represents the document node.
      */
-    dom: Node;
+    dom: HTMLElement;
 
     /**
      * The DOM node that should hold the node's content. Only meaningful

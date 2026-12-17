@@ -163,10 +163,13 @@ export interface PmEditorView {
      * returned, its `pos` property is the position nearest to the
      * coordinates, and its `inside` property holds the position of the
      * inner node that the position falls inside, or -1 if it is at
-     * the top level, not in any node.
+     * the top level, not in any node. The `affinity` property is -1 or 1
+     * when the position is ambiguous between the end of one line and the
+     * start of the next (indicating which side the coordinates are on),
+     * and 0 otherwise.
      *
      * @param coords - The viewport coordinates with left and top properties
-     * @returns An object with pos and inside properties, or null if outside editor
+     * @returns An object with pos, inside and affinity properties, or null if outside editor
      *
      * @example
      * ```typescript
@@ -179,7 +182,7 @@ export interface PmEditorView {
      * });
      * ```
      */
-    posAtCoords(coords: { left: number, top: number; }): { pos: number, inside: number; } | null;
+    posAtCoords(coords: { left: number, top: number; }): { pos: number, inside: number, affinity: -1 | 0 | 1; } | null;
 
     /**
      * Returns the viewport rectangle at a given document position.

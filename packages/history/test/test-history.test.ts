@@ -1,5 +1,5 @@
 import {describe, it} from 'vitest';
-import {doc, eq, p, schema} from '@type-editor/test-builder';
+import {a, doc, eq, p, schema} from '@type-editor/test-builder';
 import {Fragment, type Node, Slice} from '@type-editor/model';
 import {type Command, EditorState, Plugin, SelectionFactory} from '@type-editor/state';
 import {ReplaceStep} from '@type-editor/transform';
@@ -420,5 +420,28 @@ describe("history", () => {
     rebase.mapping.setMirror(0, 2);
     state = state.apply(rebase);
     state = command(state, undo);
+  });
+
+  it("can undo mark replacement", () => {
+    let state = mkState(doc(p(a({href: "/a"}, "abc"))));
+    state = state.apply(state.transaction.addMark(1, 4, state.schema.marks.link.create({href: "/b"})));
+    ist(state.doc.child(0).child(0).marks[0].attrs.href, "/b");
+    state = command(state, undo);
+    ist(state.doc.child(0).child(0).marks[0].attrs.href, "/a");
+  });
+
+  it("sets the selection near the change when redoing", () => {
+    let state = mkState(doc(p("abcd")));
+    state = type(state, "[");
+    state = state.apply(state.transaction.setSelection(SelectionFactory.createTextSelection(state.doc, 6)));
+    state = type(state, "]");
+    ist(state.doc, doc(p("[abcd]")), eq);
+    state = state.apply(state.transaction.setSelection(SelectionFactory.createTextSelection(state.doc, 4)));
+    state = command(state, undo);
+    state = command(state, undo);
+    ist(state.doc, doc(p("abcd")), eq);
+    state = command(state, redo);
+    ist(state.doc, doc(p("[abcd")), eq);
+    ist(state.selection.head, 2);
   });
 });

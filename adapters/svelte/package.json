@@ -1,7 +1,7 @@
 {
     "name": "@type-editor/adapter-svelte",
     "description": "Type editor Svelte adapter",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "license": "MIT",
     "homepage": "https://type-editor.io",
     "maintainers": [
@@ -39,8 +39,8 @@
         "@type-editor/dom-util": "workspace:^",
         "@type-editor/model": "workspace:^",
         "@type-editor/transform": "workspace:^",
-        "nanoid": "^5.1.6",
-        "svelte": "^5.0.0"
+        "nanoid": "catalog:",
+        "svelte": "catalog:"
     },
     "peerDevDependencies": {
         "@type-editor/editor-types": "workspace:^"
@@ -51,8 +51,8 @@
         }
     },
     "devDependencies": {
-        "@sveltejs/vite-plugin-svelte": "^6.2.1",
-        "@tsconfig/svelte": "^5.0.6",
+        "@sveltejs/vite-plugin-svelte": "catalog:",
+        "@tsconfig/svelte": "catalog:",
         "@type-editor/adapter-core": "workspace:^",
         "@type-editor/commons": "workspace:^",
         "@type-editor/decoration": "workspace:^",
@@ -61,9 +61,9 @@
         "@type-editor/model": "workspace:^",
         "@type-editor/transform": "workspace:^",
         "@type-editor/test-builder": "workspace:^",
-        "nanoid": "^5.1.6",
-        "svelte": "^5.46.1",
-        "svelte-check": "^4.3.4"
+        "nanoid": "catalog:",
+        "svelte": "catalog:",
+        "svelte-check": "catalog:"
     },
     "scripts": {
         "build": "vite build",

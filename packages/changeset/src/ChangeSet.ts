@@ -4,6 +4,7 @@ import type {StepMap} from '@type-editor/transform';
 import {Change} from './Change';
 import {computeDiff} from './compute-diff';
 import {DefaultEncoder} from './default-encoder';
+import {MAX_DIFF_SIZE as DEFAULT_MAX_DIFF_SIZE} from './myers-diff/run-myers-diff';
 import {Span} from './Span';
 import type {ChangeSetConfig} from './types/ChangeSetConfig';
 import type {TokenEncoder} from './types/TokenEncoder';
@@ -121,8 +122,13 @@ export class ChangeSet<Data = any> {
      * @param combine - Function to combine metadata from adjacent spans.
      *                  Returns the combined data, or null if incompatible.
      *                  Defaults to strict equality comparison.
-     * @param tokenEncoder - Encoder for tokenizing document content during diffs.
-     *                       Defaults to {@link DefaultEncoder}.
+     * @param config - Either a token encoder, or an options object with
+     *                 `tokenEncoder` (defaults to {@link DefaultEncoder}) and
+     *                 `maxDiffSize`. By default, the diffing algorithm that
+     *                 detects unchanged areas in overwritten ranges will not
+     *                 compare differences greater than 2500 deletions or
+     *                 insertions, because that would take too much time.
+     *                 `maxDiffSize` configures that limit.
      * @param changes To serialize a change set, you can store its document and
      * change array as JSON, and then pass the deserialized (via
      * [`Change.fromJSON`](#changes.Change^fromJSON)) set of changes.
@@ -138,10 +144,14 @@ export class ChangeSet<Data = any> {
      * ```
      */
     public static create<Data = any>(doc: Node,
-                                     combine: (dataA: Data, dataB: Data) => Data = (a, b) => a === b ? a : null as any,
-                                     tokenEncoder: TokenEncoder<any> = DefaultEncoder,
+                                     combine: (dataA: Data, dataB: Data) => Data = (a, b) => a === b ? a : null,
+                                     config: TokenEncoder<any> | {tokenEncoder?: TokenEncoder<any>, maxDiffSize?: number} = {},
                                      changes: ReadonlyArray<Change<Data>> = []): ChangeSet<Data> {
-        return new ChangeSet({combine, doc, encoder: tokenEncoder}, changes);
+        const {tokenEncoder = DefaultEncoder, maxDiffSize = DEFAULT_MAX_DIFF_SIZE} =
+            'encodeCharacter' in config
+                ? {tokenEncoder: config as TokenEncoder<any>, maxDiffSize: undefined}
+                : config;
+        return new ChangeSet({combine, doc, encoder: tokenEncoder, maxDiffSize}, changes);
     }
 
     /**
@@ -224,7 +234,8 @@ export class ChangeSet<Data = any> {
         const newConfig: ChangeSetConfig<NewData> = {
             doc: this.config.doc,
             combine: this.config.combine as unknown as (dataA: NewData, dataB: NewData) => NewData,
-            encoder: this.config.encoder
+            encoder: this.config.encoder,
+            maxDiffSize: this.config.maxDiffSize
         };
 
         return new ChangeSet<NewData>(newConfig, this._changes.map((ch: Change<Data>): Change<NewData> => {
@@ -371,10 +382,11 @@ export class ChangeSet<Data = any> {
             }
 
             const diff: ReadonlyArray<Change<Data>> = computeDiff(
-                this.config.doc.content,
-                newDoc.content,
+                this.config.doc,
+                newDoc,
                 change,
-                this.config.encoder
+                this.config.encoder,
+                this.config.maxDiffSize
             );
 
             // Fast path: If the content is completely different, keep the original change

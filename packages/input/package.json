@@ -1,7 +1,7 @@
 {
     "name": "@type-editor/input",
     "description": "Input related functions and event handler for the Type Editor.",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "license": "MIT",
     "homepage": "https://type-editor.io",
     "maintainers": [
@@ -35,6 +35,7 @@
     "peerDependencies": {
         "@type-editor/commands": "workspace:^",
         "@type-editor/commons": "workspace:^",
+        "@type-editor/dom-coords-util": "workspace:^",
         "@type-editor/model": "workspace:^",
         "@type-editor/schema": "workspace:^",
         "@type-editor/selection-util": "workspace:^",
@@ -48,6 +49,7 @@
     "devDependencies": {
         "@type-editor/commands": "workspace:^",
         "@type-editor/commons": "workspace:^",
+        "@type-editor/dom-coords-util": "workspace:^",
         "@type-editor/editor-types": "workspace:^",
         "@type-editor/model": "workspace:^",
         "@type-editor/schema": "workspace:^",

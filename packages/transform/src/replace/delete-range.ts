@@ -14,19 +14,87 @@ import {coveredDepths} from './util';
 export function deleteRange(transform: TransformDocument, from: number, to: number): TransformDocument {
     const $from: ResolvedPos = transform.doc.resolve(from);
     const $to: ResolvedPos = transform.doc.resolve(to);
-    const covered: Array<number> = coveredDepths($from, $to);
 
-    const coverResult: TransformDocument = tryDeleteAtCoveredDepths(transform, $from, $to, covered);
+    const {fromPos, toPos, $fromPos, $toPos} = expandTextRange(transform, from, to, $from, $to);
+
+    const covered: Array<number> = coveredDepths($fromPos, $toPos);
+
+    const coverResult: TransformDocument = tryDeleteAtCoveredDepths(transform, $fromPos, $toPos, covered);
     if (coverResult) {
         return coverResult;
     }
 
-    const partialResult: TransformDocument = tryPartialDelete(transform, $from, $to, from, to);
+    const partialResult: TransformDocument = tryPartialDelete(transform, $fromPos, $toPos, fromPos, toPos);
     if (partialResult) {
         return partialResult;
     }
 
-    return transform.delete(from, to);
+    return transform.delete(fromPos, toPos);
+}
+
+/**
+ * When the deleted range spans from the start of one textblock to
+ * the start of another one, move out of the start of both blocks.
+ *
+ * @param transform - The transform to apply to
+ * @param from - Start position
+ * @param to - End position
+ * @param $from - Resolved start position
+ * @param $to - Resolved end position
+ */
+function expandTextRange(transform: TransformDocument,
+                         from: number,
+                         to: number,
+                         $from: ResolvedPos,
+                         $to: ResolvedPos): {
+    fromPos: number;
+    toPos: number;
+    $fromPos: ResolvedPos;
+    $toPos: ResolvedPos;
+} {
+
+    const expandedPositions = { fromPos: from, toPos: to, $fromPos: $from, $toPos: $to };
+
+    if (
+        $from.parent.isTextblock &&
+        $to.parent.isTextblock &&
+        $from.start() !== $to.start() &&
+        $from.parentOffset === 0 &&
+        $to.parentOffset === 0
+    ) {
+        const shared: number = $from.sharedDepth(to);
+        let isolated = false;
+
+        for (let depth = $from.depth; depth > shared; depth--) {
+            if ($from.node(depth).type.spec.isolating) {
+                isolated = true;
+            }
+        }
+
+        for (let depth = $to.depth; depth > shared; depth--) {
+            if ($to.node(depth).type.spec.isolating) {
+                isolated = true;
+            }
+        }
+
+        if (!isolated) {
+            let newFromPos = from;
+            for (let depth = $from.depth; depth > 0 && newFromPos === $from.start(depth); depth--) {
+                newFromPos = $from.before(depth);
+            }
+            expandedPositions.fromPos = newFromPos;
+
+            let newToPos = to;
+            for (let depth = $to.depth; depth > 0 && newToPos === $to.start(depth); depth--) {
+                newToPos = $to.before(depth);
+            }
+            expandedPositions.toPos = newToPos;
+
+            expandedPositions.$fromPos = transform.doc.resolve(newFromPos);
+            expandedPositions.$toPos = transform.doc.resolve(newToPos);
+        }
+    }
+    return expandedPositions;
 }
 
 

@@ -28,7 +28,7 @@ export type CreateVueWidgetView = ReturnType<typeof useVueWidgetViewCreator>
  * Vue's `inject`.
  */
 
-export const ProsemirrorAdapterProvider = defineComponent({
+export const ProsemirrorAdapterProvider = /* @__PURE__ */ defineComponent({
 
     name: 'ProsemirrorAdapterProvider',
 

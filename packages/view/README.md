@@ -187,7 +187,7 @@ The full set of props that can be passed to `EditorView`, including:
 - `handleDoubleClickOn` - Double-click handler for specific positions
 - `handleDoubleClick` - General double-click handler
 - `handleTripleClickOn` - Triple-click handler for specific positions
-- `handleTripleClick` - General triple-click handler
+- `tripleClickHandler` - General triple-click handler
 - `handlePaste` - Paste event handler
 - `handleDrop` - Drop event handler
 - `handleScrollToSelection` - Custom scroll behavior

@@ -1,6 +1,7 @@
 import type {Fragment} from '../elements/Fragment';
 import type {Node as PmNode} from '../elements/Node';
 import type {DiffPosition} from '../types/diff/DiffPosition';
+import {isSurrogateHigh, isSurrogateLow} from './surrogate';
 
 /**
  * Utilities for finding differences between fragments.
@@ -103,6 +104,14 @@ export function findDiffEnd(a: Fragment, b: Fragment, posA: number, posB: number
                     same++;
                     posA--;
                     posB--;
+                }
+
+                // Don't end up inside a surrogate pair
+                const iA: number = textA.length - same;
+                if (same > 0 && iA > 0 && same < textB.length
+                    && isSurrogateHigh(textA.charCodeAt(iA - 1)) && isSurrogateLow(textA.charCodeAt(iA))) {
+                    posA++;
+                    posB++;
                 }
             }
             return {selfPos: posA, otherPos: posB, a: posA, b: posB};

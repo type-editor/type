@@ -1108,3 +1108,40 @@ img.ProseMirror-separator {
     border: none !important;
     margin: 0 !important;
 }
+
+
+@media (max-width: 600px) {
+    .ProseMirror {
+        padding: 0.5rem;
+    }
+
+    .ProseMirror-menubar {
+        width: 100%;
+        max-width: 100vw;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+        scrollbar-width: none;
+    }
+
+    .ProseMirror-menubar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ProseMirror-menubar > * {
+        flex: 0 0 auto;
+    }
+
+    .ProseMirror-menubar::after {
+        content: "";
+        position: sticky;
+        right: 0;
+        align-self: stretch;
+        width: 1.5rem;
+        flex: 0 0 1.5rem;
+        pointer-events: none;
+        background: linear-gradient(to right, rgb(0 0 0 / 0), var(--background-color-menubar) 75%);
+    }
+}

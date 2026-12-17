@@ -11,7 +11,7 @@ const {computeDiff} = ChangeSet;
 
 describe("computeDiff", () => {
     function test(doc1: Node, doc2: Node, ...ranges: number[][]) {
-        let diff = computeDiff(doc1.content, doc2.content,
+        let diff = computeDiff(doc1, doc2,
             new Change(0, doc1.content.size, 0, doc2.content.size,
                 [new Span(doc1.content.size, 0)],
                 [new Span(doc2.content.size, 0)]));
@@ -71,4 +71,50 @@ describe("computeDiff", () => {
 
     it("sees the difference between different closing tokens", () =>
         test(doc(p("a")), doc(h1("oo")), [0, 3, 0, 4]));
+
+    it("finds no changes on unchanged content", () =>
+        test(doc(p("abc")), doc(p("abc"))));
+
+    it("can compute a diff for a big change with unchanged prefix/suffix", () =>
+        test(doc(p("x".repeat(6000) + "a" + "y".repeat(6000))),
+            doc(p("x".repeat(6000) + "b" + "y".repeat(6000))),
+            [6001, 6002, 6001, 6002]));
+
+    it("handles huge identical sections", () =>
+        test(doc(p("x".repeat(11000))), doc(p("x".repeat(11000)))));
+
+    it("can handle huge changes starting inside nodes", () => {
+        const doc0 = doc(p("aaaa"), p("x".repeat(6000)), p("y".repeat(6000)), p("bbbb"));
+        const l0 = doc0.content.size;
+        const doc1 = doc(p("aazbb"));
+        const diff = computeDiff(doc0, doc1, new Change(3, l0 - 3, 3, 4, [new Span(l0 - 6, 0)], [new Span(1, 0)]));
+        ist(JSON.stringify(diff.map(r => [r.fromA, r.toA, r.fromB, r.toB])), "[[3,12013,3,4]]");
+    });
+
+    it("allows configuring max size", () => {
+        const doc1 = doc(p("x".repeat(750) + "a".repeat(1000) + "x".repeat(750)));
+        const doc2 = doc(p("y".repeat(750) + "a".repeat(1000) + "y".repeat(750)));
+        const change = new Change(0, doc1.content.size, 0, doc2.content.size,
+            [new Span(doc1.content.size, 0)], [new Span(doc2.content.size, 0)]);
+        const diff = computeDiff(doc1, doc2, change, undefined, 5000);
+        ist(diff.map(r => r.fromA + "-" + r.toA).join(), "1-751,1751-2501");
+    });
+
+    it("allows configuring max size (upstream document shape)", () => {
+        const doc1 = p("x".repeat(750) + "a".repeat(1000) + "x".repeat(750));
+        const doc2 = p("y".repeat(750) + "a".repeat(1000) + "y".repeat(750));
+        const change = new Change(0, doc1.content.size, 0, doc2.content.size,
+            [new Span(doc1.content.size, 0)], [new Span(doc2.content.size, 0)]);
+        const diff = computeDiff(doc1, doc2, change, undefined, 5000);
+        ist(diff.map(r => r.fromA + "-" + r.toA).join(), "0-750,1750-2500");
+    });
+
+    it("does not diff in detail beyond the default max size", () => {
+        const doc1 = p("x".repeat(750) + "a".repeat(1000) + "x".repeat(750));
+        const doc2 = p("y".repeat(750) + "a".repeat(1000) + "y".repeat(750));
+        const change = new Change(0, doc1.content.size, 0, doc2.content.size,
+            [new Span(doc1.content.size, 0)], [new Span(doc2.content.size, 0)]);
+        const diff = computeDiff(doc1, doc2, change, undefined, 1000);
+        ist(diff.map(r => r.fromA + "-" + r.toA).join(), "0-2500");
+    });
 });

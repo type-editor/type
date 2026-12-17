@@ -97,6 +97,8 @@ export abstract class TypeBase {
                 } else {
                     throw new RangeError(`No value supplied for attribute ${attrName}`);
                 }
+            } else {
+                this.attrs[attrName].validate?.(attrValue);
             }
 
             resolvedAttrs[attrName] = attrValue;

@@ -134,6 +134,13 @@ export interface EditorProps<P = any> {
     createSelectionBetween?: (this: P, view: PmEditorView, anchor: ResolvedPos, head: ResolvedPos) => PmSelection | null;
 
     /**
+     * Check and optionally adjust a selection created from positions
+     * read from the DOM. Can just return the selection it was given
+     * when not making adjustments.
+     */
+    adjustSelectionFromDOM?: (this: P, view: PmEditorView, selection: PmSelection) => PmSelection;
+
+    /**
      * The [parser](#model.DOMParser) to use when reading editor changes
      * from the DOM. Defaults to calling
      * [`DOMParser.fromSchema`](#model.DOMParser^fromSchema) on the

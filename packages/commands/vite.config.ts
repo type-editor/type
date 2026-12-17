@@ -1,15 +1,12 @@
 import dts from 'vite-plugin-dts';
 import {defineProject} from 'vitest/config';
-import tsconfigPaths from "vite-tsconfig-paths";
 
 
 export default defineProject({
-    plugins: [
-        dts({rollupTypes: true}),
-        tsconfigPaths({
-            projects: ['./tsconfig.json', './test/tsconfig.json']
-        })
-    ],
+    resolve: {
+        tsconfigPaths: true,
+    },
+    plugins: [dts({ bundleTypes: true })],
     test: {
         projects: [
             {
@@ -18,37 +15,31 @@ export default defineProject({
                     globals: true,
                     environment: 'jsdom',
                     includeSource: ['test/**/*.test.ts'],
-                    include: [
-                        'test/**/*.test.ts'
-                    ],
-                    exclude: [
-                        'test-browser/**/*.test.ts'
-                    ],
+                    include: ['test/**/*.test.ts'],
+                    exclude: ['test-browser/**/*.test.ts'],
                 },
-            }
-        ]
+            },
+        ],
     },
     build: {
         outDir: 'dist',
         assetsDir: '',
         emptyOutDir: true,
         minify: 'oxc',
-        rollupOptions: {
+        rolldownOptions: {
             input: 'src/index.ts',
-            preserveEntrySignatures: "allow-extension",
+            preserveEntrySignatures: 'allow-extension',
             output: [
                 {
                     format: 'cjs',
-                    entryFileNames: "index.cjs",
+                    entryFileNames: 'index.cjs',
                 },
                 {
                     format: 'es',
-                    entryFileNames: "index.js",
-                }
+                    entryFileNames: 'index.js',
+                },
             ],
-            external: [
-                /^@type-editor.*/,
-            ]
+            external: [/^@type-editor.*/],
         },
-    }
+    },
 });

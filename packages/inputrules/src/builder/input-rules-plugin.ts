@@ -88,6 +88,7 @@ function applyInputRules(view: PmEditorView,
 
     const state: PmEditorState = view.state;
     const $from: ResolvedPos = state.doc.resolve(from);
+    const selection = state.selection;
 
     // Get text before cursor, limited to MAX_MATCH characters
     const textBefore: string = $from.parent.textBetween(
@@ -97,9 +98,15 @@ function applyInputRules(view: PmEditorView,
         '\ufffc'
     ) + text;
 
+    // Marks that the typed text will receive: stored marks when replacing the
+    // selection, otherwise the marks at (or across) the replaced range
+    const marks: ReadonlyArray<Mark> =
+        (from === selection.from && to === selection.to && state.storedMarks)
+        || (from === to ? $from.marks() : $from.marksAcross(state.doc.resolve(to)) || []);
+
     for (const rule of rules) {
         // Check if rule should be skipped based on context
-        if (shouldSkipRuleForCodeMarks(rule, $from)) {
+        if (shouldSkipRuleForCodeMarks(rule, marks)) {
             continue;
         }
 
@@ -125,7 +132,7 @@ function applyInputRules(view: PmEditorView,
         }
 
         // Apply the rule handler
-        const transaction: Transaction | null = rule.handler(state, match, matchStart, to);
+        const transaction: Transaction | null = rule.handler(state, match, matchStart, to, text);
         if (!transaction) {
             continue;
         }
@@ -151,14 +158,14 @@ function applyInputRules(view: PmEditorView,
  * Checks if a rule should be skipped based on code mark context.
  *
  * @param rule - The input rule to check
- * @param $from - The resolved position in the document
+ * @param marks - The marks the typed text will receive
  * @returns `true` if the rule should be skipped, `false` otherwise
  */
-function shouldSkipRuleForCodeMarks(rule: InputRule, $from: ResolvedPos): boolean {
+function shouldSkipRuleForCodeMarks(rule: InputRule, marks: ReadonlyArray<Mark>): boolean {
     if (rule.inCodeMark) {
         return false;
     }
-    return $from.marks().some((mark: Mark): boolean => mark.type.spec.code);
+    return marks.some((mark: Mark): boolean => mark.type.spec.code);
 }
 
 /**

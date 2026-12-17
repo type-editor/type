@@ -24,7 +24,7 @@ export class SvelteMarkView extends CoreMarkView<SvelteMarkViewComponent> implem
 
         this._context = {
             contentRef: (element: HTMLElement): void => {
-                if (element && element instanceof HTMLElement && this.contentDOM && element.firstChild !== this.contentDOM) {
+                if (element?.nodeType === Node.ELEMENT_NODE && this.contentDOM && element.firstChild !== this.contentDOM) {
                     element.appendChild(this.contentDOM);
                 }
             },
@@ -59,9 +59,13 @@ export class SvelteMarkView extends CoreMarkView<SvelteMarkViewComponent> implem
 
         const context: Map<unknown, unknown> = createContextMap(options.context, this._context);
 
-        return mount(UserComponent, {
+        const unmount: () => Promise<void> = mount(UserComponent, {
             target: this.dom,
             context,
         });
+
+        return (): void => {
+            void unmount();
+        };
     }
 }

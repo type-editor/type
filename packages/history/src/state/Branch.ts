@@ -7,8 +7,7 @@ import type {
     SelectionBookmark,
     TransformDocument,
 } from '@type-editor/editor-types';
-import type { Transaction } from '@type-editor/state';
-import {Mapping, type StepMap} from '@type-editor/transform';
+import {Mapping} from '@type-editor/transform';
 
 import type {HistoryEventState} from '../types/HistoryEventState';
 import type {HistoryOptions} from '../types/HistoryOptions';
@@ -52,8 +51,8 @@ export class Item {
     /**
      * Gets the position map for this item.
      */
-    get map(): StepMap {
-        return this._map as StepMap;
+    get map(): PmStepMap {
+        return this._map;
     }
 
     /**
@@ -200,7 +199,7 @@ export class Branch {
             return null;
         }
 
-        return {remaining, transform: transform as Transaction, selection};
+        return {remaining, transform, selection};
     }
 
     /**
@@ -291,7 +290,8 @@ export class Branch {
         }
 
         const rebasedItems: Array<Item> = [];
-        const start: number = Math.max(0, this.items.length - rebasedCount);
+        rebasedCount = Math.min(this.items.length, rebasedCount);
+        const start: number = this.items.length - rebasedCount;
         const mapping: PmMapping = rebasedTransform.mapping;
         let newUntil: number = rebasedTransform.steps.length;
         let eventCount: number = this._eventCount;
@@ -303,7 +303,7 @@ export class Branch {
             }
         }, start);
 
-        let rebasedIndex: number = rebasedCount;
+        let rebasedIndex: number = this.items.length - start;
         this.items.forEach((item: Item): undefined => {
             const mirrorPosition: number | undefined = mapping.getMirror(--rebasedIndex);
             if (isUndefinedOrNull(mirrorPosition)) {

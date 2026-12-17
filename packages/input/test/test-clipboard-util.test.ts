@@ -8,10 +8,10 @@ describe("clipboard util", () => {
             expect(doc).toBeInstanceOf(Document);
         });
 
-        it("returns the same document on subsequent calls", () => {
+        it("returns a fresh document on each call", () => {
             const doc1 = detachedDoc();
             const doc2 = detachedDoc();
-            expect(doc1).toBe(doc2);
+            expect(doc1).not.toBe(doc2);
         });
 
         it("creates an HTML document with a title", () => {

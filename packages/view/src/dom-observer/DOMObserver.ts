@@ -1,5 +1,5 @@
 import {browser, ELEMENT_NODE, TEXT_NODE} from '@type-editor/commons';
-import {domIndex, isEquivalentPosition, parentNode} from '@type-editor/dom-util';
+import {domIndex, parentNode} from '@type-editor/dom-util';
 import type {DOMSelectionRange, PmDOMObserver, PmSelection} from '@type-editor/editor-types';
 import {hasFocusAndSelection, selectionCollapsed, selectionFromDOM, selectionToDOM} from '@type-editor/selection-util';
 import {Selection} from '@type-editor/state';
@@ -20,12 +20,12 @@ export class DOMObserver implements PmDOMObserver {
 
     private readonly observer: MutationObserver | null = null;
     private readonly _currentSelection: SelectionState = new SelectionState();
-    private readonly onCharData: ((e: Event) => void) | null = null;
     private readonly view: EditorView;
     private readonly handleDOMChange: (from: number, to: number, typeOver: boolean, added: Array<Node>) => void;
 
     private queue: Array<MutationRecord> = [];
     private _stopFlushTimeout = -1;
+    private started = false;
     private suppressingSelectionUpdates = false;
     private suppressionTimeout = -1;
     private _flushingSoon = -1;
@@ -56,14 +56,6 @@ export class DOMObserver implements PmDOMObserver {
         this.handleDOMChange = handleDOMChange;
 
         this.observer = this.createMutationObserver();
-
-        /**
-         * IE11 has very broken mutation observers, so we also listen to DOMCharacterDataModified.
-         * TODO: Remove IE11 support in future versions.
-         */
-        if (browser.ie && browser.ie_version <= 11) {
-            this.onCharData = this.createCharDataHandler();
-        }
 
         // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         this.onSelectionChange = this.onSelectionChange.bind(this);
@@ -114,11 +106,15 @@ export class DOMObserver implements PmDOMObserver {
 
     /**
      * Cancels any pending flush and immediately processes all mutations.
+     *
+     * @param always - If true, flush even when no flush was scheduled.
      */
-    public forceFlush(): void {
+    public forceFlush(always = false): void {
         if (this._flushingSoon > -1) {
             window.clearTimeout(this._flushingSoon);
             this._flushingSoon = -1;
+            this.flush();
+        } else if (always) {
             this.flush();
         }
     }
@@ -151,11 +147,27 @@ export class DOMObserver implements PmDOMObserver {
             this.observer.observe(this.view.dom, observeOptions);
         }
 
-        if (this.onCharData) {
-            this.view.dom.addEventListener('DOMCharacterDataModified', this.onCharData);
-        }
-
         this.connectSelection();
+        this.started = true;
+    }
+
+    /**
+     * Runs the given function with the observer stopped, restarting it afterwards.
+     * Does nothing special when the observer isn't currently running.
+     *
+     * @param f - The function to run while mutation observation is paused
+     * @returns The return value of `f`
+     */
+    public stopped<T>(f: () => T): T {
+        if (!this.started) {
+            return f();
+        }
+        this.stop();
+        try {
+            return f();
+        } finally {
+            this.start();
+        }
     }
 
     /**
@@ -163,6 +175,7 @@ export class DOMObserver implements PmDOMObserver {
      * Any pending mutations are flushed asynchronously.
      */
     public stop(): void {
+        this.started = false;
         // Clear any pending stop flush timeout
         if (this._stopFlushTimeout > -1) {
             window.clearTimeout(this._stopFlushTimeout);
@@ -181,10 +194,6 @@ export class DOMObserver implements PmDOMObserver {
             }
 
             this.observer.disconnect();
-        }
-
-        if (this.onCharData) {
-            this.view.dom.removeEventListener('DOMCharacterDataModified', this.onCharData);
         }
 
         this.disconnectSelection();
@@ -297,58 +306,8 @@ export class DOMObserver implements PmDOMObserver {
         return new window.MutationObserver(mutations => {
             this.queue.push(...mutations);
 
-            if (this.shouldFlushSoonForIE11(mutations)) {
-                this.flushSoon();
-            } else {
-                this.flush();
-            }
+            this.flush();
         });
-    }
-
-    /**
-     * Checks if IE11-specific flush delay is needed.
-     * IE11 sometimes calls the observer callback before actually updating the DOM.
-     * @param mutations - The mutation records to check
-     * @returns true if immediate flush should be delayed
-     */
-    private shouldFlushSoonForIE11(mutations: Array<MutationRecord>): boolean {
-        // Only apply this workaround for IE11 and below
-        if (!browser.ie || browser.ie_version > 11) {
-            return false;
-        }
-
-        return mutations.some((mutationRecord: MutationRecord): boolean => {
-            // Delay if nodes were removed (backspace/delete operations)
-            if (mutationRecord.type === 'childList' && mutationRecord.removedNodes.length) {
-                return true;
-            }
-            // Delay if text was shortened (indicates DOM hasn't caught up yet)
-            if (mutationRecord.type === 'characterData' && mutationRecord.oldValue) {
-                return mutationRecord.oldValue.length > (mutationRecord.target.nodeValue?.length ?? 0);
-            }
-            return false;
-        });
-    }
-
-    /**
-     * Creates a handler for legacy DOMCharacterDataModified events (IE11).
-     * @returns Event handler function
-     */
-    private createCharDataHandler(): (e: Event) => void {
-        return (e: Event) => {
-            // TypeScript doesn't have a type for the legacy DOMCharacterDataModified event
-            interface LegacyCharDataEvent extends Event {
-                prevValue?: string;
-            }
-
-            this.queue.push({
-                target: e.target as Node,
-                type: 'characterData',
-                oldValue: (e as LegacyCharDataEvent).prevValue
-            } as MutationRecord);
-
-            this.flushSoon();
-        };
     }
 
     /**
@@ -367,37 +326,8 @@ export class DOMObserver implements PmDOMObserver {
             return;
         }
 
-        // IE11 fires events in wrong order, so delay processing
-        if (this.shouldDelayForIE11Selection()) {
-            this.flushSoon();
-            return;
-        }
-
         // Process the selection change immediately
         this.flush();
-    }
-
-    /**
-     * Checks if the selection change should be delayed for IE11 compatibility.
-     * IE11 fires deletion events in the wrong order.
-     * @returns true if the flush should be delayed
-     */
-    private shouldDelayForIE11Selection(): boolean {
-        // TODO: remove IE 11 support?
-        if (!browser.ie || browser.ie_version > 11 || this.view.state.selection.empty) {
-            return false;
-        }
-
-        const selectionRange: DOMSelectionRange = this.view.domSelectionRange();
-
-        // Selection.isCollapsed isn't reliable on IE
-        return selectionRange.focusNode
-            && isEquivalentPosition(
-                selectionRange.focusNode,
-                selectionRange.focusOffset,
-                selectionRange.anchorNode,
-                selectionRange.anchorOffset
-            );
     }
 
     /**
@@ -604,7 +534,7 @@ export class DOMObserver implements PmDOMObserver {
 
         const {view} = this;
         const recentFocus: boolean = view.input.lastFocus > Date.now() - 200;
-        const noRecentInteraction: boolean = Math.max(view.input.lastTouch, view.input.lastClick.time) < Date.now() - 300;
+        const noRecentInteraction: boolean = view.input.lastTouch < Date.now() - 300;
 
         if (!recentFocus || !noRecentInteraction || !selectionCollapsed(selectionRange)) {
             return false;
@@ -774,32 +704,13 @@ export class DOMObserver implements PmDOMObserver {
     }
 
     /**
-     * Gets the correct previous and next sibling nodes, with IE11 workaround.
+     * Gets the previous and next sibling nodes of a mutation.
      * @param mutationRecord - The mutation record
      * @returns Object with prev and next sibling nodes (may be null)
      */
     private getSiblingNodes(mutationRecord: MutationRecord): { prev: Node | null; next: Node | null } {
-        let prev: Node = mutationRecord.previousSibling;
-        let next: Node = mutationRecord.nextSibling;
-
-        // TODO: remove IE 11 support?
-        if (browser.ie && browser.ie_version <= 11 && mutationRecord.addedNodes.length) {
-            // IE11 gives us incorrect next/prev siblings for some insertions
-            // Recompute siblings by checking each added node
-            for (let i = 0; i < mutationRecord.addedNodes.length; i++) {
-                const {previousSibling, nextSibling} = mutationRecord.addedNodes.item(i);
-
-                // Update prev if this sibling isn't part of the added nodes
-                if (!previousSibling || Array.prototype.indexOf.call(mutationRecord.addedNodes, previousSibling) < 0) {
-                    prev = previousSibling;
-                }
-
-                // Update next if this sibling isn't part of the added nodes
-                if (!nextSibling || Array.prototype.indexOf.call(mutationRecord.addedNodes, nextSibling) < 0) {
-                    next = nextSibling;
-                }
-            }
-        }
+        const prev: Node = mutationRecord.previousSibling;
+        const next: Node = mutationRecord.nextSibling;
 
         return {prev, next};
     }

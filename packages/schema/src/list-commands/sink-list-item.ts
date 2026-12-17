@@ -2,6 +2,8 @@ import type { Command, DispatchFunction, PmEditorState } from '@type-editor/edit
 import {Fragment, type Node, type NodeRange, type NodeType, Slice} from '@type-editor/model';
 import {ReplaceAroundStep} from '@type-editor/transform';
 
+import {isListItemType} from './is-list-item-type';
+
 
 /**
  * Creates a command to sink (indent) the list item around the selection down
@@ -19,14 +21,14 @@ import {ReplaceAroundStep} from '@type-editor/transform';
  * @returns A command function that takes the editor state and optional dispatch function.
  *          Returns `true` if the command can be applied, `false` otherwise.
  */
-export function sinkListItem(itemType: NodeType): Command {
+export function sinkListItem(itemType: NodeType | ReadonlyArray<NodeType>): Command {
     return (state: PmEditorState, dispatch?: DispatchFunction): boolean => {
         const {$from, $to} = state.selection;
 
         // Find the block range containing list items
         const range: NodeRange = $from.blockRange(
             $to,
-            (node: Node): boolean => node.childCount > 0 && node.firstChild.type === itemType
+            (node: Node): boolean => node.childCount > 0 && isListItemType(itemType, node.firstChild.type)
         );
 
         if (!range) {
@@ -44,7 +46,7 @@ export function sinkListItem(itemType: NodeType): Command {
         const nodeBefore: Node = parent.child(startIndex - 1);
 
         // Can only sink into a preceding list item of the same type
-        if (nodeBefore.type !== itemType) {
+        if (!isListItemType(itemType, nodeBefore.type)) {
             return false;
         }
 
@@ -53,12 +55,12 @@ export function sinkListItem(itemType: NodeType): Command {
             const nestedBefore: boolean = nodeBefore.lastChild?.type === parent.type;
 
             // Create the inner structure: empty item if already nested, null otherwise
-            const inner: Fragment = Fragment.from(nestedBefore ? itemType.create() : null);
+            const inner: Fragment = Fragment.from(nestedBefore ? nodeBefore.lastChild.lastChild.type.create() : null);
 
             // Build the slice that wraps the selected items in a new list structure
             const slice: Slice = new Slice(
                 Fragment.from(
-                    itemType.create(null, Fragment.from(parent.type.create(null, inner)))
+                    nodeBefore.type.create(null, Fragment.from(parent.type.create(null, inner)))
                 ),
                 nestedBefore ? 3 : 1, // Open depth depends on existing nesting
                 0 // Close depth

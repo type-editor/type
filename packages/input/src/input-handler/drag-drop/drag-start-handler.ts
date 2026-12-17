@@ -42,7 +42,7 @@ export function dragStartHandler(view: PmEditorView, event: DragEvent): boolean 
 
     if (isDragFromSelection) {
         // Dragging from within the current selection - use that selection
-    } else if (mouseDown?.mightDrag) {
+    } else if (mouseDown && typeof mouseDown.mightDrag === 'object') {
         // Dragging a node that was detected during mousedown
         node = SelectionFactory.createNodeSelection(view.state.doc, mouseDown.mightDrag.pos);
     } else if (event.target && (event.target as HTMLElement).nodeType === ELEMENT_NODE) {

@@ -34,10 +34,16 @@ export function addContext(slice: Slice, context: string): Slice {
         const attrs = array[i + 1] as Record<string, string | number | boolean> | null;
         const type: NodeType = schema.nodes[typeName];
 
-        if (!type || type.hasRequiredAttrs()) {
+        if (!type || type.hasRequiredAttrs() || !type.createAndFill(null, content)) {
             break;
         }
-        content = Fragment.from(type.create(attrs, content));
+
+        // The attrs come from untrusted clipboard data, so creation may throw.
+        try {
+            content = Fragment.from(type.create(attrs, content));
+        } catch (_e) {
+            break;
+        }
         openStart++;
         openEnd++;
     }

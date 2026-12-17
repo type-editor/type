@@ -1,5 +1,6 @@
 import type {Fragment} from '../elements/Fragment';
 import type {Node as PmNode} from '../elements/Node';
+import {isSurrogateHigh, isSurrogateLow} from './surrogate';
 
 /**
  * Utilities for finding differences between fragments.
@@ -64,8 +65,15 @@ export function findDiffStart(a: Fragment, b: Fragment, pos: number): number | n
             const textA = childA.text;
             const textB = childB.text;
             if (textA && textB) {
-                for (let j = 0; j < textA.length && j < textB.length && textA[j] === textB[j]; j++) {
+                let j = 0;
+                for (; j < textA.length && j < textB.length && textA[j] === textB[j]; j++) {
                     pos++;
+                }
+
+                // Don't end up inside a surrogate pair
+                if (j > 0 && j < textA.length && j < textB.length
+                    && isSurrogateHigh(textA.charCodeAt(j - 1)) && isSurrogateLow(textA.charCodeAt(j))) {
+                    pos--;
                 }
             }
             return pos;

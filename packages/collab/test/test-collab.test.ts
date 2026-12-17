@@ -8,7 +8,7 @@ import {closeHistory, history, redo, undo,} from '@type-editor/history';
 import {Node} from '@type-editor/model';
 import {EditorState, Plugin, Selection, Transaction,} from '@type-editor/state';
 import {Step} from '@type-editor/transform';
-import {doc, eq, p, schema,} from '@type-editor/test-builder';
+import {doc, eq, p, schema, strong,} from '@type-editor/test-builder';
 
 const histPlugin = history();
 
@@ -147,7 +147,7 @@ describe("collab", () => {
         s.type(0, "C");
         s.undo(1);
         s.redo(1);
-        s.type(1, "D");
+        s.type(1, 'D', 4);
         s.type(0, "E");
         s.conv("ABCDE");
     });
@@ -226,5 +226,27 @@ describe("collab", () => {
         s.conv(doc(p("A"), p("Bxy")));
         s.undo(1);
         s.conv(doc(p("A"), p("B")));
+    });
+
+    it("rebasing doesn't corrupt history", () => {
+        let s = new DummyServer(doc(p('abcdef')));
+        s.delay(0, () => {
+            s.type(0, 'X', 4);
+            s.undo(0);
+            s.type(1, 'Z', 1);
+            s.redo(0);
+            ist(s.states[0].doc, doc(p('ZabcXdef')), eq);
+        });
+    });
+
+    it("keeps a peer's mark when a rebased addMark is dropped", () => {
+        let s = new DummyServer(doc(p('abcdefgh')), 3);
+        let mark = schema.marks.strong.create();
+        s.delay(0, () => {
+            s.update(0, (s) => s.tr.addMark(2, 8, mark));
+            s.update(1, (s) => s.tr.addMark(3, 5, mark));
+            s.update(2, (s) => s.tr.delete(7, 8).delete(2, 3));
+        });
+        s.conv(doc(p('a', strong('cdef'), 'h')));
     });
 });

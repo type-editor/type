@@ -403,7 +403,7 @@ export class EditorState implements PmEditorState {
      * @param transaction - The transaction to apply
      * @returns A new editor state with the transaction applied
      */
-    public apply(transaction: Transaction): EditorState {
+    public apply(transaction: PmTransaction): EditorState {
         return this.applyTransaction(transaction).state;
     }
 
@@ -416,13 +416,14 @@ export class EditorState implements PmEditorState {
      * The returned transactions array may contain additional transactions beyond the
      * root transaction if plugins' appendTransaction hooks added new transactions.
      *
-     * @param rootTransaction - The initial transaction to apply
+     * @param transaction - The initial transaction to apply
      * @returns An object containing the new state and array of all applied transactions
      */
-    public applyTransaction(rootTransaction: Transaction): {
+    public applyTransaction(transaction: PmTransaction): {
         state: EditorState,
         transactions: ReadonlyArray<Transaction>;
     } {
+        const rootTransaction = transaction as Transaction;
         if (!this.filterTransaction(rootTransaction)) {
             return {state: this, transactions: []};
         }

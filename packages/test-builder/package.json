@@ -1,7 +1,7 @@
 {
 	"name": "@type-editor/test-builder",
 	"description": "Test helper utilities for Type Editor packages",
-	"version": "0.0.3",
+	"version": "0.0.4",
 	"license": "MIT",
 	"homepage": "https://type-editor.io",
 	"maintainers": [
@@ -29,12 +29,12 @@
 	"peerDependencies": {
 		"@type-editor/commons": "workspace:^",
 		"@type-editor/model": "workspace:^",
-		"vitest": "^4.0.16"
+		"vitest": "catalog:"
 	},
 	"devDependencies": {
 		"@type-editor/commons": "workspace:^",
 		"@type-editor/model": "workspace:^",
-		"vitest": "^4.0.16"
+		"vitest": "catalog:"
 	},
 	"scripts": {
 		"build": "vite build",

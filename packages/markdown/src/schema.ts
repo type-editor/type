@@ -36,7 +36,7 @@ export const schema = new Schema({
         },
 
         heading: {
-            attrs: {level: {default: 1}},
+            attrs: {level: {default: 1, validate: 'number'}},
             content: '(text | image)*',
             group: 'block',
             defining: true,
@@ -47,7 +47,7 @@ export const schema = new Schema({
                 {tag: 'h5', attrs: {level: 5}},
                 {tag: 'h6', attrs: {level: 6}}],
             toDOM(node) {
-                return ['h' + node.attrs.level, 0];
+                return [`h${Number(node.attrs.level)}`, 0];
             }
         },
 
@@ -82,7 +82,7 @@ export const schema = new Schema({
             }],
             toDOM(node) {
                 return ['ol', {
-                    start: node.attrs.order == 1 ? null : node.attrs.order,
+                    start: node.attrs.order === 1 ? null : node.attrs.order,
                     'data-tight': node.attrs.tight ? 'true' : null
                 }, 0];
             }
@@ -91,16 +91,20 @@ export const schema = new Schema({
         bullet_list: {
             content: 'list_item+',
             group: 'block',
-            attrs: {tight: {default: false}},
+            attrs: {tight: {default: false}, bullet: {default: '*'}},
             parseDOM: [{
                 tag: 'ul', getAttrs: dom => {
                     return {
+                        bullet: (dom).getAttribute('data-bullet') || '*',
                         tight: (dom).hasAttribute('data-tight')
                     };
                 }
             }],
             toDOM(node) {
-                return ['ul', {'data-tight': node.attrs.tight ? 'true' : null}, 0];
+                return ['ul', {
+                    'data-tight': node.attrs.tight ? 'true' : null,
+                    'data-bullet': node.attrs.bullet === '*' ? null : node.attrs.bullet
+                }, 0];
             }
         },
 

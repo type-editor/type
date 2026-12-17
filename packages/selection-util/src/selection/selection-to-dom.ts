@@ -1,6 +1,6 @@
 import {browser, ELEMENT_NODE,} from '@type-editor/commons';
-import {domIndex, isEquivalentPosition} from '@type-editor/dom-util';
-import type {DOMSelectionRange, PmEditorView, PmSelection, PmSelectionState,} from '@type-editor/editor-types';
+import {domIndex} from '@type-editor/dom-util';
+import type {DOMSelectionRange, PmEditorView, PmSelection,} from '@type-editor/editor-types';
 
 import {hasSelection} from './has-selection';
 import {syncNodeSelection} from './sync-node-selection';
@@ -17,13 +17,6 @@ interface HTMLElementWithDraggableState extends HTMLElement {
     wasDraggable?: boolean;
 }
 
-/**
- * Extended HTMLElement interface for IE11 disabled property workaround.
- */
-interface HTMLElementWithDisabled extends HTMLElement {
-    disabled?: boolean;
-}
-
 
 /**
  * Synchronizes the ProseMirror selection to the DOM.
@@ -31,7 +24,6 @@ interface HTMLElementWithDisabled extends HTMLElement {
  * This function updates the browser's selection to match the current ProseMirror
  * selection state. It handles various edge cases including:
  * - Node selections
- * - Delayed drag selections in Chrome
  * - Broken selection behavior in Safari/older Chrome
  * - Cursor wrappers for special cases
  * - Selection visibility
@@ -43,14 +35,7 @@ export function selectionToDOM(view: PmEditorView, force = false): void {
     const selection: PmSelection = view.state.selection;
     syncNodeSelection(view, selection);
 
-    if (!editorOwnsSelection(view)) {
-        return;
-    }
-
-    // Handle delayed drag selection for Chrome (but not Safari where it causes issues)
-    if (shouldDelaySelectionSync(view, force)) {
-        view.input.mouseDown.delayedSelectionSync = true;
-        view.domObserver.setCurSelection();
+    if (!view.input.mouseSelecting && !editorOwnsSelection(view)) {
         return;
     }
 
@@ -72,7 +57,7 @@ export function selectionToDOM(view: PmEditorView, force = false): void {
  *
  * For editable editors, this checks if the editor has focus.
  * For non-editable editors, this checks if the selection is within the editor
- * and the active element contains the editor DOM.
+ * and the active element (if any) contains the editor DOM.
  *
  * @param view - The editor view to check
  * @returns True if the editor owns the current selection
@@ -82,32 +67,7 @@ function editorOwnsSelection(view: PmEditorView): boolean {
         return view.hasFocus();
     }
 
-    return hasSelection(view) && (document.activeElement?.contains(view.dom) ?? false);
-}
-
-/**
- * Determines if selection sync should be delayed (Chrome-specific behavior).
- *
- * @param view - The editor view
- * @param force - Whether forcing the selection update
- * @returns True if selection sync should be delayed
- */
-function shouldDelaySelectionSync(view: PmEditorView, force: boolean): boolean {
-    if (!browser.chrome || force || !view.input.mouseDown?.allowDefault) {
-        return false;
-    }
-
-    const selectionRange: DOMSelectionRange = view.domSelectionRange();
-    const selectionState: PmSelectionState = view.domObserver.currentSelection;
-
-    return selectionRange.anchorNode
-        && selectionState.anchorNode
-        && isEquivalentPosition(
-            selectionRange.anchorNode,
-            selectionRange.anchorOffset,
-            selectionState.anchorNode,
-            selectionState.anchorOffset
-        );
+    return hasSelection(view) && (!document.activeElement || document.activeElement.contains(view.dom));
 }
 
 /**
@@ -354,14 +314,5 @@ function selectCursorWrapper(view: PmEditorView): void {
     } else {
         // For other nodes, collapse at the start
         domSel.collapse(node, 0);
-    }
-
-    // IE11 workaround: Prevents control selection (resize handles) on invisible cursor wrappers
-    // by toggling the disabled property. This forces IE11 to treat the wrapper properly.
-    // TODO: Remove when IE11 support is dropped.
-    if (browser.ie && browser.ie_version <= 11 && !isImageNode && !view.state.selection.visible) {
-        const elementWithDisabled = node as unknown as HTMLElementWithDisabled;
-        elementWithDisabled.disabled = true;
-        elementWithDisabled.disabled = false;
     }
 }

@@ -18,6 +18,7 @@ export {AddMarkStep} from './change-steps/AddMarkStep';
 export {AddNodeMarkStep} from './change-steps/AddNodeMarkStep';
 export { AttrStep } from './change-steps/AttrStep';
 export { DocAttrStep } from './change-steps/DocAttrStep';
+export {MarkSetStep} from './change-steps/MarkSetStep';
 export {RemoveMarkStep} from './change-steps/RemoveMarkStep';
 export {RemoveNodeMarkStep} from './change-steps/RemoveNodeMarkStep';
 export { ReplaceAroundStep } from './change-steps/ReplaceAroundStep';

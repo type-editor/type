@@ -182,6 +182,26 @@ Provider component. Must wrap any component that uses the factory hooks.
 | `decorations`      | `ReadonlyArray<PmDecoration>`       | Decorations applied to this node                        |
 | `innerDecorations` | `DecorationSource`                  | Decorations applied to this node's content              |
 
+## Troubleshooting
+
+<details>
+
+<summary>Error: "flushSync was called from inside a lifecycle method"</summary>
+
+This happens when a plugin is added to or removed from the editor inside a React lifecycle method (e.g. `useEffect`). ProseMirror redraws affected nodes synchronously, so the adapter calls `flushSync` internally, which React forbids inside lifecycle methods.
+
+Defer the plugin update to a task or microtask:
+
+```tsx
+useEffect(() => {
+  const view = viewRef.current
+  queueMicrotask(() => addPlugin(view, nodeViewPlugin))
+  return () => queueMicrotask(() => removePlugin(view, nodeViewPlugin))
+}, [])
+```
+
+</details>
+
 ## License
 
 [MIT](../../LICENSE)

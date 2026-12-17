@@ -1,9 +1,9 @@
-import {browser,ELEMENT_NODE, ENTER_KEY_CODE} from '@type-editor/commons';
+import {browser,ELEMENT_NODE} from '@type-editor/commons';
 import type {PmEditorView} from '@type-editor/editor-types';
 
 import {IOS_ENTER_TIME_THRESHOLD} from '../constants';
 import type {DocumentChange} from '../types/dom-change/DocumentChange';
-import {keyEvent} from '../util/key-event';
+import {dispatchKey} from '../util/dispatch-key';
 
 
 /**
@@ -48,8 +48,8 @@ export function shouldHandleMobileEnterKey(view: PmEditorView,
     });
     const isNoChangeOrDeletion = !change || change.endA >= change.endB;
 
-    return !!(isMobile
+    return isMobile
         && hasBlockLevelNodes
         && isNoChangeOrDeletion
-        && view.someProp('handleKeyDown', callbackFunc => callbackFunc(view, keyEvent(ENTER_KEY_CODE, 'Enter'))));
+        && dispatchKey(view, 'Enter');
 }

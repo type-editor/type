@@ -9,7 +9,7 @@ import type {NodeType, Schema} from '@type-editor-compat/model';
  * @param nodeType
  */
 export function blockQuoteRule(nodeType: NodeType) {
-  return wrappingInputRule(/^\s*>\s$/, nodeType);
+  return wrappingInputRule(/^\s*>\s$/, {nodeType, inCodeMark: false});
 }
 
 /**
@@ -19,8 +19,12 @@ export function blockQuoteRule(nodeType: NodeType) {
  * @param nodeType
  */
 export function orderedListRule(nodeType: NodeType) {
-  return wrappingInputRule(/^(\d+)\.\s$/, nodeType, match => ({order: +match[1]}),
-                           (match, node) => node.childCount + Number(node.attrs.order) === Number(match[1]));
+  return wrappingInputRule(/^(\d+)\.\s$/, {
+    nodeType,
+    getAttrs: match => ({order: +match[1]}),
+    joinPredicate: (match, node) => node.childCount + Number(node.attrs.order) === Number(match[1]),
+    inCodeMark: false
+  });
 }
 
 /**
@@ -31,7 +35,7 @@ export function orderedListRule(nodeType: NodeType) {
  * @param nodeType
  */
 export function bulletListRule(nodeType: NodeType) {
-  return wrappingInputRule(/^\s*([-+*])\s$/, nodeType);
+  return wrappingInputRule(/^\s*([-+*])\s$/, {nodeType, inCodeMark: false});
 }
 
 /**
@@ -41,7 +45,7 @@ export function bulletListRule(nodeType: NodeType) {
  * @param nodeType
  */
 export function codeBlockRule(nodeType: NodeType) {
-  return textblockTypeInputRule(/^```$/, nodeType);
+  return textblockTypeInputRule(/^```$/, {nodeType, inCodeMark: false});
 }
 
 /**
@@ -54,8 +58,11 @@ export function codeBlockRule(nodeType: NodeType) {
  * @param maxLevel
  */
 export function headingRule(nodeType: NodeType, maxLevel: number) {
-  return textblockTypeInputRule(new RegExp(`^(#{1,${maxLevel}})\\s$`),
-                                nodeType, match => ({level: match[1].length}));
+  return textblockTypeInputRule(new RegExp(`^(#{1,${maxLevel}})\\s$`), {
+    nodeType,
+    getAttrs: match => ({level: match[1].length}),
+    inCodeMark: false
+  });
 }
 
 /**

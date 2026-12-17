@@ -1,10 +1,9 @@
-import {ENTER_KEY_CODE} from '@type-editor/commons';
 import type {PmEditorView} from '@type-editor/editor-types';
 import type {ResolvedPos} from '@type-editor/model';
 
 import {looksLikesEnterKeyiOS} from '../browser-hacks/looks-likes-enter-key-ios';
 import type {ParseBetweenResult} from '../types/dom-change/ParseBetweenResult';
-import {keyEvent} from '../util/key-event';
+import {dispatchKey} from '../util/dispatch-key';
 
 
 /**
@@ -54,6 +53,6 @@ export function looksLikeEnterKey(view: PmEditorView,
         && $from.pos < $to.pos
         && !/\S/.test(parse.doc.textBetween($from.pos, $to.pos, '', ''));
 
-    return !!((isIOSEnter || isBlockEnter)
-        && view.someProp('handleKeyDown', callbackFunc => callbackFunc(view, keyEvent(ENTER_KEY_CODE, 'Enter'))));
+    return (isIOSEnter || isBlockEnter)
+        && dispatchKey(view, 'Enter');
 }

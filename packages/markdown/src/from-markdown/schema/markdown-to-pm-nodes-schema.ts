@@ -1,4 +1,4 @@
-import type Token from 'markdown-it/lib/token.mjs';
+import type {Token} from 'markdown-it';
 
 import type {ParseSpec} from '../../types/ParseSpec';
 
@@ -18,7 +18,8 @@ export const markdownToPmNodesSchema: Record<string, ParseSpec> = {
 
     bullet_list: {
         block: 'bullet_list',
-        getAttrs: (_: Token, tokens: Array<Token>, i: number) => ({
+        getAttrs: (tok: Token, tokens: Array<Token>, i: number) => ({
+            bullet: tok.markup || '*',
             tight: listIsTight(tokens, i)
         })
     },

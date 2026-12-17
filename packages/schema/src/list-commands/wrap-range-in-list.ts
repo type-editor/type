@@ -1,7 +1,6 @@
 import type { PmTransaction } from '@type-editor/editor-types';
 import type { Attrs, NodeType, ResolvedPos } from '@type-editor/model';
 import { Fragment, NodeRange, type PmNode, Slice } from '@type-editor/model';
-import type { Transaction } from '@type-editor/state';
 import { canSplit, findWrapping, ReplaceAroundStep } from '@type-editor/transform';
 
 // Threshold for number of blocks above which we use the fast path
@@ -95,7 +94,7 @@ function doWrapInList(transaction: PmTransaction,
                       range: NodeRange,
                       wrappers: Array<{ type: NodeType; attrs?: Attrs | null }>,
                       joinBefore: boolean,
-                      listType: NodeType): Transaction {
+                      listType: NodeType): PmTransaction {
     const content: Fragment = buildWrapperContent(wrappers);
     const joinOffset: number = joinBefore ? 2 : 0;
 
@@ -117,7 +116,7 @@ function doWrapInList(transaction: PmTransaction,
     const parent: PmNode = range.parent;
 
     for (let i = range.startIndex; i < range.endIndex; i++) {
-        const shouldSplit: boolean = i > range.startIndex && canSplit(transaction.doc, splitPos, splitDepth);
+        const shouldSplit: boolean = i > range.startIndex && splitDepth > 0 && canSplit(transaction.doc, splitPos, splitDepth);
 
         if (shouldSplit) {
             transaction.split(splitPos, splitDepth);
@@ -127,7 +126,7 @@ function doWrapInList(transaction: PmTransaction,
         splitPos += parent.child(i).nodeSize;
     }
 
-    return transaction as Transaction;
+    return transaction;
 }
 
 /**

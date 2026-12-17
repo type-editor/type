@@ -1,8 +1,8 @@
 import {describe, it} from 'vitest';
 import {type Command, EditorState, Selection, SelectionFactory} from '@type-editor/state';
-import {blockquote, doc, eq, li, ol, p, schema, ul} from '@type-editor/test-builder';
+import {blockquote, builders, doc, eq, li, ol, p, schema, ul} from '@type-editor/test-builder';
 import ist from "ist";
-import type {Node} from '@type-editor/model';
+import {type Node, Schema} from '@type-editor/model';
 import {wrapInList} from "@src/list-commands/wrap-in-list";
 import {splitListItem} from "@src/list-commands/split-list-item";
 import {liftListItem} from "@src/list-commands/lift-list-item";
@@ -197,4 +197,51 @@ describe("sinkListItem", () => {
     it("will move an item's content into the item above", () =>
         apply(doc(ul(li(p("one")), li(p("..."), ul(li(p("two")))), li(p("t<a><b>hree")))), sink,
             doc(ul(li(p("one")), li(p("..."), ul(li(p("two")), li(p("three"))))))));
+});
+
+describe("multiple item types", () => {
+    const nodes = schema.spec.nodes;
+    const mixed = new Schema({
+        nodes: nodes.update('bullet_list', {...nodes.get('bullet_list'), content: '(list_item | task_item)+'})
+            .addToEnd('task_item', {...nodes.get('list_item'), attrs: {checked: {default: false}}}),
+        marks: schema.spec.marks
+    });
+    const b = builders(mixed, {
+        p: {nodeType: 'paragraph'}, ul: {nodeType: 'bullet_list'},
+        li: {nodeType: 'list_item'}, task: {nodeType: 'task_item'}
+    }) as any;
+    const {doc, p, ul, li, task} = b;
+    const types = [mixed.nodes.list_item, mixed.nodes.task_item];
+    const split = splitListItem(types), lift = liftListItem(types), sink = sinkListItem(types);
+
+    it("can split an item of either type", () =>
+        apply(doc(ul(li(p("a")), task(p("foo<a>bar")))), split,
+            doc(ul(li(p("a")), task(p("foo")), task(p("bar"))))));
+
+    it("uses the split item's type when given attributes", () =>
+        apply(doc(ul(task({checked: true}, p("foo<a>")))), splitListItem(types, {checked: false}),
+            doc(ul(task({checked: true}, p("foo")), task({checked: false}, p())))));
+
+    it("splits an outer item of a different type when lifting from a nested list", () =>
+        apply(doc(ul(task(p("a"), ul(li(p("b")), li(p("<a>")))))), split,
+            doc(ul(task(p("a"), ul(li(p("b")))), task(p("<a>"))))));
+
+    it("can lift into an outer item of a different type", () =>
+        apply(doc(ul(task(p("hello"), ul(li(p("wo<a>rld")))))), lift,
+            doc(ul(task(p("hello")), li(p("world"))))));
+
+    it("keeps item types when lifting an item with siblings after it", () =>
+        apply(doc(ul(task(p("a"), ul(li(p("<a>b")), task(p("c")))))), lift,
+            doc(ul(task(p("a")), li(p("b"), ul(task(p("c"))))))));
+
+    it("can sink an item in a list that starts with another type", () =>
+        apply(doc(ul(li(p("x")), task(p("y")), li(p("<a>z")))), sink,
+            doc(ul(li(p("x")), task(p("y"), ul(li(p("z"))))))));
+
+    it("can sink an item into a nested list of mixed types", () =>
+        apply(doc(ul(task(p("x"), ul(li(p("y")))), task(p("<a>z")))), sink,
+            doc(ul(task(p("x"), ul(li(p("y")), task(p("z"))))))));
+
+    it("ignores item types that weren't given", () =>
+        apply(doc(ul(task(p("x")), li(p("<a>y")))), sinkListItem(mixed.nodes.list_item), null));
 });

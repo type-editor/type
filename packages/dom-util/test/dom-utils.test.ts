@@ -1,5 +1,5 @@
 // filepath: test/view/dom-utils.test.ts
-import {afterEach, beforeEach, describe, expect, it} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {JSDOM} from 'jsdom';
 import {clearReusedRange, textRange} from "@src/dom/text-range";
 import {domIndex} from "@src/dom/dom-index";
@@ -13,7 +13,7 @@ describe("DOM utility functions - Unit tests", () => {
   beforeEach(() => {
     dom = new JSDOM('<!DOCTYPE html><html><body></body></html>');
     document = dom.window.document;
-    global.document = document as any;
+    vi.stubGlobal('document', document);
   });
 
   afterEach(() => {

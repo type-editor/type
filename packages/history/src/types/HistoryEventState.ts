@@ -1,5 +1,4 @@
-import type {SelectionBookmark} from '@type-editor/editor-types';
-import type {Transaction} from '@type-editor/state';
+import type {PmTransaction, SelectionBookmark} from '@type-editor/editor-types';
 
 import type {Branch} from '../state/Branch';
 
@@ -11,7 +10,7 @@ export interface HistoryEventState {
     /** The remaining branch after popping the event */
     remaining: Branch;
     /** The transaction containing the event steps */
-    transform: Transaction;
+    transform: PmTransaction;
     /** The selection bookmark to restore */
     selection: SelectionBookmark;
 }

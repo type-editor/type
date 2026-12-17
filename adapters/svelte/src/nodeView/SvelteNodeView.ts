@@ -1,4 +1,5 @@
 import {CoreNodeView} from '@type-editor/adapter-core';
+import type {Attrs} from '@type-editor/model';
 import {nanoid} from 'nanoid';
 import {writable} from 'svelte/store';
 
@@ -23,14 +24,16 @@ export class SvelteNodeView extends CoreNodeView<SvelteNodeViewComponent> implem
 
         this._context = {
             contentRef: (element: HTMLElement): void => {
-                if (element && element instanceof HTMLElement && this.contentDOM && element.firstChild !== this.contentDOM) {
+                if (element?.nodeType === Node.ELEMENT_NODE && this.contentDOM && element.firstChild !== this.contentDOM) {
                     element.appendChild(this.contentDOM);
                 }
             },
             dom: this.dom,
             view: this.view,
-            getPos: this.getPos,
-            setAttrs: this.setAttrs,
+            getPos: (): number | undefined => this.getPos(),
+            setAttrs: (attrs: Attrs): void => {
+                this.setAttrs(attrs);
+            },
             node: writable(this.node),
             selected: writable(this.selected),
             decorations: writable(this.decorations),
@@ -56,11 +59,15 @@ export class SvelteNodeView extends CoreNodeView<SvelteNodeViewComponent> implem
     public render(options: SvelteRenderOptions): VoidFunction {
         const UserComponent: SvelteNodeViewComponent = this.component;
 
-        const context: Map<any, any> = createContextMap(options.context, this.context);
+        const context: Map<unknown, unknown> = createContextMap(options.context, this.context);
 
-        return mount(UserComponent, {
+        const unmount: () => Promise<void> = mount(UserComponent, {
             target: this.dom,
             context,
         });
+
+        return (): void => {
+            void unmount();
+        };
     };
 }

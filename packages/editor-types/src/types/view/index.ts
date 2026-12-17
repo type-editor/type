@@ -8,6 +8,7 @@ export type {DecorationSource} from './decoration/DecorationSource';
 export type {DecorationSpec} from './decoration/DecorationSpec';
 export type {DecorationType} from './decoration/DecorationType';
 export type {DecorationWidgetOptions} from './decoration/DecorationWidgetOptions';
+export type {FragmentCursor} from './decoration/FragmentCursor';
 export type {InlineDecorationOptions} from './decoration/InlineDecorationOptions';
 export type {NodeDecorationOptions} from './decoration/NodeDecorationOptions';
 export type {PmDecoration} from './decoration/PmDecoration';

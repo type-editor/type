@@ -1,5 +1,5 @@
-import { dropCursor } from '@type-editor-compat/dropcursor';
 import type { PmPlugin } from '@type-editor/editor-types';
+import { dropCursor } from '@type-editor-compat/dropcursor';
 import { gapCursor } from '@type-editor-compat/gapcursor';
 import { history } from '@type-editor-compat/history';
 import { baseKeymap, keymap } from '@type-editor-compat/keymap';
@@ -7,7 +7,7 @@ import { menuBar, type MenuElement } from '@type-editor-compat/menu';
 import type { Schema } from '@type-editor-compat/model';
 import { Plugin } from '@type-editor-compat/state';
 
-import type { PluginState } from '../../inputrules/src';
+import type { PluginState } from '../../inputrules';
 import { buildInputRules } from './inputrules';
 import { buildKeymap } from './keymap';
 import { buildMenuItems } from './menu';

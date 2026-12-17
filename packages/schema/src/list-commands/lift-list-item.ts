@@ -3,6 +3,8 @@ import type { Command, DispatchFunction, PmEditorState, PmTransaction } from '@t
 import { Fragment, type Node, NodeRange, type NodeType, type ResolvedPos, Slice } from '@type-editor/model';
 import { canJoin, liftTarget, ReplaceAroundStep } from '@type-editor/transform';
 
+import { isListItemType } from './is-list-item-type';
+
 
 /**
  * Create a command to lift the list item around the selection up into
@@ -15,12 +17,12 @@ import { canJoin, liftTarget, ReplaceAroundStep } from '@type-editor/transform';
  * @param itemType - The node type of the list item to lift
  * @returns A command function that can be executed with editor state and optional dispatch
  */
-export function liftListItem(itemType: NodeType): Command {
+export function liftListItem(itemType: NodeType | ReadonlyArray<NodeType>): Command {
     return (state: PmEditorState, dispatch?: DispatchFunction): boolean => {
         const {$from, $to} = state.selection;
         const range: NodeRange = $from.blockRange(
             $to,
-            (node: Node): boolean => node.childCount > 0 && node.firstChild.type === itemType
+            (node: Node): boolean => node.childCount > 0 && isListItemType(itemType, node.firstChild.type)
         );
 
         if (!range) {
@@ -32,8 +34,8 @@ export function liftListItem(itemType: NodeType): Command {
         }
 
         // Inside a parent list
-        if ($from.node(range.depth - 1).type === itemType) {
-            return liftToOuterList(state, dispatch, itemType, range);
+        if (isListItemType(itemType, $from.node(range.depth - 1).type)) {
+            return liftToOuterList(state, dispatch, range);
         }
 
         // Outer list node
@@ -50,17 +52,16 @@ export function liftListItem(itemType: NodeType): Command {
  *
  * @param state - The current editor state
  * @param dispatch - Function to dispatch the transaction
- * @param itemType - The node type of the list item being lifted
  * @param range - The node range containing the list items to lift
  * @returns True if the lift operation was successful, false otherwise
  */
 function liftToOuterList(
     state: PmEditorState,
     dispatch: DispatchFunction,
-    itemType: NodeType,
     range: NodeRange
 ): boolean {
     const transaction: PmTransaction = state.transaction;
+    const itemType: NodeType = range.parent.child(range.endIndex - 1).type;
     const end: number = range.end;
     const endOfList: number = range.$to.end(range.depth);
 

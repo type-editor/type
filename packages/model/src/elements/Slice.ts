@@ -199,7 +199,13 @@ export class Slice implements PmElement {
         if (pos < 0) {
             throw new RangeError(`Invalid position: must be non-negative (pos=${pos})`);
         }
-        const content: Fragment | null = this.insertInto(this.sliceContent, pos + this.sliceOpenStart, fragment);
+        const content: Fragment | null = this.insertInto(
+            this.sliceContent,
+            pos + this.sliceOpenStart,
+            fragment,
+            this.openStart + 1,
+            this.openEnd + 1
+        );
         return content ? new Slice(content, this.sliceOpenStart, this.sliceOpenEnd) : null;
     }
 
@@ -327,6 +333,8 @@ export class Slice implements PmElement {
     private insertInto(content: Fragment,
                        position: number,
                        insert: Fragment,
+                       openStart: number,
+                       openEnd: number,
                        parent?: PmNode | null): Fragment | null {
         const {index, offset} = content.findIndex(position);
         const child: PmNode | null = content.maybeChild(index);
@@ -336,7 +344,12 @@ export class Slice implements PmElement {
         const isTextNode = child?.isText ?? false;
 
         if (isAtBoundary || isTextNode) {
-            if (parent && !parent.canReplace(index, index, insert)) {
+            if (
+                parent &&
+                openStart <= 0 &&
+                openEnd <= 0 &&
+                !parent.canReplace(index, index, insert)
+            ) {
                 return null;
             }
             return content.cut(0, position).append(insert).append(content.cut(position));
@@ -348,7 +361,13 @@ export class Slice implements PmElement {
         }
 
         const adjustedPosition: number = position - offset - 1;
-        const newChildContent: Fragment | null = this.insertInto(child.content, adjustedPosition, insert, child);
+        const newChildContent: Fragment | null = this.insertInto(
+            child.content,
+            adjustedPosition,
+            insert,
+            index === 0 ? openStart - 1 : 0,
+            index === content.childCount - 1 ? openEnd - 1 : 0,
+            child);
 
         return newChildContent ? content.replaceChild(index, child.copy(newChildContent)) : null;
     }

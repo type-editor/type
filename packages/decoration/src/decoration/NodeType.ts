@@ -1,5 +1,5 @@
 import {isUndefinedOrNull} from '@type-editor/commons';
-import type {DecorationType, Mappable, MapResult, NodeDecorationOptions, PmDecoration} from '@type-editor/editor-types';
+import type {DecorationType, FragmentCursor, Mappable, MapResult, NodeDecorationOptions, PmDecoration} from '@type-editor/editor-types';
 import type {Node} from '@type-editor/model';
 
 import type {DecorationAttrs} from '../types/decoration/DecorationAttrs';
@@ -85,19 +85,14 @@ export class NodeType extends AbstractDecorationType implements DecorationType {
      *
      * @param node - The parent node containing the decorated node
      * @param span - The decoration span to validate
+     * @param cursor - Forward-only cursor over the node's children
      * @returns True if the span covers exactly one non-text child node
      */
-    public valid(node: Node, span: PmDecoration): boolean {
-        const { index, offset } = node.content.findIndex(span.from);
-        if (offset !== span.from) {
-            return false;
-        }
-
-        const child: Node | null = node.maybeChild(index);
-
-        return !isUndefinedOrNull(child)
-            && !child.isText
-            && offset + child.nodeSize === span.to;
+    public valid(node: Node, span: PmDecoration, cursor: FragmentCursor): boolean {
+        const found: Node | null = cursor.nodeAt(span.from);
+        return !isUndefinedOrNull(found)
+            && !found.isText
+            && span.from + found.nodeSize === span.to;
     }
 
     /**
@@ -110,7 +105,7 @@ export class NodeType extends AbstractDecorationType implements DecorationType {
         return this === other
             || (other instanceof NodeType
                 && this.compareObjs(this._attrs, other.attrs)
-                && this.compareObjs(this._spec as Record<string, unknown>, other.spec as Record<string, unknown>));
+                && this.compareObjs(this._spec, other.spec));
     }
 
     /**

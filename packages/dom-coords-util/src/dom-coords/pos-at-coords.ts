@@ -1,6 +1,6 @@
 import {browser, isUndefinedOrNull} from '@type-editor/commons';
 import {ELEMENT_NODE, TEXT_NODE} from '@type-editor/commons';
-import {parentNode, textRange} from '@type-editor/dom-util';
+import {domIndex, hasBlockDesc, nodeSize, parentNode, textRange} from '@type-editor/dom-util';
 import type {PmEditorView} from '@type-editor/editor-types';
 import {caretFromPoint} from '@type-editor/selection-util';
 import {type NodeViewDesc, ViewDescUtil} from '@type-editor/viewdesc';
@@ -13,6 +13,20 @@ import {singleRect} from './util/single-rect';
 interface NodeOffset {
     node: Node;
     offset: number;
+}
+
+type Affinity = -1 | 0 | 1;
+
+interface PosWithAffinity {
+    pos: number;
+    affinity: Affinity;
+}
+
+interface BelowCandidate {
+    node: Node;
+    rect: DOMRect;
+    dx: number;
+    index: number;
 }
 
 
@@ -29,9 +43,10 @@ const LARGE_DISTANCE = 2e8;
  *
  * @param view - The editor view
  * @param coords - The screen coordinates to convert
- * @returns Object containing the document position and inside information, or null if outside editor
+ * @returns Object containing the document position, the inside information and the
+ *          affinity (which side of a line boundary the coordinates are on), or null if outside editor
  */
-export function posAtCoords(view: PmEditorView, coords: Coords): { pos: number; inside: number } | null {
+export function posAtCoords(view: PmEditorView, coords: Coords): { pos: number; inside: number; affinity: Affinity } | null {
     const doc: Document = view.dom.ownerDocument;
     // Try to get caret position from browser API (caretRangeFromPoint or caretPositionFromPoint)
     const caret: { node: Node; offset: number } = caretFromPoint(doc, coords.left, coords.top);
@@ -41,7 +56,8 @@ export function posAtCoords(view: PmEditorView, coords: Coords): { pos: number; 
     // Get element at coordinates (use shadow root if available)
     const document: Document | ShadowRoot = (view.root as DocumentOrShadowRoot).elementFromPoint ? view.root : doc;
     let element: HTMLElement = document.elementFromPoint(coords.left, coords.top) as HTMLElement;
-    let pos: number;
+    let pos: number | undefined;
+    let affinity: Affinity = 0;
 
     // If element is outside editor or not found, try to find it manually
     if (!element || !view.dom.contains(element.nodeType !== ELEMENT_NODE ? element.parentNode : element)) {
@@ -109,23 +125,27 @@ export function posAtCoords(view: PmEditorView, coords: Coords): { pos: number; 
             pos = view.state.doc.content.size;
         }
 
-            // Ignore positions directly after a BR, since caret*FromPoint
-            // 'round up' positions that would be more accurately placed
+        // Ignore positions directly after a BR, since caret*FromPoint
+        // 'round up' positions that would be more accurately placed
         // before the BR node.
         else if (offset === 0 || node.nodeType !== 1 || node.childNodes[offset - 1].nodeName !== 'BR') {
-            pos = posFromCaret(view, node, offset, coords);
+            const found: PosWithAffinity | null = posFromCaret(view, node, offset, coords);
+            if (found) {
+                ({pos, affinity} = found);
+            }
         }
     }
 
     // Fallback: if no position found from caret, calculate from element
     if (isUndefinedOrNull(pos)) {
-        pos = posFromElement(view, element, coords);
+        ({pos, affinity} = posFromElement(view, element, coords));
     }
 
     const desc: NodeViewDesc = ViewDescUtil.nearestNodeViewDesc(view.docView, element);
     return {
         pos,
-        inside: desc ? desc.posAtStart - desc.border : -1
+        inside: desc ? desc.posAtStart - desc.border : -1,
+        affinity
     };
 }
 
@@ -204,55 +224,61 @@ function elementFromPoint(element: HTMLElement, coords: Coords, box: Rect): HTML
 function posFromCaret(view: PmEditorView,
                       node: Node,
                       offset: number,
-                      coords: Coords): number | null {
+                      coords: Coords): PosWithAffinity | null {
     let outsideBlock = -1;
+    let outsideAffinity: Affinity = 0;
 
-    // Walk up the DOM hierarchy to check if coords fall outside any block nodes
-    for (let currentNode = node, sawBlock = false; ;) {
-        if (currentNode === view.dom) {
-            break;
-        }
-
+    // Walk up the DOM hierarchy to check if coords fall vertically outside any parent block
+    for (let currentNode = node; currentNode !== view.dom;) {
         const viewDesc: NodeViewDesc = ViewDescUtil.nearestNodeViewDesc(view.docView, currentNode);
-        let rect: DOMRect;
         if (!viewDesc) {
             return null;
         }
 
+        let rect: DOMRect;
+        // Ignore elements with zero-size bounding rectangles
         if (viewDesc.dom.nodeType === ELEMENT_NODE
-            && (viewDesc.node.isBlock && viewDesc.parent || !viewDesc.contentDOM)
-            // Ignore elements with zero-size bounding rectangles
             && ((rect = (viewDesc.dom as HTMLElement).getBoundingClientRect()).width || rect.height)) {
 
-            if (viewDesc.node.isBlock
-                && viewDesc.parent
-                && !TABLE_ELEMENT_REGEX.test(viewDesc.dom.nodeName)) {
-
-                // Check if coords are outside the block's boundaries
-                // Only apply the horizontal test to the innermost block. Vertical for any parent.
-                if (!sawBlock && rect.left > coords.left || rect.top > coords.top) {
-                    outsideBlock = viewDesc.posBefore;
-                } else if (!sawBlock && rect.right < coords.left || rect.bottom < coords.top) {
-                    outsideBlock = viewDesc.posAfter;
-                }
-
-                sawBlock = true;
-            }
-
-            if (!viewDesc.contentDOM && outsideBlock < 0 && !viewDesc.node.isText) {
+            if (!viewDesc.contentDOM
+                && !viewDesc.node.isText
+                && coords.left >= rect.left && coords.left <= rect.right
+                && coords.top >= rect.top && coords.top <= rect.bottom) {
                 // If we are inside a leaf, return the side of the leaf closer to the coords
                 const before: boolean = viewDesc.node.isBlock
                     ? coords.top < (rect.top + rect.bottom) / 2
                     : coords.left < (rect.left + rect.right) / 2;
 
-                return before ? viewDesc.posBefore : viewDesc.posAfter;
+                return {pos: before ? viewDesc.posBefore : viewDesc.posAfter, affinity: before ? 1 : -1};
+            }
+
+            if (viewDesc.node.isBlock) {
+                if (viewDesc.parent && (coords.top < rect.top || coords.top > rect.bottom)) {
+                    if (!TABLE_ELEMENT_REGEX.test(viewDesc.dom.nodeName)) {
+                        if (coords.top < rect.top) {
+                            outsideBlock = viewDesc.posBefore;
+                            outsideAffinity = 1;
+                        } else {
+                            outsideBlock = viewDesc.posAfter;
+                            outsideAffinity = -1;
+                        }
+                    }
+                } else {
+                    break;
+                }
             }
         }
         currentNode = viewDesc.dom.parentNode;
     }
 
     // Return position outside block if found, otherwise use standard DOM position
-    return outsideBlock > -1 ? outsideBlock : view.docView.posFromDOM(node, offset, -1);
+    if (outsideBlock > -1) {
+        return {pos: outsideBlock, affinity: outsideAffinity};
+    }
+    return {
+        pos: view.docView.posFromDOM(node, offset, -1),
+        affinity: affinityFromCoords(node, offset, coords)
+    };
 }
 
 /**
@@ -263,14 +289,69 @@ function posFromCaret(view: PmEditorView,
  * @param coords - The coordinates
  * @returns The document position
  */
-function posFromElement(view: PmEditorView, element: HTMLElement, coords: Coords): number {
+function posFromElement(view: PmEditorView, element: HTMLElement, coords: Coords): PosWithAffinity {
     const { node, offset } = findOffsetInNode(element, coords);
     let bias = -1;
     if (node.nodeType === ELEMENT_NODE && !node.firstChild) {
         const rect: DOMRect = (node as HTMLElement).getBoundingClientRect();
         bias = rect.left !== rect.right && coords.left > (rect.left + rect.right) / 2 ? 1 : -1;
     }
-    return view.docView.posFromDOM(node, offset, bias);
+    return {
+        pos: view.docView.posFromDOM(node, offset, bias),
+        affinity: affinityFromCoords(node, offset, coords)
+    };
+}
+
+/**
+ * Determine which side of a line boundary the given coordinates are on, for
+ * DOM positions that are ambiguous between the end of one line and the start of the next.
+ *
+ * @returns -1 when the position should be associated with the preceding content,
+ *          1 for the following content
+ */
+function affinityFromCoords(node: Node, offset: number, coords: Coords): Affinity {
+    const before: DOMRect | null = rectNextTo(node, offset, -1);
+    const after: DOMRect | null = rectNextTo(node, offset, 1);
+    if (!before) {
+        return 1;
+    }
+    if (!after) {
+        return -1;
+    }
+    if (before.bottom <= after.top) {
+        // Different lines
+        return coords.top > (before.bottom + after.top) / 2 ? 1 : -1;
+    }
+    // Same line
+    return calculateHorizontalDistance(coords, before) < calculateHorizontalDistance(coords, after) ? -1 : 1;
+}
+
+/**
+ * Find the client rect of the content directly before (dir < 0) or after (dir > 0)
+ * the given DOM position, without leaving the current block.
+ */
+function rectNextTo(node: Node, offset: number, dir: -1 | 1): DOMRect | null {
+    for (;;) {
+        if (dir < 0 ? offset : offset < nodeSize(node)) {
+            if (node.nodeType === TEXT_NODE) {
+                return singleRect(textRange(node as Text, offset + (dir < 0 ? -1 : 0), offset + (dir > 0 ? 1 : 0)), -dir);
+            }
+            const next: ChildNode = node.childNodes[dir < 0 ? offset - 1 : offset];
+            if (next.nodeType === TEXT_NODE) {
+                node = next;
+                offset = dir < 0 ? (next as Text).nodeValue.length : 0;
+            } else if (next.nodeType === ELEMENT_NODE) {
+                return singleRect(next as HTMLElement, -dir);
+            } else {
+                return null;
+            }
+        } else if (hasBlockDesc(node) || !node.parentNode) {
+            return null;
+        } else {
+            offset = domIndex(node) + (dir < 0 ? 0 : 1);
+            node = node.parentNode;
+        }
+    }
 }
 
 /**
@@ -290,8 +371,7 @@ function findOffsetInNode(node: HTMLElement, coords: Coords): NodeOffset {
     let rowBottom: number = coords.top;
     let rowTop: number = coords.top;
     // Track first element below the coords (as fallback if nothing on the same row)
-    let firstBelow: Node | undefined;
-    let coordsBelow: Coords | undefined;
+    let firstBelow: BelowCandidate | undefined;
 
     // Iterate through all child nodes to find the one closest to the coordinates
     let child: ChildNode = node.firstChild;
@@ -333,18 +413,13 @@ function findOffsetInNode(node: HTMLElement, coords: Coords): NodeOffset {
 
                     continue;
                 }
-            } else if (
-                // Track the first element below the coords as a fallback
-                rect.top > coords.top
-                && !firstBelow
-                && rect.left <= coords.left
-                && rect.right >= coords.left
-            ) {
-                firstBelow = child;
-                coordsBelow = {
-                    left: Math.max(rect.left, Math.min(rect.right, coords.left)),
-                    top: rect.top
-                };
+            } else if (rect.top > coords.top && (!firstBelow || firstBelow.rect.top < rect.top - 20)) {
+                // Track the best element below the coords as a fallback: prefer
+                // horizontally overlapping candidates, then the topmost one
+                const dx: number = calculateHorizontalDistance(coords, rect);
+                if (!firstBelow || (!dx === !firstBelow.dx ? firstBelow.rect.top > rect.top : !dx)) {
+                    firstBelow = {node: child, rect, dx, index: childIndex};
+                }
             }
 
             // If coords are past this rect (down and to the right), position after this child
@@ -362,9 +437,13 @@ function findOffsetInNode(node: HTMLElement, coords: Coords): NodeOffset {
 
     // If no element on the same row, use the first element below
     if (!closest && firstBelow) {
-        closest = firstBelow;
-        coordsClosest = coordsBelow;
-        closestHorizontalDistance = 0;
+        closest = firstBelow.node;
+        coordsClosest = {
+            left: Math.max(firstBelow.rect.left, Math.min(firstBelow.rect.right, coords.left)),
+            top: firstBelow.rect.top
+        };
+        offset = firstBelow.index;
+        closestHorizontalDistance = firstBelow.dx;
     }
 
     // For text nodes, find the exact character offset
@@ -464,8 +543,6 @@ function findOffsetInText(node: Text, coords: Coords): NodeOffset {
             }
         }
     }
-
-    range.detach();
 
     return result || { node, offset: 0 };
 }

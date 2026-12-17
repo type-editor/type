@@ -2,6 +2,7 @@ import {isUndefinedOrNull} from '@type-editor/commons';
 import type {MarkView, PmEditorView, ViewMutationRecord} from '@type-editor/editor-types';
 import type {Mark} from '@type-editor/model';
 
+import {isContentDOMRemoval} from '../utils/isContentDOMRemoval';
 import type {CoreMarkViewSpec, CoreMarkViewUserOptions, MarkViewDOMSpec} from './CoreMarkViewOptions';
 
 /**
@@ -128,7 +129,7 @@ export class CoreMarkView<ComponentType> implements MarkView {
             return false;
         }
 
-        return true;
+        return isContentDOMRemoval(mutation, this._contentDOM);
     }
 
     /**
@@ -149,14 +150,14 @@ export class CoreMarkView<ComponentType> implements MarkView {
             return document.createElement(inline ? 'span' : 'div');
         }
 
-        if (markViewSpec instanceof HTMLElement) {
-            return markViewSpec;
+        if (typeof markViewSpec === 'string') {
+            return document.createElement(markViewSpec);
         }
 
         if (typeof markViewSpec === 'function') {
             return markViewSpec(mark);
         }
 
-        return document.createElement(markViewSpec);
+        return markViewSpec;
     }
 }

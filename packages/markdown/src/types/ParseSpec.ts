@@ -1,5 +1,5 @@
 import type {Attrs} from '@type-editor/model';
-import type Token from 'markdown-it/lib/token.mjs';
+import type {Token} from 'markdown-it';
 
 
 /**

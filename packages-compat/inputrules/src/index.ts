@@ -102,21 +102,30 @@ type InputRulesFactory = (config: { rules: ReadonlyArray<import('@type-editor/in
 /**
  * Type for textblockTypeInputRule factory with compat types.
  */
-type TextblockTypeInputRuleFactory = (
-    regexp: RegExp,
-    nodeType: NodeType,
-    getAttrs?: Attrs | null | ((match: RegExpMatchArray) => Attrs | null)
-) => import('@type-editor/inputrules').InputRule;
+interface TextblockTypeInputRuleFactory {
+    (regexp: RegExp, config: Omit<import('@type-editor/inputrules').TextblockTypeInputRuleConfig, 'nodeType' | 'getAttrs'> & {
+        nodeType: NodeType;
+        getAttrs?: Attrs | null | ((match: RegExpMatchArray) => Attrs | null);
+    }): import('@type-editor/inputrules').InputRule;
+    (regexp: RegExp,
+     nodeType: NodeType,
+     getAttrs?: Attrs | null | ((match: RegExpMatchArray) => Attrs | null)): import('@type-editor/inputrules').InputRule;
+}
 
 /**
  * Type for wrappingInputRule factory with compat types.
  */
-type WrappingInputRuleFactory = (
-    regexp: RegExp,
-    nodeType: NodeType,
-    getAttrs?: Attrs | null | ((matches: RegExpMatchArray) => Attrs | null),
-    joinPredicate?: (match: RegExpMatchArray, node: PmNode) => boolean
-) => import('@type-editor/inputrules').InputRule;
+interface WrappingInputRuleFactory {
+    (regexp: RegExp, config: Omit<import('@type-editor/inputrules').WrappingInputRuleConfig, 'nodeType' | 'getAttrs' | 'joinPredicate'> & {
+        nodeType: NodeType;
+        getAttrs?: Attrs | null | ((matches: RegExpMatchArray) => Attrs | null);
+        joinPredicate?: (match: RegExpMatchArray, node: PmNode) => boolean;
+    }): import('@type-editor/inputrules').InputRule;
+    (regexp: RegExp,
+     nodeType: NodeType,
+     getAttrs?: Attrs | null | ((matches: RegExpMatchArray) => Attrs | null),
+     joinPredicate?: (match: RegExpMatchArray, node: PmNode) => boolean): import('@type-editor/inputrules').InputRule;
+};
 
 // ============================================================================
 // Re-exported functions with compat types

@@ -5,6 +5,17 @@ import type {MapResult} from './MapResult';
 export interface PmStepMap extends Mappable {
 
     /**
+     * The array of numbers describing the changed ranges in this map.
+     * Each group of three represents `[start, oldSize, newSize]` of a modified chunk.
+     */
+    readonly ranges: ReadonlyArray<number>;
+
+    /**
+     * Whether this map is inverted (maps from post-step to pre-step positions).
+     */
+    readonly inverted: boolean;
+
+    /**
      * Recover a position that was deleted by this step map, using a recovery value
      * obtained from a previous mapping. Returns the pre-deletion position
      * corresponding to the given recovery value.

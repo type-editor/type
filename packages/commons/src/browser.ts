@@ -1,11 +1,10 @@
 export interface Browser {
-    ie : boolean;
-    ie_version: number;
     gecko: boolean;
     gecko_version: number;
     chrome: boolean;
     chrome_version: number;
     safari: boolean;
+    safari_version: number;
     ios: boolean;
     mac: boolean;
     windows: boolean;
@@ -87,19 +86,14 @@ const nav: Navigator = typeof navigator !== 'undefined' && navigator.userAgent ?
 const doc: Document = typeof document !== 'undefined' ? document : null;
 const agent: string = nav?.userAgent ? nav.userAgent : '';
 
-const ie_edge = /Edge\/(\d+)/.exec(agent);
-const ie_upto10 = /MSIE \d/.exec(agent);
-const ie_11up = /Trident\/(?:[7-9]|\d{2,})\..*rv:(\d+)/.exec(agent);
-
-const ie = !!(ie_upto10 || ie_11up || ie_edge);
-const ie_version = ie_upto10 ? 0 : ie_11up ? +ie_11up[1] : ie_edge ? +ie_edge[1] : 0;
-const gecko = !ie && /gecko\/(\d+)/i.test(agent);
+const gecko = /gecko\/(\d+)/i.test(agent) && !/edge?\//i.test(agent);
 const gecko_version = !gecko ? 0 : +(/Firefox\/(\d+)/.exec(agent) || [0, 0])[1];
 
-const _chrome = !ie && /Chrome\/(\d+)/.exec(agent);
+const _chrome = /Chrome\/(\d+)/.exec(agent);
 const chrome = !!_chrome;
 const chrome_version = _chrome ? +_chrome[1] : 0;
-const safari = !ie && nav?.vendor?.includes('Apple Computer');
+const safari = nav?.vendor?.includes('Apple Computer');
+const safari_version = safari ? Number((/ Version\/(\d+(\.\d+)?)/.exec(agent) || [0, 0])[1]) : 0;
 // Is true for both iOS and iPadOS for convenience
 const ios = safari && (/Mobile\/\w+/.test(agent) || nav?.maxTouchPoints > 2);
 const mac = ios || nav?.platform?.includes('Mac');
@@ -111,13 +105,12 @@ const webkit_version = webkit ? +(/\bAppleWebKit\/(\d+)/.exec(navigator.userAgen
 const dir = doc?.dir === 'rtl' ? 'rtl' : 'ltr';
 
 export const browser: Browser = {
-    ie,
-    ie_version,
     gecko,
     gecko_version,
     chrome,
     chrome_version,
     safari,
+    safari_version,
     ios,
     mac,
     windows,

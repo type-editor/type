@@ -231,6 +231,12 @@ describe("search", () => {
                   p("one two two two one"),
                   replaceAll)
     })
+    it("works on zero-length matches", () => {
+      testCommand({search: ".*", regexp: true, replace: "/"},
+                  doc(p("hello world")),
+                  doc(p("/")),
+                  replaceAll)
+    })
   })
 
   describe("filter", () => {

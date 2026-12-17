@@ -22,7 +22,7 @@ export const marks: Record<string, MarkSpec> = {
         attrs: {
             href: { validate: 'string' },
             title: { default: null, validate: 'string|null' },
-            target: { default: '_blank', validate: '_blank|string|null' },
+            target: { default: '_blank', validate: 'string|null' },
             rel: { default: 'noopener noreferrer', validate: 'string|null' },
             id: { default: null, excludeFromMarkupComparison: true },
 
@@ -65,7 +65,7 @@ export const marks: Record<string, MarkSpec> = {
             name: { default: null, validate: 'string|null' },
             lastModified: { default: null, validate: 'string|null' },
             size: { default: null, validate: 'string|number|null' },
-            type: { default: true, validate: 'boolean' },
+            type: { default: null, validate: 'string|null' },
             id: { default: null, excludeFromMarkupComparison: true },
         },
         group: 'inline',

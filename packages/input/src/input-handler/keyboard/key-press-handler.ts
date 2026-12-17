@@ -1,8 +1,6 @@
 import {browser} from '@type-editor/commons';
 import type {PmEditorView, PmSelection} from '@type-editor/editor-types';
 
-import {inOrNearComposition} from './util/in-or-near-composition';
-
 /**
  * Handles keypress events for character input. Delegates to handleKeyPress
  * prop or handleTextInput prop, falling back to default text insertion.
@@ -11,7 +9,7 @@ import {inOrNearComposition} from './util/in-or-near-composition';
 export function keyPressHandler(view: PmEditorView, event: KeyboardEvent): boolean {
     // Skip during composition, no character code, or when modifier keys are pressed
     // (Ctrl without Alt, or Cmd on Mac) since those indicate commands rather than text input
-    if (inOrNearComposition(view, event)
+    if (view.composing
         || !event.charCode
         || event.ctrlKey && !event.altKey
         || browser.mac && event.metaKey) {

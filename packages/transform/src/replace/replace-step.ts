@@ -304,15 +304,35 @@ class Fitter {
      */
     private openMore(): boolean {
         const {content, openStart, openEnd} = this.unplacedContent;
-        const inner: Fragment = this.contentAt(content, openStart);
-
-        if (!inner.childCount || inner.firstChild.isLeaf) {
+        if (this.maxOpen(content, -1) <= openStart) {
             return false;
         }
 
-        const finalOpenEnd: number = Math.max(openEnd, inner.size + openStart >= content.size - openEnd ? openStart + 1 : 0);
+        let finalOpenEnd: number = openEnd;
+        if (this.unplacedContent.size > 1 && this.maxOpen(content, 1) > openEnd) {
+            finalOpenEnd++;
+        }
         this.unplacedContent = new Slice(content, openStart + 1, finalOpenEnd);
         return true;
+    }
+
+    /**
+     * Count how many levels deep the first or last descendants of a fragment
+     * can be opened, stopping at atoms and empty fragments.
+     *
+     * @param frag - The fragment to inspect
+     * @param side - -1 to follow first children, 1 to follow last children
+     * @returns The number of nestable levels
+     */
+    private maxOpen(frag: Fragment, side: -1 | 1): number {
+        let current: Fragment = frag;
+        for (let count = 0; ; count++) {
+            const child: PmNode | null = side < 0 ? current.firstChild : current.lastChild;
+            if (!child || child.isAtom) {
+                return count;
+            }
+            current = child.content;
+        }
     }
 
     /**
@@ -359,7 +379,7 @@ class Fitter {
 
         this.updatePlacedContent(frontierDepth, nodesToAdd, match);
         this.closeMatchingParentNode(placedAllContent, finalOpenEndCount, parent);
-        this.addOpenEndNodes(fragment, finalOpenEndCount);
+        this.addOpenEndNodes(nodesToAdd, finalOpenEndCount);
         this.updateUnplacedContent(slice, sliceDepth, taken, placedAllContent, finalOpenEndCount);
     }
 
@@ -527,18 +547,17 @@ class Fitter {
     /**
      * Add new frontier nodes for any open nodes at the end.
      *
-     * @param fragment - The fragment containing open end nodes
+     * @param added - The nodes that were just placed in the frontier
      * @param openEndCount - Number of open nodes at the end
      */
-    private addOpenEndNodes(fragment: Fragment, openEndCount: number): void {
-        let currentFragment: Fragment = fragment;
-        for (let i = 0; i < openEndCount; i++) {
-            const lastChild: PmNode = currentFragment.lastChild;
+    private addOpenEndNodes(added: ReadonlyArray<PmNode>, openEndCount: number): void {
+        let current: PmNode | null = added.length ? added[added.length - 1] : null;
+        for (let i = 0; current && i < openEndCount; i++) {
             this.frontier.push({
-                type: lastChild.type,
-                match: lastChild.contentMatchAt(lastChild.childCount)
+                type: current.type,
+                match: current.contentMatchAt(current.childCount)
             });
-            currentFragment = lastChild.content;
+            current = current.lastChild;
         }
     }
 
@@ -560,7 +579,7 @@ class Fitter {
             // Not all content was placed - drop only the nodes that were placed
             this.unplacedContent = new Slice(
                 this.dropFromFragment(slice.content, sliceDepth, taken),
-                slice.openStart,
+                sliceDepth,
                 slice.openEnd
             );
         } else if (sliceDepth === 0) {

@@ -5,7 +5,6 @@ import {browser} from '@src/browser';
 describe("Browser detection", () => {
   describe("browser flags", () => {
     it("has boolean values for browser detection", () => {
-      ist(typeof browser.ie === "boolean");
       ist(typeof browser.gecko === "boolean");
       ist(typeof browser.chrome === "boolean");
       ist(typeof browser.safari === "boolean");
@@ -17,10 +16,10 @@ describe("Browser detection", () => {
     });
 
     it("has numeric values for browser versions", () => {
-      ist(typeof browser.ie_version === "number");
       ist(typeof browser.gecko_version === "number" || typeof browser.gecko_version === "boolean");
       ist(typeof browser.chrome_version === "number");
       ist(typeof browser.webkit_version === "number");
+      ist(typeof browser.safari_version === "number");
     });
 
     it("has valid dir value", () => {
@@ -31,14 +30,11 @@ describe("Browser detection", () => {
   describe("browser exclusivity", () => {
     it("only one major browser is detected as true", () => {
       // Only one of ie, gecko, chrome, safari should be true (or potentially none in test env)
-      let browserCount = [browser.ie, browser.gecko, browser.chrome && !browser.safari, browser.safari && !browser.chrome].filter(Boolean).length;
+      let browserCount = [browser.gecko, browser.chrome && !browser.safari, browser.safari && !browser.chrome].filter(Boolean).length;
       ist(browserCount <= 1);
     });
 
     it("version matches browser detection", () => {
-      if (browser.ie) {
-        ist(browser.ie_version >= 0);
-      }
       if (browser.gecko) {
         ist(browser.gecko_version >= 0);
       }
@@ -47,6 +43,9 @@ describe("Browser detection", () => {
       }
       if (browser.webkit) {
         ist(browser.webkit_version >= 0);
+      }
+      if (browser.safari) {
+        ist(browser.safari_version >= 0);
       }
     });
   });
@@ -81,28 +80,27 @@ describe("Browser detection", () => {
 
   describe("version numbers", () => {
     it("version numbers are non-negative", () => {
-      ist(browser.ie_version >= 0);
       ist(browser.gecko_version >= 0);
       ist(browser.chrome_version >= 0);
       ist(browser.webkit_version >= 0);
+      ist(browser.safari_version >= 0);
     });
 
     it("non-detected browser has version 0 or false", () => {
-      if (!browser.ie) {
-        ist(browser.ie_version === 0);
-      }
       if (!browser.gecko) {
         ist(browser.gecko_version === 0 || browser.gecko_version === -1);
       }
       if (!browser.chrome) {
         ist(browser.chrome_version === 0);
       }
+      if (!browser.safari) {
+        ist(browser.safari_version === 0);
+      }
     });
   });
 
   describe("detection consistency", () => {
     it("exports are accessible", () => {
-      ist(browser.ie !== undefined);
       ist(browser.gecko !== undefined);
       ist(browser.chrome !== undefined);
       ist(browser.safari !== undefined);

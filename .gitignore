@@ -8,8 +8,6 @@
 .yarn
 .yarnrc.yml
 .vitepress/cache
-docs/.vitepress
-/docs/
 /website/
 .turbo
 /**/dist
@@ -20,3 +18,4 @@ docs/.vitepress
 .env.*.local
 coverage
 public/worker
+/docs/

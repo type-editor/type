@@ -87,7 +87,6 @@ export class Mark implements PmElement {
         }
 
         const mark: Mark = type.create(json.attrs);
-        type.checkAttrs(mark.attrs);
         return mark;
     }
 

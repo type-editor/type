@@ -1,7 +1,6 @@
 
-let _detachedDoc: Document | null = null;
 export function detachedDoc(): Document {
-    return _detachedDoc || (_detachedDoc = document.implementation.createHTMLDocument('title'));
+    return document.implementation.createHTMLDocument('title');
 }
 
 /**

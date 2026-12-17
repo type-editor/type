@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import eslint from '@eslint/js';
 import {defineConfig, globalIgnores} from 'eslint/config';
 import tseslint from 'typescript-eslint';
@@ -12,7 +13,7 @@ export default defineConfig(
         languageOptions: {
             parserOptions: {
                 projectService: true,
-                tsconfigRootDir: __dirname,
+                tsconfigRootDir: import.meta.dirname,
                 sourceType: 'module',
                 ecmaVersion: 'latest',
                 parser: '@typescript-eslint/parser',
@@ -32,38 +33,48 @@ export default defineConfig(
             eqeqeq: ['error', 'always'],
             curly: [2],
             '@typescript-eslint/no-unnecessary-condition': 'off',
-            '@typescript-eslint/restrict-template-expressions': ['error', {
-                allowNumber: true,
-            }],
-            '@typescript-eslint/array-type': ['warn', {
-                default: 'generic'
-            }],
+            '@typescript-eslint/restrict-template-expressions': [
+                'error',
+                {
+                    allowNumber: true,
+                },
+            ],
+            '@typescript-eslint/array-type': [
+                'warn',
+                {
+                    default: 'generic',
+                },
+            ],
             '@typescript-eslint/no-extraneous-class': 'off',
             '@typescript-eslint/prefer-return-this-type': 'off',
             '@typescript-eslint/class-literal-property-style': 'off',
 
             '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'warn',
 
-            '@typescript-eslint/no-unsafe-member-access': "error",
-            '@typescript-eslint/no-unsafe-return': "error",
-            '@typescript-eslint/no-unsafe-assignment': "error",
-            '@typescript-eslint/no-unsafe-call': "error",
-            '@typescript-eslint/no-unsafe-argument': "error",
-            '@typescript-eslint/no-explicit-any': "error",
-            'no-unused-vars': "off",
-            '@typescript-eslint/no-unused-vars': ['error', {
-                argsIgnorePattern: '^_',
-                varsIgnorePattern: '^_',
-                caughtErrorsIgnorePattern: '^_'
-            }]
+            '@typescript-eslint/no-unsafe-member-access': 'error',
+            '@typescript-eslint/no-unsafe-return': 'error',
+            '@typescript-eslint/no-unsafe-assignment': 'error',
+            '@typescript-eslint/no-unsafe-call': 'error',
+            '@typescript-eslint/no-unsafe-argument': 'error',
+            '@typescript-eslint/no-explicit-any': 'error',
+            'no-unused-vars': 'off',
+            '@typescript-eslint/no-unused-vars': [
+                'error',
+                {
+                    argsIgnorePattern: '^_',
+                    varsIgnorePattern: '^_',
+                    caughtErrorsIgnorePattern: '^_',
+                },
+            ],
         },
     },
     globalIgnores([
-        ".git/**/*",
-        "node_modules/**/*",
-        "build/**/*",
-        "dist/**/*",
-        "test/**/*",
-        "test-browser/**/*",
-    ]),
+        '.git/**/*',
+        'node_modules/**/*',
+        'build/**/*',
+        'dist/**/*',
+        'test/**/*',
+        'test-browser/**/*',
+        'vite.config.ts',
+    ])
 );

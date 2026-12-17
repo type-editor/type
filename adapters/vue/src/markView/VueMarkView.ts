@@ -22,8 +22,9 @@ export class VueMarkView extends CoreMarkView<VueMarkViewComponent> implements V
 
         this._context = {
             contentRef: (element): void => {
-                if (element && element instanceof HTMLElement && this.contentDOM && element.firstChild !== this.contentDOM) {
-                    element.appendChild(this.contentDOM);
+                const target = element as Element | null;
+                if (target?.nodeType === Node.ELEMENT_NODE && this.contentDOM && target.firstChild !== this.contentDOM) {
+                    target.appendChild(this.contentDOM);
                 }
             },
             view: this.view,
@@ -42,10 +43,7 @@ export class VueMarkView extends CoreMarkView<VueMarkViewComponent> implements V
 
     /** Updates the reactive refs inside the stored context so that Vue picks up the changes. */
     public updateContext(): void {
-        const {mark} = this;
-        if (this._context.mark.value !== mark) {
-            this._context.mark.value = mark;
-        }
+        this._context.mark.value = this.mark;
     }
 
     /** Creates a raw Vue component that teleports the user component into the mark's DOM element. */

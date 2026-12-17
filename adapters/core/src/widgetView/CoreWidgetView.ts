@@ -92,7 +92,7 @@ export class CoreWidgetView<Component> {
      * @returns The created (or supplied) HTML element.
      */
     private createElement(as: string | HTMLElement): HTMLElement {
-        return as instanceof HTMLElement ? as : document.createElement(as);
+        return typeof as === 'string' ? document.createElement(as) : as;
     }
 
 }

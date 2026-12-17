@@ -57,13 +57,13 @@ export class DOMSerializer {
      * @param structure
      * @param xmlNS
      */
-    public static renderSpec(doc: Document, structure: DOMOutputSpec, xmlNS?: string | null): {
+    public static renderSpec(doc: Document, structure: DOMOutputSpec | string, xmlNS?: string | null): {
         dom: Node,
         contentDOM?: HTMLElement;
     }
 
     public static renderSpec(doc: Document,
-                             structure: DOMOutputSpec,
+                             structure: DOMOutputSpec | string,
                              xmlNS: string | null = null,
                              blockArraysIn?: DOMAttributes): { dom: Node, contentDOM?: HTMLElement; } {
         return DOMSerializer.renderSpecInternal(doc, structure, xmlNS, blockArraysIn);
@@ -83,7 +83,7 @@ export class DOMSerializer {
     }
 
     private static renderSpecInternal(doc: Document,
-                                      structure: DOMOutputSpec,
+                                      structure: DOMOutputSpec | string,
                                       xmlNS: string | null,
                                       blockArraysIn?: DOMAttributes): { dom: Node, contentDOM?: HTMLElement; } {
         // Handle string - create text node
@@ -98,7 +98,7 @@ export class DOMSerializer {
 
         // Handle {dom, contentDOM} object
         if (typeof structure === 'object' && 'dom' in structure && structure.dom && 'nodeType' in structure.dom) {
-            return structure as { dom: Node; contentDOM?: HTMLElement };
+            return structure as unknown as { dom: Node; contentDOM?: HTMLElement };
         }
 
         // Must be an array specification at this point
@@ -195,7 +195,7 @@ export class DOMSerializer {
             // Recursively render child
             const {dom: innerDom, contentDOM: innerContent} = DOMSerializer.renderSpecInternal(
                 doc,
-                maybeChild as DOMOutputSpec,
+                maybeChild as DOMOutputSpec | string,
                 actualXmlNS,
                 blockArraysIn
             );
@@ -276,12 +276,12 @@ export class DOMSerializer {
         return DOMSerializer.gatherToDOM(schema.marks) as Record<string, (mark: Mark, inline: boolean) => DOMOutputSpec>;
     }
 
-    private static gatherToDOM(obj: Record<string, NodeType | MarkType>): Record<string, ((node: PmNode) => DOMOutputSpec) | ((mark: Mark, inline: boolean) => DOMOutputSpec)> {
+    private static gatherToDOM(obj: Record<string, NodeType | MarkType>): Record<string, ((node: PmNode) => DOMOutputSpec | string) | ((mark: Mark, inline: boolean) => DOMOutputSpec)> {
         const result: Record<string, ((node: PmNode) => DOMOutputSpec) | ((mark: Mark, inline: boolean) => DOMOutputSpec)> = {};
         for (const name in obj) {
             const toDOM = obj[name].spec.toDOM;
             if (toDOM) {
-                result[name] = toDOM as ((node: PmNode) => DOMOutputSpec) | ((mark: Mark, inline: boolean) => DOMOutputSpec);
+                result[name] = toDOM;
             }
         }
         return result;

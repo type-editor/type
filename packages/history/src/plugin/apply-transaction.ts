@@ -49,15 +49,18 @@ export function applyTransaction(history: HistoryState,
 
     // Check if we should close the current history group
     if (transaction.getMeta(closeHistoryKey)) {
-        history = HistoryState.createClosed(history.done, history.undone);
+        history = HistoryState.createClosed(history.done, history.undone, history.selectionMoved);
     }
 
     // Get the appended transaction if any
     const appended = transaction.getMeta('appendedTransaction') as PmTransaction | null | undefined;
 
-    // Early return if transaction has no steps
+    // A step-less transaction can only record that the selection was moved
     if (transaction.steps.length === 0) {
-        return history;
+        return history.selectionMoved || !transaction.selectionSet
+            ? history
+            : new HistoryState(history.done, history.undone, history.prevRanges,
+                history.prevTime, history.prevComposition, true);
     }
 
     // Cache preserve items check to avoid multiple iterations through plugins
@@ -114,7 +117,8 @@ function handleAppendedHistoryTransaction(history: HistoryState,
             history.undone,
             rangesFor(transaction.mapping.maps),
             history.prevTime,
-            history.prevComposition
+            history.prevComposition,
+            history.selectionMoved
         );
 
     } else {
@@ -130,7 +134,8 @@ function handleAppendedHistoryTransaction(history: HistoryState,
             newUndoneBranch,
             null,
             history.prevTime,
-            history.prevComposition
+            history.prevComposition,
+            history.selectionMoved
         );
     }
 }
@@ -176,7 +181,8 @@ function handleRegularHistoryTransaction(history: HistoryState,
         Branch.empty,
         prevRanges,
         transaction.time,
-        newComposition
+        newComposition,
+        false
     );
 }
 
@@ -199,7 +205,8 @@ function handleRebasedTransaction(history: HistoryState,
         newUndoneBranch,
         mapRanges(history.prevRanges, transaction.mapping),
         history.prevTime,
-        history.prevComposition
+        history.prevComposition,
+        history.selectionMoved
     );
 }
 
@@ -220,7 +227,8 @@ function handleMappingOnlyTransaction(history: HistoryState,
         newUndoneBranch,
         mapRanges(history.prevRanges, transaction.mapping),
         history.prevTime,
-        history.prevComposition
+        history.prevComposition,
+        history.selectionMoved
     );
 }
 

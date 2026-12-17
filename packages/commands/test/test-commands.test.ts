@@ -2,7 +2,7 @@ import ist from 'ist';
 import { describe, it } from 'vitest';
 
 import { type Node, Schema } from '@type-editor/model';
-import { EditorState, Selection, SelectionFactory } from '@type-editor/state';
+import { EditorState, Selection, SelectionFactory, type Transaction } from '@type-editor/state';
 import {
     blockquote,
     br,
@@ -69,7 +69,7 @@ function mkState(doc: Node) {
 
 function apply(doc: Node, command: Command, result: Node | null) {
   let state = mkState(doc);
-  command(state, tr => state = state.apply(tr));
+  command(state, (tr: Transaction) => state = state.apply(tr));
   ist(state.doc, result || doc, eq);
   if (result && t(result).a != null) ist(state.selection, selFor(result), eq);
 }
@@ -136,7 +136,7 @@ describe("joinBackward", () => {
       s.node("block", null, [s.node("para", null, [s.text("b")])])
     ]);
     let state = EditorState.create({ doc, selection: Selection.near(doc.resolve(7)) });
-    ist(joinBackward(state, tr => state = state.apply(tr)));
+    ist(joinBackward(state, (tr: Transaction) => state = state.apply(tr)));
     ist(state.doc.toString(), "doc(block(para(\"ab\")))");
   });
 
@@ -395,6 +395,9 @@ describe("splitBlock", () => {
   it("splits off a normal paragraph when splitting at the start of a textblock", () =>
     apply(doc(h1("<a>foo")), splitBlock, doc(p(), h1("foo"))));
 
+  it("can handle selection deletion dropping wrapper nodes", () =>
+    apply(doc(ul(li(p(), pre("<a>0")), li(p("<b>")))), splitBlock, doc(ul(li(p()), li(p(), p())))));
+
   const hSchema: Schema = new Schema({
     nodes: schema.spec.nodes.update("heading", {
       content: "inline*"
@@ -470,14 +473,14 @@ describe("splitBlockAs", () => {
 describe("splitBlockKeepMarks", () => {
   it("keeps marks when used after marked text", () => {
     let state = mkState(doc(p(strong("foo<a>"), "bar")));
-    splitBlockKeepMarks(state, tr => state = state.apply(tr));
+    splitBlockKeepMarks(state, (tr: Transaction) => state = state.apply(tr));
     ist(state.storedMarks!.length, 1);
   });
 
   it("preserves the stored marks", () => {
     let state = mkState(doc(p(em("foo<a>"))));
-    toggleMark(schema.marks.strong)(state, tr => state = state.apply(tr));
-    splitBlockKeepMarks(state, tr => state = state.apply(tr));
+    toggleMark(schema.marks.strong)(state, (tr: Transaction) => state = state.apply(tr));
+    splitBlockKeepMarks(state, (tr: Transaction) => state = state.apply(tr));
     ist(state.storedMarks!.length, 2);
   });
 });
@@ -817,11 +820,11 @@ describe("toggleMark", () => {
 
   it("can toggle pending marks", () => {
     let state = mkState(doc(p("hell<a>o")));
-    toggleEmStoredMarks(state, tr => state = state.apply(tr));
+    toggleEmStoredMarks(state, (tr: Transaction) => state = state.apply(tr));
     ist(state.storedMarks!.length, 1);
-    toggleStrongStoredMarks(state, tr => state = state.apply(tr));
+    toggleStrongStoredMarks(state, (tr: Transaction) => state = state.apply(tr));
     ist(state.storedMarks!.length, 2);
-    toggleEmStoredMarks(state, tr => state = state.apply(tr));
+    toggleEmStoredMarks(state, (tr: Transaction) => state = state.apply(tr));
     ist(state.storedMarks!.length, 1);
   });
 
@@ -910,25 +913,25 @@ describe("toggleMark", () => {
   describe("extendEmptySelection", () => {
     it("extends selection to character before cursor when extendEmptySelection is true", () => {
       let state = mkState(doc(p("hello<a>")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("hell", em("o"))), eq);
     });
 
     it("extends selection to character after cursor when no character before", () => {
       let state = mkState(doc(p("<a>hello")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p(em("h"), "ello")), eq);
     });
 
     it("can remove mark from character before cursor with extendEmptySelection", () => {
       let state = mkState(doc(p("hell", em("o"), "<a>")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("hello")), eq);
     });
 
     it("prefers character before cursor over character after", () => {
       let state = mkState(doc(p("ab<a>cd")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("a", em("b"), "cd")), eq);
     });
 
@@ -939,98 +942,98 @@ describe("toggleMark", () => {
 
     it("skips whitespace when looking for character to extend to", () => {
       let state = mkState(doc(p("hello <a>world")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("hello ", em("w"), "orld")), eq);
     });
 
     it("only removes mark from trailing whitespace when cursor is at end of marked range", () => {
       let state = mkState(doc(p(strong("test "), "<a>")));
-      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p(strong("test"), " ")), eq);
     });
 
     it("only removes mark from leading whitespace when cursor is at start of marked range", () => {
       let state = mkState(doc(p("<a>", strong(" test"))));
-      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p(" ", strong("test"))), eq);
     });
 
     it("removes mark from entire range when cursor is at end but no trailing whitespace", () => {
       let state = mkState(doc(p(strong("test"), "<a>")));
-      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("test")), eq);
     });
 
     it("removes mark from entire range when cursor is not at edge", () => {
       let state = mkState(doc(p(strong("te<a>st "))));
-      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("test ")), eq);
     });
 
     it("removes mark from multiple trailing whitespace characters", () => {
       let state = mkState(doc(p(strong("test   "), "<a>")));
-      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p(strong("test"), "   ")), eq);
     });
 
     it("removes entire mark if text is only whitespace", () => {
       let state = mkState(doc(p(strong("   "), "<a>")));
-      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("   ")), eq);
     });
 
     it("extends to entire marked range when cursor is inside (not at edge)", () => {
       let state = mkState(doc(p(em("hel<a>lo"))));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("hello")), eq);
     });
 
     it("extends to entire marked word when cursor is in the middle of marked text", () => {
       let state = mkState(doc(p("before ", em("wor<a>ld"), " after")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("before ", "world", " after")), eq);
     });
 
     it("adds mark to single character when cursor is next to unmarked text", () => {
       let state = mkState(doc(p("hel<a>lo")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("he", em("l"), "lo")), eq);
     });
 
     it("handles cursor at boundary between marked and unmarked text - removes entire mark if cursor considered inside", () => {
       let state = mkState(doc(p(em("hello"), "<a>world")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       // When cursor is right after marked text, it finds the marked range and removes it
       ist(state.doc, doc(p("helloworld")), eq);
     });
 
     it("removes mark from entire range when cursor is between two marked characters", () => {
       let state = mkState(doc(p(em("ab<a>cd"))));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("abcd")), eq);
     });
 
     it("handles cursor after image when character before is an image", () => {
       let state = mkState(doc(p("text", img(), "<a>more")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("text", img(), em("m"), "ore")), eq);
     });
 
     it("handles cursor before image", () => {
       let state = mkState(doc(p("text<a>", img(), "more")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("tex", em("t"), img(), "more")), eq);
     });
 
     it("adds mark to character after cursor when before is whitespace", () => {
       let state = mkState(doc(p("word <a>next")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("word ", em("n"), "ext")), eq);
     });
 
     it("extends to entire marked range spanning multiple text nodes with same mark", () => {
       let state = mkState(doc(p(em("hel", strong("lo<a>wor"), "ld"))));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("hel", strong("lowor"), "ld")), eq);
     });
 
@@ -1042,14 +1045,14 @@ describe("toggleMark", () => {
 
     it("can add mark then remove it with extendEmptySelection at same position", () => {
       let state = mkState(doc(p("hello<a>")));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("hell", em("o"))), eq);
 
       // Now remove the mark - cursor should be at position 6 (end of document content)
       // Create selection on the current state's document
       const pos = state.doc.resolve(6);
       state = state.apply(state.tr.setSelection(SelectionFactory.createTextSelection(pos)));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("hello")), eq);
     });
 
@@ -1068,14 +1071,14 @@ describe("toggleMark", () => {
     it("handles cursor between two different marked ranges", () => {
       // em("ab") followed by strong("cd"), cursor between them
       let state = mkState(doc(p(em("ab"), "<a>", strong("cd"))));
-      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       // Should remove em from "ab" since cursor is at boundary of em range
       ist(state.doc, doc(p("ab", strong("cd"))), eq);
     });
 
     it("can apply different mark to character in marked range", () => {
       let state = mkState(doc(p(em("hel<a>lo"))));
-      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.strong, null, { extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       // Should add strong to "l" which already has em
       ist(state.doc, doc(p(em("he", strong("l"), "lo"))), eq);
     });
@@ -1100,7 +1103,7 @@ describe("toggleMark", () => {
 
     it("applies mark with extendEmptySelection when character before is numeric", () => {
       let state = mkState(doc(p("test5<a>")));
-      toggleMark(schema.marks.em, null, { onlyNumbers: true, extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { onlyNumbers: true, extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("test", em("5"))), eq);
     });
 
@@ -1111,7 +1114,7 @@ describe("toggleMark", () => {
 
     it("applies mark with extendEmptySelection when character after is numeric", () => {
       let state = mkState(doc(p("<a>5test")));
-      toggleMark(schema.marks.em, null, { onlyNumbers: true, extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { onlyNumbers: true, extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p(em("5"), "test")), eq);
     });
 
@@ -1122,7 +1125,7 @@ describe("toggleMark", () => {
 
     it("can remove mark from numeric character with extendEmptySelection and onlyNumbers", () => {
       let state = mkState(doc(p("test", em("5"), "<a>")));
-      toggleMark(schema.marks.em, null, { onlyNumbers: true, extendEmptySelection: true })(state, tr => state = state.apply(tr));
+      toggleMark(schema.marks.em, null, { onlyNumbers: true, extendEmptySelection: true })(state, (tr: Transaction) => state = state.apply(tr));
       ist(state.doc, doc(p("test5")), eq);
     });
   });

@@ -1,10 +1,9 @@
-import {browser, DOCUMENT_FRAGMENT_NODE} from '@type-editor/commons';
+import {browser, DOCUMENT_FRAGMENT_NODE, KEY_ENTER} from '@type-editor/commons';
 import type {PmEditorView, PmInputState} from '@type-editor/editor-types';
 import type {ViewDesc} from '@type-editor/viewdesc';
 
-import type {EventHandler} from './types/input/EventHandler';
 import {beforeInputHandler} from './input-handler/before-input/before-input-handler';
-import {COMPOSITION_ENDED_INITIAL} from './input-handler/compositon-constants';
+import {COMPOSITION_ENTER_SAFEGUARD_DELAY} from './input-handler/compositon-constants';
 import {contextMenuHandler} from './input-handler/context-menu/context-menu-handler';
 import {copyHandler} from './input-handler/copy-paste/copy-handler';
 import {pasteHandler} from './input-handler/copy-paste/paste-handler';
@@ -21,8 +20,12 @@ import {keyPressHandler} from './input-handler/keyboard/key-press-handler';
 import {keyUpHandler} from './input-handler/keyboard/key-up-handler';
 import {mouseDownHandler} from './input-handler/mouse/mouse-down-handler';
 import type {MouseDown} from './input-handler/mouse/MouseDown';
+import {touchCancelHandler} from './input-handler/touch/touch-cancel-handler';
+import {touchEndHandler} from './input-handler/touch/touch-end-handler';
 import {touchMoveHandler} from './input-handler/touch/touch-move-handler';
 import {touchStartHandler} from './input-handler/touch/touch-start-handler';
+import {leaveComposition} from './input-handler/util/leave-composition';
+import type {EventHandler} from './types/input/EventHandler';
 
 
 /**
@@ -36,6 +39,8 @@ export class InputState implements PmInputState {
         ['mousedown', mouseDownHandler],
         ['touchstart', touchStartHandler],
         ['touchmove', touchMoveHandler],
+        ['touchend', touchEndHandler],
+        ['touchcancel', touchCancelHandler],
         ['contextmenu', contextMenuHandler],
         ['beforeinput', beforeInputHandler],
         ['focus', focusHandler],
@@ -72,8 +77,7 @@ export class InputState implements PmInputState {
     /**
      * Events that use passive listeners
      */
-    private static readonly PASSIVE_HANDLER_TOUCHSTART = 'touchstart';
-    private static readonly PASSIVE_HANDLER_TOUCHMOVE = 'touchmove';
+    private static readonly PASSIVE_HANDLERS: ReadonlySet<string> = new Set(['touchstart', 'touchmove', 'touchend', 'touchcancel']);
 
     private readonly view: PmEditorView;
     /** Map of event types to their handler functions */
@@ -94,8 +98,12 @@ export class InputState implements PmInputState {
     public lastKey: string | null = null;
     /** Timestamp of the last keydown event */
     public lastKeyCodeTime = 0;
-    /** Information about the last click event for double/triple click detection */
-    public lastClick = {time: 0, x: 0, y: 0, type: '', button: 0};
+    /** Whether a synthetic key event was already dispatched for the last keydown */
+    public lastKeyDispatched = false;
+    /** Set during a selection change originated by mouse handling */
+    public mouseSelecting: { affinity: -1 | 0 | 1; pos: number } | null = null;
+    /** Details of the touch that may turn out to be a tap */
+    public activeTouch: { start: number; left: number; top: number } | null = null;
     /** Origin of the last selection change (e.g., 'key', 'pointer') */
     public lastSelectionOrigin: string | null = null;
     /** Timestamp of the last selection change */
@@ -118,8 +126,8 @@ export class InputState implements PmInputState {
     public composingTimeout = -1;
     /** List of view descriptors affected by current composition */
     public readonly compositionNodes: Array<ViewDesc> = [];
-    /** Timestamp when composition ended (initialized to very negative value) */
-    public compositionEndedAt = COMPOSITION_ENDED_INITIAL;
+    /** Timestamp (Date.now()) when composition ended */
+    public compositionEndedAt = 0;
     /** Incrementing ID for tracking composition sessions */
     public compositionID = 1;
     /** Set to a composition ID when there are pending changes at compositionend */
@@ -144,6 +152,22 @@ export class InputState implements PmInputState {
             const eventHandler = (event: Event): boolean => {
                 this.lastEventType = event.type;
 
+                // Ignore Enter right after composition on Safari, which fires
+                // compositionend and keyboard events in the wrong order when an
+                // IME (like Japanese) confirms the input with Enter.
+                if (browser.safari
+                    && (event.type === 'keydown' || event.type === 'keypress')
+                    && (event as KeyboardEvent).key === KEY_ENTER
+                    && this.compositionEndedAt > Date.now() - COMPOSITION_ENTER_SAFEGUARD_DELAY) {
+                    return false;
+                }
+
+                if (this.composing
+                    && (event.type === 'keydown' || event.type === 'beforeinput')
+                    && !(event as KeyboardEvent).isComposing) {
+                    leaveComposition(this.view, true);
+                }
+
                 // Only process events that belong to this view, haven't been handled by custom
                 // handlers, and respect editability (some handlers only work in editable mode)
                 if (this.eventBelongsToView(event)
@@ -158,7 +182,7 @@ export class InputState implements PmInputState {
             // (allows the browser to scroll immediately without waiting for preventDefault checks)
             const passiveArg: {
                 passive: boolean
-            } = eventName === InputState.PASSIVE_HANDLER_TOUCHSTART || eventName === InputState.PASSIVE_HANDLER_TOUCHMOVE
+            } = InputState.PASSIVE_HANDLERS.has(eventName)
                 ? {passive: true} : undefined;
 
             this.eventHandlers[eventName] = eventHandler;

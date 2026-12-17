@@ -1,10 +1,13 @@
-import { PmNode } from '@type-editor/model';
+import type { PmNode } from '@type-editor/model';
 
 export interface PmMouseDown {
 
-    readonly allowDefault: boolean;
-    readonly mightDrag: { node: PmNode; pos: number; addAttr: boolean; setUneditable: boolean } | null;
-    delayedSelectionSync: boolean;
+    /**
+     * Information about a node that this mouse press may start dragging,
+     * `true` if the press is inside the current selection (and may start
+     * dragging it), or `false` when no drag is possible.
+     */
+    readonly mightDrag: { node: PmNode; elt: Element | undefined; pos: number; addAttr: boolean } | boolean;
 
     /**
      * Cleans up the mouse down state, removing event listeners and

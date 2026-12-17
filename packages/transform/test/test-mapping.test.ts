@@ -85,3 +85,79 @@ describe("Mapping", () => {
         testDel(mk([3, 1, 0], [0, 2, 0]), 2, -1, "db");
     });
 });
+
+describe("StepMap.compose", () => {
+    const step = (...ranges: number[]) => new StepMap(ranges);
+    const str = (map: StepMap) => map.ranges.join();
+    const del14 = step(1, 3, 0), ins2 = step(2, 0, 1);
+
+    it("treats empty maps as identity", () => {
+        ist(del14.compose(StepMap.empty), del14);
+        ist(StepMap.empty.compose(ins2), ins2);
+    });
+
+    it("merges nested ranges", () => {
+        ist(str(ins2.compose(del14)), "1,2,0");
+    });
+
+    it("merges partially overlapping ranges", () => {
+        ist(str(step(0, 3, 2).compose(step(1, 5, 5))), "0,7,6");
+    });
+
+    it("properly handles offsetted changes", () => {
+        ist(str(step(0, 0, 1, 4, 0, 1, 6, 0, 1).compose(step(2, 0, 1, 7, 0, 1))),
+            "0,0,1,1,0,1,4,0,1,5,0,1,6,0,1");
+    });
+
+    it("can merge offsetted changes", () => {
+        ist(str(step(0, 2, 0, 6, 0, 5).compose(step(1, 0, 1, 3, 3, 0))), "0,2,0,3,0,1,5,1,3");
+    });
+
+    it("orders insertions correctly", () => {
+        ist(str(step(1, 0, 2).compose(step(3, 0, 1))), "1,0,2,1,0,1");
+        ist(str(step(1, 0, 2).compose(step(1, 0, 1))), "1,0,1,1,0,2");
+    });
+
+    it("can pull together multiple overlapping changes", () => {
+        ist(str(step(1, 0, 3, 3, 0, 3, 5, 0, 3).compose(step(3, 4, 0, 8, 4, 0))), "1,4,5");
+    });
+
+    it("works with inverted changes", () => {
+        ist(str(new StepMap([0, 0, 2, 4, 5, 0], true).compose(new StepMap([1, 1, 0, 4, 0, 3], true))),
+            "0,2,0,3,0,1,5,1,3");
+    });
+
+    it("returns non-inverted maps when composing with an empty map", () => {
+        const composed = new StepMap([1, 2, 3], true).compose(StepMap.empty);
+        ist(composed.inverted, false);
+        ist(str(composed), "1,3,2");
+    });
+
+    it("survives random input", () => {
+        const r = (n: number) => Math.floor(Math.random() * n);
+        const random = (count: number) => {
+            const ranges: number[] = [];
+            let pos = 0;
+            for (let i = 0; i < count; i++) {
+                pos += r(5);
+                const ins = r(4), del = r(4);
+                ranges.push(pos, del, ins);
+                pos += del;
+            }
+            return new StepMap(ranges);
+        };
+        const lenDiff = (map: StepMap) => {
+            let diff = 0;
+            for (let i = 0, rs = map.ranges; i < rs.length;) {
+                const del = rs[i + 1], ins = rs[i + 2];
+                i += 3;
+                diff += ins - del;
+            }
+            return diff;
+        };
+        for (let i = 0; i < 200; i++) {
+            const a = random(4), b = random(4);
+            ist(lenDiff(a.compose(b)), lenDiff(a) + lenDiff(b));
+        }
+    });
+});

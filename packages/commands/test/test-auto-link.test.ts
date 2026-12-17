@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Node } from '@type-editor/model';
-import { EditorState, Selection, SelectionFactory } from '@type-editor/state';
+import { EditorState, Selection, SelectionFactory, type Transaction } from '@type-editor/state';
 import { a, doc, p, pre, schema } from '@type-editor/test-builder';
 
 import { autoLink } from '@src/auto-link';
@@ -41,7 +41,7 @@ describe('autoLink', () => {
 
             let executed = false;
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
                 executed = true;
             });
@@ -106,7 +106,7 @@ describe('autoLink', () => {
 
             let executed = false;
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
                 executed = true;
             });
@@ -123,7 +123,7 @@ describe('autoLink', () => {
 
             let executed = false;
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
                 executed = true;
             });
@@ -142,7 +142,7 @@ describe('autoLink', () => {
 
             let executed = false;
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
                 executed = true;
             });
@@ -210,7 +210,7 @@ describe('autoLink', () => {
             const state = mkState(initialDoc);
 
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
             });
 
@@ -224,7 +224,7 @@ describe('autoLink', () => {
             const state = mkState(initialDoc);
 
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
             });
 
@@ -246,7 +246,7 @@ describe('autoDeleteLink', () => {
 
             let executed = false;
             let resultState = state;
-            const result = command(state, tr => {
+            const result = command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
                 executed = true;
             });
@@ -277,7 +277,7 @@ describe('autoDeleteLink', () => {
             const state = mkState(initialDoc);
 
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
             });
 
@@ -298,7 +298,7 @@ describe('autoDeleteLink', () => {
 
             let executed = false;
             let resultState = state;
-            const result = command(state, tr => {
+            const result = command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
                 executed = true;
             });
@@ -359,7 +359,7 @@ describe('autoDeleteLink', () => {
             const state = mkState(initialDoc);
 
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
             });
 
@@ -375,7 +375,7 @@ describe('autoDeleteLink', () => {
             const state = mkState(initialDoc);
 
             let resultState = state;
-            command(state, tr => {
+            command(state, (tr: Transaction) => {
                 resultState = state.apply(tr);
             });
 

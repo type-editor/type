@@ -8,6 +8,7 @@ import {ElementType} from './ElementType';
 import {Fragment} from './Fragment';
 import type {Mark} from './Mark';
 import {Node as PmNode} from './Node';
+import {v8InternHack} from './util/v8-intern-hack';
 
 /**
  * A text node represents a piece of text in the document. Text nodes
@@ -107,7 +108,7 @@ export class TextNode extends PmNode implements PmElement {
      * @returns The text content between the positions.
      */
     public textBetween(from: number, to: number): string {
-        return this._text.slice(from, to);
+        return v8InternHack(this._text.slice(from, to));
     }
 
     /**
@@ -149,7 +150,7 @@ export class TextNode extends PmNode implements PmElement {
             return this;
         }
 
-        return this.withText(text.slice(from, toPos));
+        return this.withText(v8InternHack(text.slice(from, toPos)));
     }
 
     /**

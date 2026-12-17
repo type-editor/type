@@ -1,4 +1,4 @@
-import {type Command, type DispatchFunction, type PmEditorState, type PmTransaction} from '@type-editor/editor-types';
+import {type Command, type DispatchFunction, type PmEditorState, type PmMapping, type PmTransaction} from '@type-editor/editor-types';
 import type {Attrs, ContentMatch, NodeType, PmNode, ResolvedPos} from '@type-editor/model';
 import {canSplit} from '@type-editor/transform';
 
@@ -83,10 +83,9 @@ export const splitBlock: Command = splitBlockAs();
  */
 export function splitBlockAs(splitNode?: SplitNodeFunction): Command {
     return (state: PmEditorState, dispatch?: DispatchFunction): boolean => {
-        const {$from, $to} = state.selection;
-
         // Handle block node selection - split before the selected block
         if (state.selection.isNodeSelection() && state.selection.node.isBlock) {
+            const {$from} = state.selection;
             if (!$from.parentOffset || !canSplit(state.doc, $from.pos)) {
                 return false;
             }
@@ -96,27 +95,34 @@ export function splitBlockAs(splitNode?: SplitNodeFunction): Command {
             return true;
         }
 
+        if (!state.selection.$from.depth) {
+            return false;
+        }
+
+        // Delete the selection first, so the split is analyzed on the resulting
+        // document (the deletion may drop wrapper nodes)
+        const transaction: PmTransaction = state.transaction;
+        if (!state.selection.empty
+            && (state.selection.isTextSelection() || state.selection.isAllSelection())) {
+            transaction.deleteSelection();
+        }
+
+        const {$from} = transaction.selection;
+        const mapFrom: number = transaction.steps.length;
+
         // Analyze where and how to split
-        const splitInfo: SplitInfo = analyzeSplit($from, $to, splitNode);
+        const splitInfo: SplitInfo = analyzeSplit($from, splitNode);
         if (!splitInfo) {
             return false;
         }
 
-        const transaction: PmTransaction = state.transaction;
-
-        // Delete selection content if present
-        if (state.selection.isTextSelection() || state.selection.isAllSelection()) {
-            transaction.deleteSelection();
-        }
-
         // Perform the split
-        const splitPos: number = transaction.mapping.map($from.pos);
-        if (!performSplit(transaction, splitPos, splitInfo.types, splitInfo.defaultNodeType)) {
+        if (!performSplit(transaction, $from.pos, splitInfo.types, splitInfo.defaultNodeType)) {
             return false;
         }
 
         // Adjust the first block type if needed
-        adjustFirstBlockAfterSplit(transaction, $from, splitInfo);
+        adjustFirstBlockAfterSplit(transaction, $from, splitInfo, mapFrom);
 
         if (dispatch) {
             dispatch(transaction.scrollIntoView());
@@ -158,13 +164,11 @@ function findDefaultTextblock(match: ContentMatch): NodeType | null {
 /**
  * Determines the split configuration for the current selection.
  *
- * @param $from - The start of the selection
- * @param $to - The end of the selection
+ * @param $from - The start of the selection (after any selection deletion)
  * @param splitNode - Optional custom function to determine split type
  * @returns Split information, or null if splitting is not possible
  */
 function analyzeSplit($from: ResolvedPos,
-                      $to: ResolvedPos,
                       splitNode?: SplitNodeFunction): SplitInfo | null {
     if ($from.depth === 0) {
         return null;
@@ -196,7 +200,7 @@ function analyzeSplit($from: ResolvedPos,
             defaultNodeType = findDefaultTextblock(parentNode.contentMatchAt(indexAfter));
 
             // Determine the type for the new split block
-            const splitType = splitNode?.($to.parent, atEnd, $from);
+            const splitType = splitNode?.($from.parent, atEnd, $from);
             const newBlockType = splitType || (atEnd && defaultNodeType ? { type: defaultNodeType } : null);
             types.push(newBlockType);
 
@@ -255,10 +259,12 @@ function performSplit(transaction: PmTransaction,
  * @param transaction - The transaction to modify
  * @param $from - The original from position
  * @param splitInfo - Information about the split
+ * @param mapFrom - Index of the first step made after the selection deletion
  */
 function adjustFirstBlockAfterSplit(transaction: PmTransaction,
                                     $from: ResolvedPos,
-                                    splitInfo: SplitInfo): void {
+                                    splitInfo: SplitInfo,
+                                    mapFrom: number): void {
     const { depth, defaultNodeType, atEnd, atStart } = splitInfo;
 
     // Only adjust if we're at the start but not at the end, and the type differs
@@ -271,7 +277,8 @@ function adjustFirstBlockAfterSplit(transaction: PmTransaction,
         return;
     }
 
-    const firstBlockPos: number = transaction.mapping.map($from.before(depth));
+    const mapping: PmMapping = transaction.mapping.slice(mapFrom);
+    const firstBlockPos: number = mapping.map($from.before(depth));
     const $first: ResolvedPos = transaction.doc.resolve(firstBlockPos);
     const parent: PmNode = $from.node(depth - 1);
     const index: number = $first.index();

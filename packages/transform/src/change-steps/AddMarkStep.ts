@@ -1,7 +1,8 @@
-import type {Mappable, MapResult, StepJSON} from '@type-editor/editor-types';
-import {type Fragment, type Mark, type PmNode, type ResolvedPos, type Schema, Slice} from '@type-editor/model';
+import type {Mappable, StepJSON} from '@type-editor/editor-types';
+import {type Fragment, Mark, type PmNode, type ResolvedPos, type Schema, Slice} from '@type-editor/model';
 
-import {MarkStepFactory} from './MarkStepFactory';
+import {type MarkRangeStep, MarkSetStep} from './MarkSetStep';
+import {pushMarkStep} from './MarkStepFactory';
 import {Step} from './Step';
 import {StepResult} from './StepResult';
 
@@ -21,8 +22,8 @@ import {StepResult} from './StepResult';
  */
 export class AddMarkStep extends Step {
 
-    private readonly from: number;
-    private readonly mark: Mark;
+    public readonly from: number;
+    public readonly mark: Mark;
 
     /**
      * Create a mark step.
@@ -116,8 +117,24 @@ export class AddMarkStep extends Step {
      *
      * @returns A RemoveMarkStep that undoes this step by removing the added mark.
      */
-    invert(): Step {
-        return MarkStepFactory.createRemoveMarkStep(this.from, this._to, this.mark);
+    invert(doc: PmNode): Step {
+        const steps: Array<MarkRangeStep> = [];
+        doc.nodesBetween(this.from, this._to, (node: PmNode, pos: number): void => {
+            if (node.isInline && node.isAtom) {
+                const added: ReadonlyArray<Mark> = this.mark.addToSet(node.marks);
+                if (!Mark.sameSet(added, node.marks)) {
+                    const from: number = Math.max(this.from, pos);
+                    const to: number = Math.min(this._to, pos + node.nodeSize);
+                    pushMarkStep('remove', from, to, this.mark, steps);
+                    for (const mark of node.marks) {
+                        if (!mark.isInSet(added)) {
+                            pushMarkStep('add', from, to, mark, steps);
+                        }
+                    }
+                }
+            }
+        });
+        return steps.length === 1 ? steps[0] : new MarkSetStep(steps);
     }
 
     /**
@@ -131,13 +148,13 @@ export class AddMarkStep extends Step {
      * @returns A new AddMarkStep with mapped positions, or null if the range was deleted or became invalid.
      */
     map(mapping: Mappable): Step | null {
-        const from: MapResult = mapping.mapResult(this.from, 1);
-        const to: MapResult = mapping.mapResult(this._to, -1);
+        const from: number = mapping.map(this.from, 1);
+        const to: number = mapping.map(this._to, -1);
 
-        if ((from.deleted && to.deleted) || from.pos >= to.pos) {
+        if (from >= to) {
             return null;
         }
-        return new AddMarkStep(from.pos, to.pos, this.mark);
+        return new AddMarkStep(from, to, this.mark);
     }
 
     /**

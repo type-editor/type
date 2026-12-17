@@ -51,6 +51,9 @@ export class DropCursorView {
     /** Timeout ID for scheduled cursor removal */
     private timeout = -1;
 
+    /** The most recent dragover event, used to recompute the target when the document changes mid-drag. */
+    private lastDragEvent: DragEvent | null = null;
+
     /** Last time dragover was processed (for throttling) */
     private lastDragoverTime = 0;
 
@@ -82,6 +85,8 @@ export class DropCursorView {
             this.editorView.dom.removeEventListener(name, handler);
         });
         this.removeCursorElement();
+        this.cursorPos = null;
+        this.lastDragEvent = null;
     }
 
     /**
@@ -102,7 +107,15 @@ export class DropCursorView {
         }
 
         // Remove cursor if position is now invalid
-        if (this.cursorPos > editorView.state.doc.content.size) {
+        if (this.lastDragEvent) {
+            // A drag is ongoing, so recompute the target in the changed document
+            const target: number | null = this.computeTarget(this.lastDragEvent);
+            if (target === this.cursorPos) {
+                this.updateOverlay();
+            } else {
+                this.setCursor(target);
+            }
+        } else if (this.cursorPos > editorView.state.doc.content.size) {
             this.setCursor(null);
         } else {
             // Update cursor position to reflect document changes
@@ -141,6 +154,7 @@ export class DropCursorView {
         this.cursorPos = pos;
 
         if (isUndefinedOrNull(pos)) {
+            this.lastDragEvent = null;
             this.removeCursorElement();
         } else {
             this.updateOverlay();
@@ -406,6 +420,26 @@ export class DropCursorView {
     }
 
     /**
+     * Computes the document position at which a drop for the given event
+     * would end up, or null if no drop cursor should be shown.
+     *
+     * @param event - The drag event
+     * @returns The target position, or null
+     */
+    private computeTarget(event: DragEvent): number | null {
+        const pos: { pos: number; inside: number } = this.editorView.posAtCoords({
+            left: event.clientX,
+            top: event.clientY
+        });
+
+        if (!pos || this.isDropCursorDisabled(pos, event)) {
+            return null;
+        }
+
+        return this.calculateDropPosition(pos);
+    }
+
+    /**
      * Handles the dragover event to show the cursor at the potential drop position.
      *
      * @param event - The dragover event
@@ -414,6 +448,8 @@ export class DropCursorView {
         if (!this.editorView.editable) {
             return;
         }
+
+        this.lastDragEvent = event;
 
         // Throttle dragover events to improve performance
         const now = Date.now();
@@ -424,24 +460,12 @@ export class DropCursorView {
         }
         this.lastDragoverTime = now;
 
-        const pos: { pos: number; inside: number } = this.editorView.posAtCoords({
-            left: event.clientX,
-            top: event.clientY
-        });
-
-        if (!pos) {
+        const target: number | null = this.computeTarget(event);
+        if (isUndefinedOrNull(target)) {
             return;
         }
 
-        // Check if the drop cursor is disabled for this position
-        if (this.isDropCursorDisabled(pos, event)) {
-            return;
-        }
-
-        // Calculate the best drop position
-        const dropPosition = this.calculateDropPosition(pos);
-
-        this.setCursor(dropPosition);
+        this.setCursor(target);
         this.scheduleRemoval(DROP_CURSOR_CONSTANTS.DRAGOVER_TIMEOUT);
     }
 

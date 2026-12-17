@@ -1,6 +1,8 @@
 export {inputRulesPlugin as inputRules} from './builder/input-rules-plugin';
 export {inputRulesPlugin} from './builder/input-rules-plugin';
+export type {TextblockTypeInputRuleConfig} from './builder/textblock-type-input-rule';
 export {textblockTypeInputRule} from './builder/textblock-type-input-rule';
+export type {WrappingInputRuleConfig} from './builder/wrapping-input-rule';
 export {wrappingInputRule} from './builder/wrapping-input-rule';
 export {closeDoubleQuote} from './commands/close-double-quote';
 export {closeSingleQuote} from './commands/close-single-quote';

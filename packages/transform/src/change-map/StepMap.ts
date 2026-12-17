@@ -34,10 +34,10 @@ export class StepMap implements PmStepMap {
     private static readonly FACTOR16: number = Math.pow(2, 16);
 
     /** Array of numbers where each group of three represents [start, oldSize, newSize] of a modified chunk. */
-    private readonly ranges: ReadonlyArray<number>;
+    public readonly ranges: ReadonlyArray<number>;
 
     /** Whether this map is inverted (maps from post-step to pre-step positions). */
-    private readonly inverted: boolean;
+    public readonly inverted: boolean;
 
     /**
      * Create a position map. The modifications to the document are
@@ -197,6 +197,84 @@ export class StepMap implements PmStepMap {
     }
 
     /**
+     * Create a step map that contains both the replaced ranges in this map
+     * and those in `other`, which must start from the document produced by
+     * this map. Overlapping ranges are merged. Composed ranges may not map
+     * positions precisely the same as the separate maps; they are mostly
+     * useful to inspect the form of the combined changes made by a group of
+     * steps. The returned map is never inverted.
+     *
+     * @param other - The step map to compose with this one.
+     * @returns A non-inverted StepMap covering both maps' changes.
+     */
+    public compose(other: PmStepMap): StepMap {
+        if (!this.ranges.length) {
+            return other instanceof StepMap ? other.normalized() : new StepMap(other.ranges, other.inverted).normalized();
+        }
+        if (!other.ranges.length) {
+            return this.normalized();
+        }
+
+        const cur0 = new RangeCursor(this);
+        const cur1 = new RangeCursor(other);
+        const result: Array<number> = [];
+        for (;;) {
+            if (cur0.fromA === RangeCursor.END && cur1.fromA === RangeCursor.END) {
+                return new StepMap(result);
+            }
+            let fromA: number;
+            let toMid: number;
+            let del: number;
+            let ins: number;
+            if (cur0.fromB < cur1.fromA) {
+                fromA = cur0.fromA;
+                del = cur0.del;
+                ins = cur0.ins;
+                toMid = cur0.fromB + ins;
+                cur0.next();
+            } else {
+                del = cur1.del;
+                ins = cur1.ins;
+                fromA = cur1.fromA - cur0.off;
+                toMid = cur1.fromA + del;
+                cur1.next();
+            }
+            for (;;) {
+                if (cur0.fromB < cur1.fromA && cur0.fromB < toMid) {
+                    const overlap: number = Math.min(cur0.fromB + cur0.ins, toMid) - cur0.fromB;
+                    del += cur0.del - overlap;
+                    ins += cur0.ins - overlap;
+                    toMid = Math.max(toMid, cur0.fromB + cur0.ins);
+                    cur0.next();
+                } else if (cur1.fromA < toMid) {
+                    const overlap: number = Math.min(cur1.fromA + cur1.del, toMid) - cur1.fromA;
+                    del += cur1.del - overlap;
+                    ins += cur1.ins - overlap;
+                    toMid = Math.max(toMid, cur1.fromA + cur1.del);
+                    cur1.next();
+                } else {
+                    break;
+                }
+            }
+            result.push(fromA, del, ins);
+        }
+    }
+
+    /** Returns this map in non-inverted form. */
+    private normalized(): StepMap {
+        if (!this.inverted) {
+            return this;
+        }
+        const result: Array<number> = [];
+        const cur = new RangeCursor(this);
+        while (cur.fromA !== RangeCursor.END) {
+            result.push(cur.fromA, cur.del, cur.ins);
+            cur.next();
+        }
+        return new StepMap(result);
+    }
+
+    /**
      * Returns a string representation of this step map.
      * Inverted maps are prefixed with a minus sign.
      *
@@ -255,17 +333,19 @@ export class StepMap implements PmStepMap {
                 }
 
 
-                let deletionInfo: DeletionInfo;
-                if (pos === start) {
-                    deletionInfo = DeletionInfo.AFTER;
-                } else if (pos === end) {
-                    deletionInfo = DeletionInfo.BEFORE;
-                } else {
-                    deletionInfo = DeletionInfo.ACROSS;
-                }
+                let deletionInfo = DeletionInfo.UNKNOWN;
+                if (oldSize) {
+                    if (pos === start) {
+                        deletionInfo = DeletionInfo.AFTER;
+                    } else if (pos === end) {
+                        deletionInfo = DeletionInfo.BEFORE;
+                    } else {
+                        deletionInfo = DeletionInfo.ACROSS;
+                    }
 
-                if (assoc < 0 ? pos !== start : pos !== end) {
-                    deletionInfo |= DeletionInfo.SIDE;
+                    if (assoc < 0 ? pos !== start : pos !== end) {
+                        deletionInfo |= DeletionInfo.SIDE;
+                    }
                 }
                 return new PmMapResult(result, deletionInfo, recover);
             }
@@ -305,5 +385,44 @@ export class StepMap implements PmStepMap {
      */
     private recoverOffset(value: number): number {
         return (value - (value & StepMap.LOWER16)) / StepMap.FACTOR16;
+    }
+}
+
+/** Walks the ranges of a step map, tracking positions in both documents. */
+class RangeCursor {
+    public static readonly END = 1e9;
+
+    public fromA = -1;
+    public fromB = -1;
+    public del = 0;
+    public ins = 0;
+    public off = 0;
+
+    private i = 0;
+    private readonly ranges: ReadonlyArray<number>;
+    private readonly inverted: boolean;
+
+    constructor(map: PmStepMap) {
+        this.ranges = map.ranges;
+        this.inverted = map.inverted;
+        this.next();
+    }
+
+    public next(): void {
+        this.off += this.ins - this.del;
+        if (this.i === this.ranges.length) {
+            this.fromA = this.fromB = RangeCursor.END;
+            this.ins = this.del = 0;
+        } else if (this.inverted) {
+            this.fromB = this.ranges[this.i++];
+            this.ins = this.ranges[this.i++];
+            this.del = this.ranges[this.i++];
+            this.fromA = this.fromB - this.off;
+        } else {
+            this.fromA = this.ranges[this.i++];
+            this.del = this.ranges[this.i++];
+            this.ins = this.ranges[this.i++];
+            this.fromB = this.fromA + this.off;
+        }
     }
 }

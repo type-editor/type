@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import eslint from '@eslint/js';
 import {defineConfig, globalIgnores} from 'eslint/config';
 import tseslint from 'typescript-eslint';
@@ -12,7 +13,7 @@ export default defineConfig(
         languageOptions: {
             parserOptions: {
                 projectService: true,
-                tsconfigRootDir: __dirname,
+                tsconfigRootDir: import.meta.dirname,
                 sourceType: 'module',
                 ecmaVersion: 'latest',
                 parser: '@typescript-eslint/parser',
@@ -65,5 +66,6 @@ export default defineConfig(
         "dist/**/*",
         "test/**/*",
         "test-browser/**/*",
+        "vite.config.ts",
     ]),
 );

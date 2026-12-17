@@ -6,16 +6,16 @@ import type {
     PmDecoration,
     PmEditorView
 } from '@type-editor/editor-types';
-import {DOMSerializer, type Mark, type PmNode} from '@type-editor/model';
+import { DOMSerializer, type Mark, type PmNode } from '@type-editor/model';
 
-import {CompositionViewDesc} from './CompositionViewDesc';
-import {CustomNodeViewDesc} from './CustomNodeViewDesc';
-import {MarkViewDesc} from './MarkViewDesc';
-import {NodeViewDesc} from './NodeViewDesc';
-import {TextViewDesc} from './TextViewDesc';
-import {TrailingHackViewDesc} from './TrailingHackViewDesc';
-import type {ViewDesc} from './ViewDesc';
-import {WidgetViewDesc} from './WidgetViewDesc';
+import { CompositionViewDesc } from './CompositionViewDesc';
+import { CustomNodeViewDesc } from './CustomNodeViewDesc';
+import { MarkViewDesc } from './MarkViewDesc';
+import { NodeViewDesc } from './NodeViewDesc';
+import { TextViewDesc } from './TextViewDesc';
+import { TrailingHackViewDesc } from './TrailingHackViewDesc';
+import type { ViewDesc } from './ViewDesc';
+import { WidgetViewDesc } from './WidgetViewDesc';
 
 
 export class ViewDescFactory {
@@ -87,7 +87,7 @@ export class ViewDescFactory {
         let spec: { dom: HTMLElement, contentDOM?: HTMLElement; } | undefined;
 
         if (custom && typeof custom === 'function') {
-            spec = custom(mark, view, inline) as { dom: HTMLElement, contentDOM?: HTMLElement; };
+            spec = custom(mark, view, inline);
         }
 
     if (!spec?.dom) {
@@ -231,12 +231,7 @@ export class ViewDescFactory {
      * @returns Object with dom and optional contentDOM
      */
     private static createElementDOM(node: PmNode): { dom: Node, contentDOM?: HTMLElement } {
-        const rendered = DOMSerializer.renderSpec(
-            document,
-            node.type.spec.toDOM(node),
-            null
-        );
-        return rendered as { dom: Node, contentDOM?: HTMLElement };
+        return DOMSerializer.renderSpec(document, node.type.spec.toDOM(node), null);
     }
 
     /**
@@ -287,7 +282,7 @@ export class ViewDescFactory {
                                            nodeDOM: Node,
                                            spec: NodeView | undefined): NodeViewDesc {
         if (spec) {
-            return new CustomNodeViewDesc(parent, node, outerDeco, innerDeco, dom, contentDOM, nodeDOM, spec);
+            return new CustomNodeViewDesc(parent, node, outerDeco, innerDeco, dom as HTMLElement, contentDOM, nodeDOM as HTMLElement, spec);
         }
 
         if (node.isText) {

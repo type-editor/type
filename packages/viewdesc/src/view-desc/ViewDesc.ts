@@ -1,5 +1,5 @@
 import {browser, ELEMENT_NODE, TEXT_NODE} from '@type-editor/commons';
-import {domIndex, isEquivalentPosition} from '@type-editor/dom-util';
+import {domIndex, isEquivalentPosition, nodeSize, textNodeAfter, textNodeBefore} from '@type-editor/dom-util';
 import type {
     DecorationSource,
     DOMSelectionRange,
@@ -338,7 +338,7 @@ export class ViewDesc extends AbstractViewDesc implements PmViewDesc {
 
         for (let cur: PmViewDesc | undefined = desc; cur; cur = cur.parent) {
             if (cur === this) {
-                return desc as ViewDesc;
+                return desc instanceof ViewDesc ? desc : undefined;
             }
         }
     }
@@ -975,7 +975,7 @@ export class ViewDesc extends AbstractViewDesc implements PmViewDesc {
                                  to: number,
                                  base: number): { from: number, to: number, fromOffset: number, toOffset: number } {
         let fromOffset = -1;
-        let toOffset = -1;
+        let toOffset: number;
         let offset: number = base;
 
         for (let i = 0; ; i++) {
@@ -1213,7 +1213,54 @@ export class ViewDesc extends AbstractViewDesc implements PmViewDesc {
             return;
         }
 
+        if (this.placeCaretWithAffinity(view, domSelection, headDOM, anchor, head)) {
+            return;
+        }
+
         this.applyDOMSelection(domSelection, anchorDOM, headDOM, anchor, head, kludgeResult.brKludge);
+    }
+
+    /**
+     * Kludge to set the DOM selection affinity on line boundaries while the
+     * mouse is selecting: puts the caret to the side of the target position and
+     * moves it back with Selection.modify to see whether it lands in the right spot.
+     *
+     * @returns True if the DOM selection already is at the target position
+     */
+    private placeCaretWithAffinity(view: PmEditorView,
+                                   domSelection: Selection,
+                                   headDOM: { node: Node, offset: number },
+                                   anchor: number,
+                                   head: number): boolean {
+        const mouse = view.input.mouseSelecting;
+        // The shadow DOM selection cannot be read back reliably in Safari
+        if (!mouse || !mouse.affinity || anchor !== head || mouse.pos !== anchor
+            || (browser.safari && view.root.nodeType === 11)) {
+            return false;
+        }
+
+        const {affinity} = mouse;
+        const {node, offset} = headDOM;
+        let targetNode: Text | null;
+        let targetOffset = 0;
+
+        if (node.nodeType === TEXT_NODE && (affinity > 0 ? offset < nodeSize(node) : offset > 0)) {
+            targetNode = node as Text;
+            targetOffset = offset + affinity;
+        } else {
+            targetNode = (affinity > 0 ? textNodeAfter : textNodeBefore)(node, offset);
+            if (targetNode) {
+                targetOffset = affinity > 0 ? 1 : targetNode.nodeValue.length - 1;
+            }
+        }
+
+        if (!targetNode) {
+            return false;
+        }
+
+        domSelection.collapse(targetNode, targetOffset);
+        domSelection.modify('move', affinity > 0 ? 'backward' : 'forward', 'lineboundary');
+        return isEquivalentPosition(node, offset, domSelection.focusNode, domSelection.focusOffset);
     }
 
     /**

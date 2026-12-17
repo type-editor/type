@@ -10,4 +10,4 @@ import {markdownToPmNodesSchema} from './schema/markdown-to-pm-nodes-schema';
  * without HTML support, using the markdown schema.
  * This parser can be used directly or as a base for custom parsers.
  */
-export const defaultMarkdownParser = new MarkdownParser(schema, MarkdownIt('commonmark', {html: false}), markdownToPmNodesSchema);
+export const defaultMarkdownParser = new MarkdownParser(schema, new MarkdownIt('commonmark', {html: false}), markdownToPmNodesSchema);

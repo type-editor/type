@@ -1,4 +1,4 @@
-import { flushSync, mount as svelteMount, unmount } from 'svelte'
+import { flushSync, mount as svelteMount, unmount } from 'svelte';
 
 import type {SvelteComponentConstructor} from './types';
 

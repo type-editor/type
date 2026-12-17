@@ -1,7 +1,7 @@
-import {browser, ENTER_KEY_CODE, KEY_ENTER} from '@type-editor/commons';
+import {browser, KEY_ENTER} from '@type-editor/commons';
 import type {PmEditorView} from '@type-editor/editor-types';
 
-import {keyEvent} from '../util/key-event';
+import {dispatchKey} from '../util/dispatch-key';
 
 /**
  * Time threshold (in milliseconds) for detecting Android Chrome Enter key events.
@@ -27,9 +27,9 @@ const ANDROID_ENTER_TIME_THRESHOLD = 100;
  *          false if the event should be processed as a DOM change
  */
 export function shouldHandleAndroidEnterKey(view: PmEditorView): boolean {
-    return !!(browser.chrome
+    return browser.chrome
         && browser.android
         && view.input.lastKey === KEY_ENTER
         && Date.now() - ANDROID_ENTER_TIME_THRESHOLD < view.input.lastKeyCodeTime
-        && view.someProp('handleKeyDown', callbackFunc => callbackFunc(view, keyEvent(ENTER_KEY_CODE, 'Enter'))));
+        && dispatchKey(view, 'Enter');
 }

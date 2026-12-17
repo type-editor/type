@@ -1,3 +1,4 @@
+import {browser} from '@type-editor/commons';
 import {isEquivalentPosition} from '@type-editor/dom-util';
 import type {DOMSelectionRange} from '@type-editor/editor-types';
 
@@ -19,7 +20,13 @@ import type {EditorView} from '../EditorView';
 export function safariShadowSelectionRange(view: EditorView, selection: Selection): DOMSelectionRange | null {
     // Try the modern getComposedRanges API first (if available)
     if ('getComposedRanges' in Selection.prototype) {
-        const ranges: Array<StaticRange> = selection.getComposedRanges({ shadowRoots: [ view.root as ShadowRoot ] });
+        // Safari < 19 expects the shadow root as a plain argument, newer versions an options object
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const shadowRootsArg: any = browser.safari_version < 19
+            ? view.root
+            : { shadowRoots: [ view.root as ShadowRoot ] };
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+        const ranges: Array<StaticRange> = selection.getComposedRanges(shadowRootsArg);
         // Check that ranges exists and has at least one element
         if (ranges && ranges.length > 0) {
             const range: StaticRange = ranges[0];

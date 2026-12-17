@@ -20,6 +20,10 @@ export function selectionBetween(view: PmEditorView,
                                  $anchor: ResolvedPos,
                                  $head: ResolvedPos,
                                  bias?: number): PmSelection {
-    return view.someProp('createSelectionBetween', f => f(view, $anchor, $head))
+    let selection: PmSelection = view.someProp('createSelectionBetween', f => f(view, $anchor, $head))
         || Selection.textSelectionBetween($anchor, $head, bias);
+    view.someProp('adjustSelectionFromDOM', f => {
+        selection = f(view, selection);
+    });
+    return selection;
 }

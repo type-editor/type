@@ -1,7 +1,7 @@
 {
 	"name": "@type-editor/demo",
 	"description": "This is a demo package for the Type Editor. It contains a simple implementation of the editor using the core modules and some plugins.",
-	"version": "0.0.3",
+	"version": "0.0.4",
 	"license": "MIT",
 	"homepage": "https://type-editor.io",
 	"maintainers": [
@@ -58,22 +58,22 @@
 		"@type-editor/transform": "workspace:^",
 		"@type-editor/view": "workspace:^",
 		"@type-editor/viewdesc": "workspace:^",
-		"nanoid": "^5.1.6",
-		"react": "^19.2.3",
-		"react-dom": "^19.2.3",
-		"svelte": "^5.46.1",
-		"vue": "^3.5.26",
-        "w3c-keyname": "^2.2.8"
+		"nanoid": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"svelte": "catalog:",
+		"vue": "catalog:",
+        "w3c-keyname": "catalog:"
 	},
 	"devDependencies": {
-		"@sveltejs/vite-plugin-svelte": "^6.2.4",
+		"@sveltejs/vite-plugin-svelte": "catalog:",
 		"@type-editor/editor-types": "workspace:^",
-		"@types/react": "^19.0.0",
-		"@types/react-dom": "^19.0.0",
-		"@vitejs/plugin-react": "^5.1.4",
-		"@vitejs/plugin-vue": "^6.0.3",
-		"eslint-plugin-vue": "^10.7.0",
-		"vue-eslint-parser": "^10.2.0"
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@vitejs/plugin-react": "catalog:",
+		"@vitejs/plugin-vue": "catalog:",
+		"eslint-plugin-vue": "catalog:",
+		"vue-eslint-parser": "catalog:"
 	},
 	"scripts": {
 		"build": "vite build",

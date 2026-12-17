@@ -284,7 +284,6 @@ export class Node implements PmElement {
             // Handle regular nodes
             const content: Fragment = Fragment.fromJSON(schema, json.content);
             const node: Node = schema.nodeType(json.type).create(json.attrs, content, marks);
-            node.type.checkAttrs(node.attrs);
             return node;
         } else {
             throw new RangeError('Invalid input for Node.fromJSON: type property is required');

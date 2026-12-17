@@ -1,6 +1,6 @@
 import {CorePluginView} from '@type-editor/adapter-core';
 import {nanoid} from 'nanoid';
-import {defineComponent, h, markRaw, provide, shallowRef, Teleport} from 'vue';
+import {defineComponent, h, markRaw, provide, shallowRef, Teleport, triggerRef} from 'vue';
 
 import type {VueRenderer, VueRendererComponent} from '../VueRenderer';
 import type {PluginViewContext} from './pluginViewContext';
@@ -37,17 +37,14 @@ export class VuePluginView extends CorePluginView<VuePluginViewComponent> implem
 
     /**
      * Updates the reactive refs inside the stored context so that Vue picks up
-     * the changes.  The editor view is shallow-cloned so that Vue's identity
-     * check on the {@link shallowRef} detects the change.
+     * the changes.  The view is mutated in place, so the ref is triggered
+     * manually instead of relying on an identity check.
      */
     public updateContext(): void {
-        // Clone the view so Vue's shallowRef identity check triggers reactivity
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-        this._context.view.value = Object.assign(
-            Object.create(Object.getPrototypeOf(this.view) as object | null),
-            this.view,
-        );
-        this._context.prevState.value = this.prevState;
+        const ctx = this._context;
+        ctx.view.value = this.view;
+        ctx.prevState.value = this.prevState;
+        triggerRef(ctx.view);
     }
 
     /** Creates a raw Vue component that teleports the user component into the plugin's root element. */

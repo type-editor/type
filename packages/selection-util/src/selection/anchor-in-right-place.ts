@@ -19,6 +19,7 @@ export function anchorInRightPlace(view: PmEditorView): boolean {
         anchorDOM.node,
         anchorDOM.offset,
         selectionRange.anchorNode,
-        selectionRange.anchorOffset
+        selectionRange.anchorOffset,
+        true
     );
 }

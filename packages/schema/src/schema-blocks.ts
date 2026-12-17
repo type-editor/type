@@ -237,7 +237,7 @@ export const blockElements: Record<string, NodeSpec> = {
             },
         ],
         toDOM(node: PmNode) {
-            return [`h${node.attrs.level}`, {
+            return [`h${+node.attrs.level}`, {
                 style: node.attrs.align ? `text-align:${node.attrs.align};` : null,
                 // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
                 ['data-pmid']: node.attrs.id,

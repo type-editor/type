@@ -162,12 +162,12 @@ function handleNodeAtCursor(view: PmEditorView, $head: ResolvedPos, direction: D
         return applySelection(view, SelectionFactory.createNodeSelection($pos));
     }
 
-    // Webkit workaround: move cursor past inline uneditable nodes (#937)
-    // TODO: is this still needed?
-    if (browser.webkit) {
-        const pos: number = direction === Direction.Backward ? nodePos : nodePos + node.nodeSize;
-        return applySelection(view, SelectionFactory.createTextSelection(view.state.doc.resolve(pos)));
+    // A text selection is only valid inside inline content; otherwise let the browser/gap cursor handle it.
+    const pos: number = direction === Direction.Backward ? nodePos : nodePos + node.nodeSize;
+    const $target: ResolvedPos = view.state.doc.resolve(pos);
+    if (!node.isInline || !$target.parent.inlineContent) {
+        return false;
     }
 
-    return false;
+    return applySelection(view, SelectionFactory.createTextSelection($target));
 }

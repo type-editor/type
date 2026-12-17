@@ -1,9 +1,9 @@
 import {describe, it} from 'vitest';
 import ist from 'ist';
-import {doc, p} from '@type-editor/test-builder';
+import {blockquote, doc, p} from '@type-editor/test-builder';
 import {Decoration} from '../src';
 import {DecorationSet} from '../src';
-import {Mapping, StepMap} from '@type-editor/transform';
+import {Mapping, StepMap, Transform} from '@type-editor/transform';
 
 describe("Decoration", () => {
     describe("widget", () => {
@@ -172,6 +172,96 @@ describe("DecorationSet", () => {
             const found = decoSet.find(0, 20, spec => spec.key === "widget1");
             ist(found.length, 1);
         });
+
+        const fmt = (decos: ReadonlyArray<{from: number, to: number}>): string =>
+            decos.map(d => `${d.from}-${d.to}`).join(", ");
+
+        it("includes all local decorations starting at the end of the range", () => {
+            const d = doc(p("abcdef"));
+            const set = DecorationSet.create(d, [
+                Decoration.widget(6, () => document.createElement("span"), {key: "a"}),
+                Decoration.widget(2, () => document.createElement("span"), {key: "X"}),
+                Decoration.widget(1, () => document.createElement("span"), {key: "b"}),
+                Decoration.widget(2, () => document.createElement("span"), {key: "Y"}),
+                Decoration.widget(4, () => document.createElement("span"), {key: "c"})
+            ]);
+            ist(fmt(set.find(1, 2)), "1-1, 2-2, 2-2");
+            ist(set.find(1, 2, spec => spec.key === "Y").length, 1);
+        });
+
+        it("finds decorations at a zero-width range", () => {
+            const set = DecorationSet.create(doc(p("abcdef")), [
+                Decoration.inline(1, 3, {}),
+                Decoration.widget(3, () => document.createElement("span")),
+                Decoration.inline(3, 5, {}),
+                Decoration.widget(6, () => document.createElement("span"))
+            ]);
+            ist(fmt(set.find(3, 3)), "1-3, 3-3, 3-5");
+        });
+
+        it("finds nested decorations before a child starting at the range end", () => {
+            const set = DecorationSet.create(doc(blockquote(p("a")), blockquote(p("b")), blockquote(p("c"))), [
+                Decoration.inline(2, 3, {}),
+                Decoration.widget(5, () => document.createElement("span")),
+                Decoration.inline(7, 8, {}),
+                Decoration.inline(12, 13, {})
+            ]);
+            ist(fmt(set.find(3, 5)), "5-5, 2-3");
+            ist(fmt(set.find(5, 5)), "5-5");
+        });
+    });
+
+    describe("forChild", () => {
+        for (const count of [0, 1, 8, 31, 32, 33, 64]) {
+            it(`finds decorated children among gaps with ${count} child sets`, () => {
+                const paragraphs = [];
+                const decorations = [];
+                for (let i = 0; i < count * 2 + 1; i++) {
+                    paragraphs.push(p("abc"));
+                    if (i % 2) {
+                        decorations.push(Decoration.inline(i * 5 + 2, i * 5 + 3, {}, {name: String(i)}));
+                    }
+                }
+                const d = doc(...paragraphs);
+                const set = DecorationSet.create(d, decorations);
+                d.forEach((node, offset, index) => {
+                    const child = set.forChild(offset, node);
+                    if (index % 2) {
+                        const found = (child as DecorationSet).find();
+                        ist(found.length, 1);
+                        ist(`${found[0].from}-${found[0].to}`, "1-2");
+                        ist(found[0].spec.name, String(index));
+                    } else {
+                        ist(child, DecorationSet.empty);
+                    }
+                });
+            });
+        }
+
+        it("clips spanning inline decorations alongside child decorations", () => {
+            const paragraphs = [];
+            const decorations = [];
+            for (let i = 0; i < 64; i++) {
+                paragraphs.push(p("abc"));
+                decorations.push(Decoration.inline(i * 5 + 2, i * 5 + 3, {}, {name: "child"}));
+            }
+            const d = doc(...paragraphs);
+            decorations.push(Decoration.inline(3, d.content.size - 3, {}, {name: "spanning"}));
+            const set = DecorationSet.create(d, decorations);
+            for (const index of [0, 32, 63]) {
+                const found: Array<any> = [];
+                set.forChild(index * 5, d.child(index)).forEachSet(s => found.push(...s.find()));
+                const spanning = found.filter(x => x.spec.name === "spanning").map(x => `${x.from}-${x.to}`).join();
+                ist(spanning, index === 0 ? "2-3" : index === 63 ? "0-1" : "0-3");
+                ist(found.filter(x => x.spec.name === "child").map(x => `${x.from}-${x.to}`).join(), "1-2");
+            }
+        });
+
+        it("returns no decorations for a leaf node", () => {
+            const d = doc(p("abc"));
+            const set = DecorationSet.create(d, [Decoration.inline(2, 3, {})]);
+            ist(set.forChild(0, d.type.schema.nodes.horizontal_rule.create()), DecorationSet.empty);
+        });
     });
 
     describe("map", () => {
@@ -222,6 +312,14 @@ describe("DecorationSet", () => {
 
             // Check if callback was potentially called (depends on implementation)
             ist(Array.isArray(removedSpecs));
+        });
+
+        it("can map over a sliced mapping", () => {
+            const d = doc(p("ab"), blockquote(p("cd"), p("ef"), p("> <")));
+            const tr = new Transform(d).insert(6, d.type.schema.text("Q")).deleteRange(6, 11);
+            const set = DecorationSet.create(tr.docs[1], [Decoration.inline(17, 18, {})]);
+            const found = set.map(tr.mapping.slice(1, 2), tr.doc).find();
+            ist(found.map(x => `${x.from}-${x.to}`).join(), "12-13");
         });
     });
 

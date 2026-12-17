@@ -1,9 +1,8 @@
-import {BACKSPACE_KEY_CODE} from '@type-editor/commons';
 import type {PmEditorView} from '@type-editor/editor-types';
 import type {Node, ResolvedPos} from '@type-editor/model';
 
 import type {DocumentChange} from '../types/dom-change/DocumentChange';
-import {keyEvent} from '../util/key-event';
+import {dispatchKey} from '../util/dispatch-key';
 import {looksLikeBackspace} from './looks-like-backspace';
 
 
@@ -35,7 +34,7 @@ export function looksLikeBackspaceKey(view: PmEditorView,
                                       change: DocumentChange,
                                       $from: ResolvedPos,
                                       $to: ResolvedPos): boolean {
-    return !!(view.state.selection.anchor > change.start
+    return view.state.selection.anchor > change.start
         && looksLikeBackspace(doc, change.start, change.endA, $from, $to)
-        && view.someProp('handleKeyDown', callbackFunc => callbackFunc(view, keyEvent(BACKSPACE_KEY_CODE, 'Backspace'))));
+        && dispatchKey(view, 'Backspace');
 }

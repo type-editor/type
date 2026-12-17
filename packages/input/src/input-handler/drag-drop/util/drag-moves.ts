@@ -10,6 +10,7 @@ import type {PmEditorView} from '@type-editor/editor-types';
  * @returns True if the drag should move content
  */
 export function dragMoves(view: PmEditorView, event: DragEvent): boolean {
-    const moves: boolean = view.someProp('dragCopies', test => !test(event));
-    return moves ?? !(browser.mac ? event.altKey : event.ctrlKey);
+    let copy: boolean | undefined;
+    view.someProp('dragCopies', test => { copy = copy || test(event); });
+    return copy !== null && copy !== undefined ? !copy : !(browser.mac ? event.altKey : event.ctrlKey);
 }

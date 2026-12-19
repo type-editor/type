@@ -10,6 +10,6 @@
 const DEFAULT_TOGGLE_MARK_OPTIONS: ToggleMarkOptions;
 ```
 
-Defined in: [toggle-mark.ts:470](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/toggle-mark.ts#L470)
+Defined in: [toggle-mark.ts:470](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/toggle-mark.ts#L470)
 
 Default configuration for toggleMark commands.

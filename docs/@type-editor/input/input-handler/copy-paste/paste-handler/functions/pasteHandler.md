@@ -10,7 +10,7 @@
 function pasteHandler(view, event): boolean;
 ```
 
-Defined in: [input-handler/copy-paste/paste-handler.ts:14](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/copy-paste/paste-handler.ts#L14)
+Defined in: [input-handler/copy-paste/paste-handler.ts:14](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/copy-paste/paste-handler.ts#L14)
 
 Handles paste events. During composition (except on Android), defers to
 browser's native handling. Otherwise, extracts clipboard data and processes it.

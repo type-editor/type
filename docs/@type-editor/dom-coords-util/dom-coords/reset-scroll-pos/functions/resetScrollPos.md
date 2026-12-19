@@ -10,7 +10,7 @@
 function resetScrollPos(params): void;
 ```
 
-Defined in: [dom-coords/reset-scroll-pos.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/dom-coords/reset-scroll-pos.ts#L15)
+Defined in: [dom-coords/reset-scroll-pos.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/dom-coords/reset-scroll-pos.ts#L15)
 
 Reset the scroll position of the editor's parent nodes to what
 it was before, when storeScrollPos was called. This maintains viewport

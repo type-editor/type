@@ -6,12 +6,12 @@
 
 # Interface: StoredScrollPos
 
-Defined in: [types/dom-coords/StoredScrollPos.ts:3](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/types/dom-coords/StoredScrollPos.ts#L3)
+Defined in: [types/dom-coords/StoredScrollPos.ts:3](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/types/dom-coords/StoredScrollPos.ts#L3)
 
 ## Properties
 
 | Property                              | Type                                                     | Defined in                                                                                                                                                                                     |
 | ------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-refdom"></a> `refDOM` | `HTMLElement`                                            | [types/dom-coords/StoredScrollPos.ts:4](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/types/dom-coords/StoredScrollPos.ts#L4) |
-| <a id="property-reftop"></a> `refTop` | `number`                                                 | [types/dom-coords/StoredScrollPos.ts:5](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/types/dom-coords/StoredScrollPos.ts#L5) |
-| <a id="property-stack"></a> `stack`   | [`ScrollPos`](../../ScrollPos/interfaces/ScrollPos.md)[] | [types/dom-coords/StoredScrollPos.ts:6](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/types/dom-coords/StoredScrollPos.ts#L6) |
+| <a id="property-refdom"></a> `refDOM` | `HTMLElement`                                            | [types/dom-coords/StoredScrollPos.ts:4](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/types/dom-coords/StoredScrollPos.ts#L4) |
+| <a id="property-reftop"></a> `refTop` | `number`                                                 | [types/dom-coords/StoredScrollPos.ts:5](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/types/dom-coords/StoredScrollPos.ts#L5) |
+| <a id="property-stack"></a> `stack`   | [`ScrollPos`](../../ScrollPos/interfaces/ScrollPos.md)[] | [types/dom-coords/StoredScrollPos.ts:6](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/types/dom-coords/StoredScrollPos.ts#L6) |

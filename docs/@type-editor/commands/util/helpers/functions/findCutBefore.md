@@ -10,7 +10,7 @@
 function findCutBefore($pos): ResolvedPos;
 ```
 
-Defined in: [util/helpers.ts:100](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/util/helpers.ts#L100)
+Defined in: [util/helpers.ts:100](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/util/helpers.ts#L100)
 
 Finds the position where a backward cut/join operation should occur.
 

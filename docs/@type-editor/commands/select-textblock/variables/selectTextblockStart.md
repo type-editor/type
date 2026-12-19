@@ -10,7 +10,7 @@
 const selectTextblockStart: Command;
 ```
 
-Defined in: [select-textblock.ts:40](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/select-textblock.ts#L40)
+Defined in: [select-textblock.ts:40](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/select-textblock.ts#L40)
 
 Moves the cursor to the start of the current textblock.
 

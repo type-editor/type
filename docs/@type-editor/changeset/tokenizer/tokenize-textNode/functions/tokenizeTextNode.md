@@ -10,7 +10,7 @@
 function tokenizeTextNode<T>(textNode, encoder, rangeStart, rangeEnd, nodeOffset, target): void;
 ```
 
-Defined in: [tokenizer/tokenize-textNode.ts:16](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/tokenizer/tokenize-textNode.ts#L16)
+Defined in: [tokenizer/tokenize-textNode.ts:16](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/tokenizer/tokenize-textNode.ts#L16)
 
 Tokenize a text node by encoding each character within the specified range.
 

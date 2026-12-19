@@ -10,7 +10,7 @@
 type WidgetConstructor = ((view?, getPos?) => Node) | Node;
 ```
 
-Defined in: [types/decoration/WidgetConstructor.ts:38](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/types/decoration/WidgetConstructor.ts#L38)
+Defined in: [types/decoration/WidgetConstructor.ts:38](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/types/decoration/WidgetConstructor.ts#L38)
 
 A function or DOM node used to construct a widget decoration.
 

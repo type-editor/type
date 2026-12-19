@@ -10,7 +10,7 @@
 function getSelectionRangeInColumn(transaction, startColIndex, endColIndex?): CellSelectionRange;
 ```
 
-Defined in: [tables/src/utils/selection-range.ts:333](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/utils/selection-range.ts#L333)
+Defined in: [tables/src/utils/selection-range.ts:333](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/utils/selection-range.ts#L333)
 
 Returns a range of rectangular selection spanning all merged cells around a
 column at the specified index.

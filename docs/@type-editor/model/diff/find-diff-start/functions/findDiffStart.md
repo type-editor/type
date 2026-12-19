@@ -10,7 +10,7 @@
 function findDiffStart(a, b, pos): number;
 ```
 
-Defined in: [packages/model/src/diff/find-diff-start.ts:47](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/diff/find-diff-start.ts#L47)
+Defined in: [packages/model/src/diff/find-diff-start.ts:47](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/diff/find-diff-start.ts#L47)
 
 Find the first position at which two fragments differ.
 

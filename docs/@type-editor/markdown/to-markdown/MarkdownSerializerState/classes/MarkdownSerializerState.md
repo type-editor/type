@@ -6,7 +6,7 @@
 
 # Class: MarkdownSerializerState
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L15)
+Defined in: [to-markdown/MarkdownSerializerState.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L15)
 
 This is an object used to track state and expose
 methods related to markdown serialization. Instances are passed to
@@ -24,7 +24,7 @@ new MarkdownSerializerState(
 ): MarkdownSerializerState;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:43](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L43)
+Defined in: [to-markdown/MarkdownSerializerState.ts:43](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L43)
 
 Create a new serializer state for tracking the markdown serialization process.
 
@@ -50,7 +50,7 @@ Create a new serializer state for tracking the markdown serialization process.
 get closed(): Node_2;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:69](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L69)
+Defined in: [to-markdown/MarkdownSerializerState.ts:69](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L69)
 
 ##### Returns
 
@@ -66,7 +66,7 @@ Defined in: [to-markdown/MarkdownSerializerState.ts:69](https://github.com/type-
 get inAutolink(): boolean;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:73](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L73)
+Defined in: [to-markdown/MarkdownSerializerState.ts:73](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L73)
 
 ##### Returns
 
@@ -78,7 +78,7 @@ Defined in: [to-markdown/MarkdownSerializerState.ts:73](https://github.com/type-
 set inAutolink(inAutolink): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:77](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L77)
+Defined in: [to-markdown/MarkdownSerializerState.ts:77](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L77)
 
 ##### Parameters
 
@@ -100,7 +100,7 @@ Defined in: [to-markdown/MarkdownSerializerState.ts:77](https://github.com/type-
 get out(): string;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:61](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L61)
+Defined in: [to-markdown/MarkdownSerializerState.ts:61](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L61)
 
 ##### Returns
 
@@ -112,7 +112,7 @@ Defined in: [to-markdown/MarkdownSerializerState.ts:61](https://github.com/type-
 set out(out): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:65](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L65)
+Defined in: [to-markdown/MarkdownSerializerState.ts:65](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L65)
 
 ##### Parameters
 
@@ -132,7 +132,7 @@ Defined in: [to-markdown/MarkdownSerializerState.ts:65](https://github.com/type-
 atBlank(): boolean;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:133](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L133)
+Defined in: [to-markdown/MarkdownSerializerState.ts:133](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L133)
 
 Check if the output is currently at a blank position (empty or ends with newline).
 
@@ -150,7 +150,7 @@ True if the output is empty or ends with a newline
 closeBlock(node): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:171](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L171)
+Defined in: [to-markdown/MarkdownSerializerState.ts:171](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L171)
 
 Close the block for the given node.
 
@@ -172,7 +172,7 @@ Close the block for the given node.
 ensureNewLine(): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:140](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L140)
+Defined in: [to-markdown/MarkdownSerializerState.ts:140](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L140)
 
 Ensure the current content ends with a newline.
 
@@ -188,7 +188,7 @@ Ensure the current content ends with a newline.
 esc(str, startOfLine?): string;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:365](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L365)
+Defined in: [to-markdown/MarkdownSerializerState.ts:365](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L365)
 
 Escape the given string so that it can safely appear in Markdown
 content. If `startOfLine` is true, also escape characters that
@@ -215,7 +215,7 @@ The escaped string
 flushClose(size?): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:86](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L86)
+Defined in: [to-markdown/MarkdownSerializerState.ts:86](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L86)
 
 Flush a closed block, adding blank lines as needed.
 
@@ -240,7 +240,7 @@ getEnclosingWhitespace(text): {
 };
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:445](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L445)
+Defined in: [to-markdown/MarkdownSerializerState.ts:445](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L445)
 
 Get leading and trailing whitespace from a string. Values of
 leading or trailing property of the return object will be undefined
@@ -265,8 +265,8 @@ An object containing the leading and trailing whitespace (if any)
 
 | Name        | Type     | Defined in                                                                                                                                                                                        |
 | ----------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `leading?`  | `string` | [to-markdown/MarkdownSerializerState.ts:445](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L445) |
-| `trailing?` | `string` | [to-markdown/MarkdownSerializerState.ts:445](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L445) |
+| `leading?`  | `string` | [to-markdown/MarkdownSerializerState.ts:445](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L445) |
+| `trailing?` | `string` | [to-markdown/MarkdownSerializerState.ts:445](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L445) |
 
 ---
 
@@ -281,7 +281,7 @@ markString(
 ): string;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:428](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L428)
+Defined in: [to-markdown/MarkdownSerializerState.ts:428](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L428)
 
 Get the markdown string for a given opening or closing mark.
 
@@ -308,7 +308,7 @@ The markdown string for the mark
 quote(str): string;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:398](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L398)
+Defined in: [to-markdown/MarkdownSerializerState.ts:398](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L398)
 
 Wrap a string with appropriate quote characters.
 Chooses double quotes, single quotes, or parentheses based on the content.
@@ -333,7 +333,7 @@ The quoted string
 renderContent(parent): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:204](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L204)
+Defined in: [to-markdown/MarkdownSerializerState.ts:204](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L204)
 
 Render the contents of `parent` as block nodes.
 
@@ -355,7 +355,7 @@ Render the contents of `parent` as block nodes.
 renderInline(parent, fromBlockStart?): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:216](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L216)
+Defined in: [to-markdown/MarkdownSerializerState.ts:216](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L216)
 
 Render the contents of `parent` as inline content.
 
@@ -382,7 +382,7 @@ renderList(
 ): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:331](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L331)
+Defined in: [to-markdown/MarkdownSerializerState.ts:331](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L331)
 
 Render a node's content as a list. `delim` should be the extra
 indentation added to all lines except the first in an item,
@@ -409,7 +409,7 @@ delimiter for the first line of the item.
 repeat(str, n): string;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:415](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L415)
+Defined in: [to-markdown/MarkdownSerializerState.ts:415](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L415)
 
 Repeat the given string `n` times.
 
@@ -434,7 +434,7 @@ The repeated string
 text(text, escape?): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:182](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L182)
+Defined in: [to-markdown/MarkdownSerializerState.ts:182](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L182)
 
 Add the given text to the document. When escape is not `false`,
 it will be escaped.
@@ -463,7 +463,7 @@ wrapBlock(
 ): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:116](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L116)
+Defined in: [to-markdown/MarkdownSerializerState.ts:116](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L116)
 
 Render a block, prefixing each line with `delim`, and the first
 line in `firstDelim`. `node` should be the node that is closed at
@@ -491,7 +491,7 @@ content of the block.
 write(content?): void;
 ```
 
-Defined in: [to-markdown/MarkdownSerializerState.ts:153](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L153)
+Defined in: [to-markdown/MarkdownSerializerState.ts:153](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/MarkdownSerializerState.ts#L153)
 
 Prepare the state for writing output (closing closed paragraphs,
 adding delimiters, and so on), and then optionally add content

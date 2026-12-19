@@ -22,7 +22,7 @@ type IconSpec =
       };
 ```
 
-Defined in: [packages/menu/src/types/IconSpec.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/types/IconSpec.ts#L11)
+Defined in: [packages/menu/src/types/IconSpec.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/types/IconSpec.ts#L11)
 
 Specifies an icon. May be either an SVG icon, in which case its
 `path` property should be an [SVG path

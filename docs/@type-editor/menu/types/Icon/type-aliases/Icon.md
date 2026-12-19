@@ -10,7 +10,7 @@
 type Icon = SvgIcon | DomIcon | TextIcon;
 ```
 
-Defined in: [packages/menu/src/types/Icon.ts:47](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/types/Icon.ts#L47)
+Defined in: [packages/menu/src/types/Icon.ts:47](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/types/Icon.ts#L47)
 
 Union type representing all possible icon types.
 An icon can be SVG-based, DOM-based, or text-based.

@@ -6,7 +6,7 @@
 
 # Class: ViewDescFactory
 
-Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:21](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L21)
+Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:21](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L21)
 
 ## Constructors
 
@@ -33,7 +33,7 @@ static createCompositionViewDesc(
 ): CompositionViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:142](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L142)
+Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:142](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L142)
 
 Creates a new CompositionViewDesc.
 
@@ -63,7 +63,7 @@ static createMarkViewDesc(
 ): MarkViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:81](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L81)
+Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:81](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L81)
 
 Creates a mark view description, using custom mark views if available.
 
@@ -97,7 +97,7 @@ static createNodeViewDesc(
 ): NodeViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:43](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L43)
+Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:43](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L43)
 
 Creates a node view description with optional custom view support.
 
@@ -141,7 +141,7 @@ static createTrailingHackViewDesc(
 ): TrailingHackViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:111](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L111)
+Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:111](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L111)
 
 Creates a new TrailingHackViewDesc.
 
@@ -171,7 +171,7 @@ static createWidgetViewDesc(
 ): WidgetViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:127](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L127)
+Defined in: [viewdesc/src/view-desc/ViewDescFactory.ts:127](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDescFactory.ts#L127)
 
 Creates a new WidgetViewDesc.
 

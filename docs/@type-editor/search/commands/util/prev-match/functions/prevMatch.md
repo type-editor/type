@@ -10,7 +10,7 @@
 function prevMatch(search, state, wrap, curFrom, curTo): SearchResult;
 ```
 
-Defined in: [commands/util/prev-match.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/search/src/commands/util/prev-match.ts#L19)
+Defined in: [commands/util/prev-match.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/search/src/commands/util/prev-match.ts#L19)
 
 Finds the previous match before the current position, optionally wrapping around
 to the end of the search range.

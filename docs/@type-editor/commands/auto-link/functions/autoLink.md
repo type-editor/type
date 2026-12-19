@@ -10,7 +10,7 @@
 function autoLink(keyType, linkMarkType?, codeNodeType?): Command;
 ```
 
-Defined in: [auto-link.ts:56](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/auto-link.ts#L56)
+Defined in: [auto-link.ts:56](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/auto-link.ts#L56)
 
 Automatically converts URLs to clickable links when Enter or Space is pressed.
 

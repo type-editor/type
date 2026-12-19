@@ -6,7 +6,7 @@
 
 # Interface: FindParentResult
 
-Defined in: [types/FindParentResult.ts:6](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/util/src/types/FindParentResult.ts#L6)
+Defined in: [types/FindParentResult.ts:6](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/util/src/types/FindParentResult.ts#L6)
 
 Result of a parent node search operation.
 
@@ -14,5 +14,5 @@ Result of a parent node search operation.
 
 | Property                                  | Type          | Description                                     | Defined in                                                                                                                                                        |
 | ----------------------------------------- | ------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-node"></a> `node`         | `Node_2`      | The parent node that was found.                 | [types/FindParentResult.ts:10](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/util/src/types/FindParentResult.ts#L10) |
-| <a id="property-position"></a> `position` | `ResolvedPos` | The resolved position of the found parent node. | [types/FindParentResult.ts:8](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/util/src/types/FindParentResult.ts#L8)   |
+| <a id="property-node"></a> `node`         | `Node_2`      | The parent node that was found.                 | [types/FindParentResult.ts:10](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/util/src/types/FindParentResult.ts#L10) |
+| <a id="property-position"></a> `position` | `ResolvedPos` | The resolved position of the found parent node. | [types/FindParentResult.ts:8](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/util/src/types/FindParentResult.ts#L8)   |

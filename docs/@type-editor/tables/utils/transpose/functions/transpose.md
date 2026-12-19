@@ -10,7 +10,7 @@
 function transpose<T>(array): T[][];
 ```
 
-Defined in: [tables/src/utils/transpose.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/utils/transpose.ts#L25)
+Defined in: [tables/src/utils/transpose.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/utils/transpose.ts#L25)
 
 Transposes a 2D array by flipping columns to rows.
 

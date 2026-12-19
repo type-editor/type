@@ -10,7 +10,7 @@
 function createCodeBlockSlice(view, text): Slice;
 ```
 
-Defined in: [clipboard/parse/create-code-block-slice.ts:12](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/clipboard/parse/create-code-block-slice.ts#L12)
+Defined in: [clipboard/parse/create-code-block-slice.ts:12](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/clipboard/parse/create-code-block-slice.ts#L12)
 
 Create a slice from plain text for insertion into code blocks.
 Normalizes line endings to Unix format (\n).

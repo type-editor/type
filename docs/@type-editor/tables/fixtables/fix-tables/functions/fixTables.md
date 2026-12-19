@@ -10,7 +10,7 @@
 function fixTables(state, oldState?): PmTransaction;
 ```
 
-Defined in: [tables/src/fixtables/fix-tables.ts:26](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/fixtables/fix-tables.ts#L26)
+Defined in: [tables/src/fixtables/fix-tables.ts:26](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/fixtables/fix-tables.ts#L26)
 
 Inspects all tables in the given state's document and returns a
 transaction that fixes any structural issues, if necessary.

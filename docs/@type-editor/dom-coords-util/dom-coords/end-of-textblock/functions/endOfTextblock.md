@@ -10,7 +10,7 @@
 function endOfTextblock(view, state, dir): boolean;
 ```
 
-Defined in: [dom-coords/end-of-textblock.ts:27](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/dom-coords/end-of-textblock.ts#L27)
+Defined in: [dom-coords/end-of-textblock.ts:27](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/dom-coords/end-of-textblock.ts#L27)
 
 Determine whether the cursor is at the edge of a text block in the given direction.
 This function is cached for performance - repeated calls with the same state and

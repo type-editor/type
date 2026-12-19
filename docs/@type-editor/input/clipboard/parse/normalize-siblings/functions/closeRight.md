@@ -10,7 +10,7 @@
 function closeRight(node, depth): Node_2;
 ```
 
-Defined in: [clipboard/parse/normalize-siblings.ts:132](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/clipboard/parse/normalize-siblings.ts#L132)
+Defined in: [clipboard/parse/normalize-siblings.ts:132](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/clipboard/parse/normalize-siblings.ts#L132)
 
 Close off the rightmost open positions in a node down to `depth` levels.
 

@@ -10,7 +10,7 @@
 function updateHandle(view, value): void;
 ```
 
-Defined in: [tables/src/columnresizing/column-resizing/util/update-handle.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/columnresizing/column-resizing/util/update-handle.ts#L11)
+Defined in: [tables/src/columnresizing/column-resizing/util/update-handle.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/columnresizing/column-resizing/util/update-handle.ts#L11)
 
 Updates the active resize handle position by dispatching a transaction.
 

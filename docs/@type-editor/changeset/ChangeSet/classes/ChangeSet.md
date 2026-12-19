@@ -6,7 +6,7 @@
 
 # Class: ChangeSet&lt;Data&gt;
 
-Defined in: [ChangeSet.ts:54](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L54)
+Defined in: [ChangeSet.ts:54](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L54)
 
 A change set tracks the changes to a document from a given point in the past.
 
@@ -49,7 +49,7 @@ for (const change of updated.changes) {
 new ChangeSet<Data>(config, changes): ChangeSet<Data>;
 ```
 
-Defined in: [ChangeSet.ts:83](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L83)
+Defined in: [ChangeSet.ts:83](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L83)
 
 Creates a new ChangeSet instance.
 
@@ -68,7 +68,7 @@ Creates a new ChangeSet instance.
 
 | Property                                        | Modifier        | Type                                                                                                                    | Default value | Description                                                                                                    | Defined in                                                                                                                                   |
 | ----------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-computediff"></a> `computeDiff` | `public static` | &lt;`T`&gt;(`docA`, `docB`, `range`, `encoder`, `maxSize`) => [`Change`](../../Change/classes/Change.md)&lt;`any`&gt;[] | `computeDiff` | **`Internal`** Computes a diff between document fragments within a change range. Exposed for testing purposes. | [ChangeSet.ts:62](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L62) |
+| <a id="property-computediff"></a> `computeDiff` | `public static` | &lt;`T`&gt;(`docA`, `docB`, `range`, `encoder`, `maxSize`) => [`Change`](../../Change/classes/Change.md)&lt;`any`&gt;[] | `computeDiff` | **`Internal`** Computes a diff between document fragments within a change range. Exposed for testing purposes. | [ChangeSet.ts:62](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L62) |
 
 ## Accessors
 
@@ -80,7 +80,7 @@ Creates a new ChangeSet instance.
 get changes(): readonly Change<Data>[];
 ```
 
-Defined in: [ChangeSet.ts:94](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L94)
+Defined in: [ChangeSet.ts:94](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L94)
 
 The array of changes tracked from the starting document to the current state.
 
@@ -101,7 +101,7 @@ readonly [`Change`](../../Change/classes/Change.md)&lt;`Data`&gt;[]
 get startDoc(): Node_2;
 ```
 
-Defined in: [ChangeSet.ts:104](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L104)
+Defined in: [ChangeSet.ts:104](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L104)
 
 The starting document of the change set.
 
@@ -124,7 +124,7 @@ addSteps(
 ): ChangeSet<Data>;
 ```
 
-Defined in: [ChangeSet.ts:175](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L175)
+Defined in: [ChangeSet.ts:175](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L175)
 
 Computes a new changeset by adding the given step maps and
 metadata (either as an array, per-map, or as a single value to be
@@ -162,7 +162,7 @@ changedRange(changeSet, maps?): {
 };
 ```
 
-Defined in: [ChangeSet.ts:272](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L272)
+Defined in: [ChangeSet.ts:272](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L272)
 
 Compare two changesets and return the range in which they are
 changed, if any. If the document changed between the maps, pass
@@ -191,8 +191,8 @@ or `null` if the changesets are identical.
 
 | Name   | Type     | Defined in                                                                                                                                     |
 | ------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `from` | `number` | [ChangeSet.ts:272](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L272) |
-| `to`   | `number` | [ChangeSet.ts:272](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L272) |
+| `from` | `number` | [ChangeSet.ts:272](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L272) |
+| `to`   | `number` | [ChangeSet.ts:272](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L272) |
 
 #### Example
 
@@ -211,7 +211,7 @@ if (range) {
 map<NewData>(callbackFunc): ChangeSet<NewData>;
 ```
 
-Defined in: [ChangeSet.ts:227](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L227)
+Defined in: [ChangeSet.ts:227](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L227)
 
 Map the span's data values in the given set through a function
 and construct a new set with the resulting data.
@@ -257,7 +257,7 @@ static create<Data>(
 ): ChangeSet<Data>;
 ```
 
-Defined in: [ChangeSet.ts:146](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/ChangeSet.ts#L146)
+Defined in: [ChangeSet.ts:146](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/ChangeSet.ts#L146)
 
 Creates a changeset with the given base document and configuration.
 

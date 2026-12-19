@@ -6,7 +6,7 @@
 
 # Class: MarkSetStep
 
-Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:16](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/MarkSetStep.ts#L16)
+Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:16](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/MarkSetStep.ts#L16)
 
 A step that applies a sequence of add-mark and remove-mark steps.
 It is produced when inverting a mark step over atoms that carry
@@ -24,7 +24,7 @@ different mark sets, and is not meant to be created directly.
 new MarkSetStep(steps): MarkSetStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/MarkSetStep.ts#L20)
+Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/MarkSetStep.ts#L20)
 
 #### Parameters
 
@@ -44,7 +44,7 @@ Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:20](https://gith
 
 | Property                            | Modifier          | Type                                                           | Defined in                                                                                                                                                                                        |
 | ----------------------------------- | ----------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-steps"></a> `steps` | `public readonly` | readonly [`MarkRangeStep`](../type-aliases/MarkRangeStep.md)[] | [packages/transform/src/change-steps/MarkSetStep.ts:18](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/MarkSetStep.ts#L18) |
+| <a id="property-steps"></a> `steps` | `public readonly` | readonly [`MarkRangeStep`](../type-aliases/MarkRangeStep.md)[] | [packages/transform/src/change-steps/MarkSetStep.ts:18](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/MarkSetStep.ts#L18) |
 
 ## Methods
 
@@ -54,7 +54,7 @@ Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:20](https://gith
 apply(doc): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:34](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/MarkSetStep.ts#L34)
+Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:34](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/MarkSetStep.ts#L34)
 
 Applies this step to the given document, returning a result
 object that either indicates failure, if the step can not be
@@ -85,7 +85,7 @@ A StepResult indicating success or failure.
 getMap(): StepMap;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L86)
+Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L86)
 
 Get the step map that represents the changes made by this step,
 and which can be used to transform between positions in the old
@@ -109,7 +109,7 @@ A StepMap describing the position changes, or StepMap.empty if no changes.
 invert(doc): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:46](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/MarkSetStep.ts#L46)
+Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:46](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/MarkSetStep.ts#L46)
 
 Create an inverted version of this step. Needs the document as it
 was before the step as argument.
@@ -138,7 +138,7 @@ An inverted step that undoes this step.
 map(mapping): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:59](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/MarkSetStep.ts#L59)
+Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:59](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/MarkSetStep.ts#L59)
 
 Map this step through a mappable thing, returning either a
 version of that step with its positions adjusted, or `null` if
@@ -172,7 +172,7 @@ protected mapFragment(
 ): Fragment;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L144)
+Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L144)
 
 Recursively map over inline nodes in a fragment, applying a callback function.
 
@@ -206,7 +206,7 @@ A new fragment with transformed nodes, preserving the structure.
 merge(_other): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:117](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L117)
+Defined in: [packages/transform/src/change-steps/Step.ts:117](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L117)
 
 Try to merge this step with another one, to be applied directly
 after it. Returns the merged step when possible, null if the
@@ -236,7 +236,7 @@ The merged step, or null if the steps can't be merged.
 toJSON(): StepJSON;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:70](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/MarkSetStep.ts#L70)
+Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:70](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/MarkSetStep.ts#L70)
 
 Create a JSON-serializable representation of this step. When
 defining this for a custom subclass, make sure the result object
@@ -261,7 +261,7 @@ A JSON representation of this step.
 static fromJSON(schema, json): MarkSetStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/MarkSetStep.ts#L25)
+Defined in: [packages/transform/src/change-steps/MarkSetStep.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/MarkSetStep.ts#L25)
 
 Deserialize a step from its JSON representation. Will call
 through to the step class' own implementation of this method.
@@ -295,7 +295,7 @@ If the JSON is invalid or the step type is not registered.
 static registerStep(jsonId, stepClass): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L61)
+Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L61)
 
 To be able to serialize steps to JSON, each step needs a string
 ID to attach to its JSON representation. Use this method to

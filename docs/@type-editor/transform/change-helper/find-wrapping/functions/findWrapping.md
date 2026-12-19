@@ -18,7 +18,7 @@ function findWrapping(
 }[];
 ```
 
-Defined in: [packages/transform/src/change-helper/find-wrapping.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-helper/find-wrapping.ts#L15)
+Defined in: [packages/transform/src/change-helper/find-wrapping.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-helper/find-wrapping.ts#L15)
 
 Try to find a valid way to wrap the content in the given range in a
 node of the given type. May introduce extra nodes around and inside

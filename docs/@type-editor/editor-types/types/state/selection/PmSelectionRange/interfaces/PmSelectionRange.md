@@ -6,11 +6,11 @@
 
 # Interface: PmSelectionRange
 
-Defined in: [packages/editor-types/src/types/state/selection/PmSelectionRange.ts:3](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/selection/PmSelectionRange.ts#L3)
+Defined in: [packages/editor-types/src/types/state/selection/PmSelectionRange.ts:3](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/selection/PmSelectionRange.ts#L3)
 
 ## Properties
 
 | Property                           | Modifier   | Type          | Defined in                                                                                                                                                                                                                        |
 | ---------------------------------- | ---------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-from"></a> `$from` | `readonly` | `ResolvedPos` | [packages/editor-types/src/types/state/selection/PmSelectionRange.ts:5](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/selection/PmSelectionRange.ts#L5) |
-| <a id="property-to"></a> `$to`     | `readonly` | `ResolvedPos` | [packages/editor-types/src/types/state/selection/PmSelectionRange.ts:6](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/selection/PmSelectionRange.ts#L6) |
+| <a id="property-from"></a> `$from` | `readonly` | `ResolvedPos` | [packages/editor-types/src/types/state/selection/PmSelectionRange.ts:5](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/selection/PmSelectionRange.ts#L5) |
+| <a id="property-to"></a> `$to`     | `readonly` | `ResolvedPos` | [packages/editor-types/src/types/state/selection/PmSelectionRange.ts:6](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/selection/PmSelectionRange.ts#L6) |

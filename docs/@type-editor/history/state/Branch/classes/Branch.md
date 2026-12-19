@@ -6,7 +6,7 @@
 
 # Class: Branch
 
-Defined in: [state/Branch.ts:105](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L105)
+Defined in: [state/Branch.ts:105](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L105)
 
 Represents a branch in the history tree (either undo or redo history).
 
@@ -22,7 +22,7 @@ where each item can contain a step (an actual change) and/or a position map
 new Branch(items, eventCount): Branch;
 ```
 
-Defined in: [state/Branch.ts:123](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L123)
+Defined in: [state/Branch.ts:123](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L123)
 
 **`Internal`**
 
@@ -43,7 +43,7 @@ Creates a new branch.
 
 | Property                            | Modifier                 | Type     | Defined in                                                                                                                                         |
 | ----------------------------------- | ------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-empty"></a> `empty` | `public static readonly` | `Branch` | [state/Branch.ts:107](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L107) |
+| <a id="property-empty"></a> `empty` | `public static readonly` | `Branch` | [state/Branch.ts:107](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L107) |
 
 ## Accessors
 
@@ -55,7 +55,7 @@ Creates a new branch.
 get eventCount(): number;
 ```
 
-Defined in: [state/Branch.ts:131](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L131)
+Defined in: [state/Branch.ts:131](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L131)
 
 Gets the number of events in this branch.
 
@@ -71,7 +71,7 @@ Gets the number of events in this branch.
 addMaps(maps): Branch;
 ```
 
-Defined in: [state/Branch.ts:268](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L268)
+Defined in: [state/Branch.ts:268](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L268)
 
 Adds position maps to the branch without associated steps.
 
@@ -103,7 +103,7 @@ addTransform(
 ): Branch;
 ```
 
-Defined in: [state/Branch.ts:217](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L217)
+Defined in: [state/Branch.ts:217](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L217)
 
 Creates a new branch with the given transform added to the history.
 
@@ -133,7 +133,7 @@ A new branch with the transform added
 popEvent(state, preserveItems): HistoryEventState;
 ```
 
-Defined in: [state/Branch.ts:145](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L145)
+Defined in: [state/Branch.ts:145](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L145)
 
 Pops the latest event off the branch's history and applies it to a document transform.
 
@@ -161,7 +161,7 @@ The history event state with remaining branch, transform, and selection, or null
 rebased(rebasedTransform, rebasedCount): Branch;
 ```
 
-Defined in: [state/Branch.ts:287](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L287)
+Defined in: [state/Branch.ts:287](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L287)
 
 Adjusts the branch when remote changes are rebased in collaborative editing.
 

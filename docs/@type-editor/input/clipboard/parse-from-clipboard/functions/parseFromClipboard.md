@@ -10,7 +10,7 @@
 function parseFromClipboard(view, text, html, plainText, $context): Slice;
 ```
 
-Defined in: [clipboard/parse-from-clipboard.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/clipboard/parse-from-clipboard.ts#L29)
+Defined in: [clipboard/parse-from-clipboard.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/clipboard/parse-from-clipboard.ts#L29)
 
 Read a slice from clipboard data (text and/or html).
 Handles plaintext, html, and various ProseMirror-specific clipboard markers.

@@ -6,7 +6,7 @@
 
 # Class: InputRule
 
-Defined in: [InputRule.ts:13](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/InputRule.ts#L13)
+Defined in: [InputRule.ts:13](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/InputRule.ts#L13)
 
 Input rules are regular expressions describing a piece of text
 that, when typed, causes something to happen. This might be
@@ -25,7 +25,7 @@ new InputRule(
 ): InputRule;
 ```
 
-Defined in: [InputRule.ts:43](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/InputRule.ts#L43)
+Defined in: [InputRule.ts:43](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/InputRule.ts#L43)
 
 Create an input rule. The rule applies when the user typed
 something and the text directly in front of the cursor matches
@@ -66,7 +66,7 @@ effect, or null to indicate the input was not handled.
 get handler(): InputRuleHandler;
 ```
 
-Defined in: [InputRule.ts:61](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/InputRule.ts#L61)
+Defined in: [InputRule.ts:61](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/InputRule.ts#L61)
 
 The handler function that applies the rule's transformation.
 
@@ -84,7 +84,7 @@ The handler function that applies the rule's transformation.
 get inCode(): boolean | "only";
 ```
 
-Defined in: [InputRule.ts:75](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/InputRule.ts#L75)
+Defined in: [InputRule.ts:75](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/InputRule.ts#L75)
 
 Whether this rule applies inside code nodes.
 
@@ -102,7 +102,7 @@ Whether this rule applies inside code nodes.
 get inCodeMark(): boolean;
 ```
 
-Defined in: [InputRule.ts:82](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/InputRule.ts#L82)
+Defined in: [InputRule.ts:82](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/InputRule.ts#L82)
 
 Whether this rule applies inside code marks.
 
@@ -120,7 +120,7 @@ Whether this rule applies inside code marks.
 get match(): RegExp;
 ```
 
-Defined in: [InputRule.ts:54](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/InputRule.ts#L54)
+Defined in: [InputRule.ts:54](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/InputRule.ts#L54)
 
 The regular expression pattern for this rule.
 
@@ -138,7 +138,7 @@ The regular expression pattern for this rule.
 get undoable(): boolean;
 ```
 
-Defined in: [InputRule.ts:68](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/InputRule.ts#L68)
+Defined in: [InputRule.ts:68](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/InputRule.ts#L68)
 
 Whether this rule can be undone with the undoInputRule command.
 

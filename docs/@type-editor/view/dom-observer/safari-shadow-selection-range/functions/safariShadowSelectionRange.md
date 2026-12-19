@@ -10,7 +10,7 @@
 function safariShadowSelectionRange(view, selection): DOMSelectionRange;
 ```
 
-Defined in: [dom-observer/safari-shadow-selection-range.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/safari-shadow-selection-range.ts#L20)
+Defined in: [dom-observer/safari-shadow-selection-range.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/safari-shadow-selection-range.ts#L20)
 
 Workaround for Safari Selection/shadow DOM bug.
 Safari (at least in 2018-2022) doesn't provide regular access to the selection

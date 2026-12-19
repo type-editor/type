@@ -10,7 +10,7 @@
 function isListItemType(itemType, type): boolean;
 ```
 
-Defined in: [list-commands/is-list-item-type.ts:10](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/schema/src/list-commands/is-list-item-type.ts#L10)
+Defined in: [list-commands/is-list-item-type.ts:10](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/schema/src/list-commands/is-list-item-type.ts#L10)
 
 Checks whether a node type is one of the given list item types.
 

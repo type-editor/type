@@ -6,7 +6,7 @@
 
 # Abstract Class: AbstractViewDesc
 
-Defined in: [viewdesc/src/view-desc/AbstractViewDesc.ts:6](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/AbstractViewDesc.ts#L6)
+Defined in: [viewdesc/src/view-desc/AbstractViewDesc.ts:6](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/AbstractViewDesc.ts#L6)
 
 Abstract base class for view descriptions.
 Provides minimal interface that all view descriptions must implement.
@@ -37,7 +37,7 @@ new AbstractViewDesc(): AbstractViewDesc;
 get nodeDOM(): Node;
 ```
 
-Defined in: [viewdesc/src/view-desc/AbstractViewDesc.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/AbstractViewDesc.ts#L22)
+Defined in: [viewdesc/src/view-desc/AbstractViewDesc.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/AbstractViewDesc.ts#L22)
 
 The DOM node that directly represents this ProseMirror node.
 May differ from `dom` if outer decorations wrap it.
@@ -58,7 +58,7 @@ The node DOM element, or null if this view doesn't have a direct node representa
 get abstract side(): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/AbstractViewDesc.ts:14](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/AbstractViewDesc.ts#L14)
+Defined in: [viewdesc/src/view-desc/AbstractViewDesc.ts:14](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/AbstractViewDesc.ts#L14)
 
 Gets the side value which determines positioning behavior of the view.
 

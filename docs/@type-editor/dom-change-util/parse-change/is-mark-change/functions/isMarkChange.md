@@ -10,7 +10,7 @@
 function isMarkChange(cur, prev): MarkChangeInfo;
 ```
 
-Defined in: [parse-change/is-mark-change.ts:34](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/parse-change/is-mark-change.ts#L34)
+Defined in: [parse-change/is-mark-change.ts:34](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/parse-change/is-mark-change.ts#L34)
 
 Determines whether one fragment could be created from another by adding or removing
 a single mark type. Used to optimize mark changes.

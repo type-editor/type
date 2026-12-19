@@ -17,7 +17,7 @@ function posAtCoords(
 };
 ```
 
-Defined in: [dom-coords/pos-at-coords.ts:49](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/dom-coords/pos-at-coords.ts#L49)
+Defined in: [dom-coords/pos-at-coords.ts:49](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/dom-coords/pos-at-coords.ts#L49)
 
 Given x,y coordinates on the editor, get the corresponding position in the document.
 This function handles various browser quirks and edge cases to accurately determine
@@ -45,6 +45,6 @@ affinity (which side of a line boundary the coordinates are on), or null if outs
 
 | Name       | Type       | Defined in                                                                                                                                                                       |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `affinity` | `Affinity` | [dom-coords/pos-at-coords.ts:49](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/dom-coords/pos-at-coords.ts#L49) |
-| `inside`   | `number`   | [dom-coords/pos-at-coords.ts:49](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/dom-coords/pos-at-coords.ts#L49) |
-| `pos`      | `number`   | [dom-coords/pos-at-coords.ts:49](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/dom-coords/pos-at-coords.ts#L49) |
+| `affinity` | `Affinity` | [dom-coords/pos-at-coords.ts:49](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/dom-coords/pos-at-coords.ts#L49) |
+| `inside`   | `number`   | [dom-coords/pos-at-coords.ts:49](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/dom-coords/pos-at-coords.ts#L49) |
+| `pos`      | `number`   | [dom-coords/pos-at-coords.ts:49](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/dom-coords/pos-at-coords.ts#L49) |

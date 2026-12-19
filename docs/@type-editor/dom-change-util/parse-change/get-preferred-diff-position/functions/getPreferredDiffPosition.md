@@ -13,7 +13,7 @@ function getPreferredDiffPosition(view): {
 };
 ```
 
-Defined in: [parse-change/get-preferred-diff-position.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/parse-change/get-preferred-diff-position.ts#L29)
+Defined in: [parse-change/get-preferred-diff-position.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/parse-change/get-preferred-diff-position.ts#L29)
 
 Determines the preferred position and side for diff calculation.
 
@@ -48,8 +48,8 @@ Object containing: - preferredPos: The document position to anchor the diff from
 
 | Name            | Type                 | Defined in                                                                                                                                                                                                                  |
 | --------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `preferredPos`  | `number`             | [parse-change/get-preferred-diff-position.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/parse-change/get-preferred-diff-position.ts#L29) |
-| `preferredSide` | `"start"` \| `"end"` | [parse-change/get-preferred-diff-position.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/parse-change/get-preferred-diff-position.ts#L29) |
+| `preferredPos`  | `number`             | [parse-change/get-preferred-diff-position.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/parse-change/get-preferred-diff-position.ts#L29) |
+| `preferredSide` | `"start"` \| `"end"` | [parse-change/get-preferred-diff-position.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/parse-change/get-preferred-diff-position.ts#L29) |
 
 ## See
 

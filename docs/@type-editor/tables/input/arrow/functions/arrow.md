@@ -10,7 +10,7 @@
 function arrow(axis, dir): Command;
 ```
 
-Defined in: [tables/src/input/arrow.ts:30](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/input/arrow.ts#L30)
+Defined in: [tables/src/input/arrow.ts:30](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/input/arrow.ts#L30)
 
 Creates a command for arrow key navigation within tables.
 

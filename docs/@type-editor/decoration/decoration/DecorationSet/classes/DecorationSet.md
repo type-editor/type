@@ -6,7 +6,7 @@
 
 # Class: DecorationSet
 
-Defined in: [decoration/DecorationSet.ts:38](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L38)
+Defined in: [decoration/DecorationSet.ts:38](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L38)
 
 A collection of [decorations](#view.Decoration), organized in such
 a way that the drawing algorithm can efficiently use and compare
@@ -48,7 +48,7 @@ const found = decoSet.find(10, 20);
 new DecorationSet(local?, children?): DecorationSet;
 ```
 
-Defined in: [decoration/DecorationSet.ts:62](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L62)
+Defined in: [decoration/DecorationSet.ts:62](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L62)
 
 Creates a new decoration set.
 
@@ -71,8 +71,8 @@ Creates a new decoration set.
 
 | Property                                                                                | Modifier                    | Type                              | Default value | Description                                                                                    | Inherited from                                                                                                                                                                                                                                    | Defined in                                                                                                                                                                                        |
 | --------------------------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-empty"></a> `empty`                                                     | `public static`             | `DecorationSet`                   | `...`         | The empty set of decorations. Use this constant instead of creating new empty decoration sets. | -                                                                                                                                                                                                                                                 | [decoration/DecorationSet.ts:537](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L537)                     |
-| <a id="property-empty_decoration_widget_options"></a> `EMPTY_DECORATION_WIDGET_OPTIONS` | `protected static readonly` | `Record`&lt;`string`, `never`&gt; | `{}`          | Empty options object used as default to avoid repeated allocations                             | [`AbstractDecorationSource`](../../AbstractDecorationSource/classes/AbstractDecorationSource.md).[`EMPTY_DECORATION_WIDGET_OPTIONS`](../../AbstractDecorationSource/classes/AbstractDecorationSource.md#property-empty_decoration_widget_options) | [decoration/AbstractDecorationSource.ts:14](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/AbstractDecorationSource.ts#L14) |
+| <a id="property-empty"></a> `empty`                                                     | `public static`             | `DecorationSet`                   | `...`         | The empty set of decorations. Use this constant instead of creating new empty decoration sets. | -                                                                                                                                                                                                                                                 | [decoration/DecorationSet.ts:537](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L537)                     |
+| <a id="property-empty_decoration_widget_options"></a> `EMPTY_DECORATION_WIDGET_OPTIONS` | `protected static readonly` | `Record`&lt;`string`, `never`&gt; | `{}`          | Empty options object used as default to avoid repeated allocations                             | [`AbstractDecorationSource`](../../AbstractDecorationSource/classes/AbstractDecorationSource.md).[`EMPTY_DECORATION_WIDGET_OPTIONS`](../../AbstractDecorationSource/classes/AbstractDecorationSource.md#property-empty_decoration_widget_options) | [decoration/AbstractDecorationSource.ts:14](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/AbstractDecorationSource.ts#L14) |
 
 ## Accessors
 
@@ -84,7 +84,7 @@ Creates a new decoration set.
 get children(): readonly (number | DecorationSet)[];
 ```
 
-Defined in: [decoration/DecorationSet.ts:91](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L91)
+Defined in: [decoration/DecorationSet.ts:91](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L91)
 
 Get child decoration sets organized as [startPos, endPos, DecorationSet, ...].
 
@@ -110,7 +110,7 @@ Read-only array of child positions and decoration sets
 get local(): readonly PmDecoration[];
 ```
 
-Defined in: [decoration/DecorationSet.ts:77](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L77)
+Defined in: [decoration/DecorationSet.ts:77](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L77)
 
 Get the decorations that apply directly at this node level.
 
@@ -132,7 +132,7 @@ Read-only array of local decorations
 add(doc, decorations): DecorationSet;
 ```
 
-Defined in: [decoration/DecorationSet.ts:248](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L248)
+Defined in: [decoration/DecorationSet.ts:248](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L248)
 
 Add the given array of decorations to the ones in the set,
 producing a new set. Consumes the `decorations` array. Needs
@@ -160,7 +160,7 @@ A new decoration set with the added decorations
 eq(other): boolean;
 ```
 
-Defined in: [decoration/DecorationSet.ts:466](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L466)
+Defined in: [decoration/DecorationSet.ts:466](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L466)
 
 Check if this decoration set is equal to another decoration set.
 
@@ -192,7 +192,7 @@ find(
 ): PmDecoration[];
 ```
 
-Defined in: [decoration/DecorationSet.ts:122](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L122)
+Defined in: [decoration/DecorationSet.ts:122](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L122)
 
 Find all decorations in this set which touch the given range
 (including decorations that start or end directly at the
@@ -225,7 +225,7 @@ forChild(offset, node):
   | DecorationGroup;
 ```
 
-Defined in: [decoration/DecorationSet.ts:408](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L408)
+Defined in: [decoration/DecorationSet.ts:408](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L408)
 
 Get the decorations relevant for a child node.
 
@@ -255,7 +255,7 @@ A decoration set or group for the child node
 forEachSet(callbackFunc): void;
 ```
 
-Defined in: [decoration/DecorationSet.ts:545](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L545)
+Defined in: [decoration/DecorationSet.ts:545](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L545)
 
 Iterate over all decoration sets, calling the callback for each one.
 For a single DecorationSet, this just calls the callback once with itself.
@@ -282,7 +282,7 @@ For a single DecorationSet, this just calls the callback once with itself.
 locals(node): PmDecoration[];
 ```
 
-Defined in: [decoration/DecorationSet.ts:502](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L502)
+Defined in: [decoration/DecorationSet.ts:502](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L502)
 
 Get the local decorations for a node, with overlaps removed.
 
@@ -310,7 +310,7 @@ Array of decorations with overlaps removed
 localsInner(node): readonly PmDecoration[];
 ```
 
-Defined in: [decoration/DecorationSet.ts:513](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L513)
+Defined in: [decoration/DecorationSet.ts:513](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L513)
 
 Get the local decorations for a node, filtering out inline decorations
 if the node contains block content.
@@ -339,7 +339,7 @@ map(
 ): DecorationSet;
 ```
 
-Defined in: [decoration/DecorationSet.ts:176](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L176)
+Defined in: [decoration/DecorationSet.ts:176](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L176)
 
 Map the set of decorations in response to a change in the
 document.
@@ -378,7 +378,7 @@ mapInner(
 ): DecorationSet;
 ```
 
-Defined in: [decoration/DecorationSet.ts:200](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L200)
+Defined in: [decoration/DecorationSet.ts:200](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L200)
 
 Internal recursive method to map decorations through document changes.
 
@@ -408,7 +408,7 @@ A new mapped decoration set
 remove(decorations): DecorationSet;
 ```
 
-Defined in: [decoration/DecorationSet.ts:319](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L319)
+Defined in: [decoration/DecorationSet.ts:319](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L319)
 
 Create a new set that contains the decorations in this set, minus
 the ones in the given array.
@@ -433,7 +433,7 @@ A new decoration set without the removed decorations, or this if nothing changed
 protected removeOverlap(spans): PmDecoration[];
 ```
 
-Defined in: [decoration/AbstractDecorationSource.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/AbstractDecorationSource.ts#L25)
+Defined in: [decoration/AbstractDecorationSource.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/AbstractDecorationSource.ts#L25)
 
 Scan a sorted array of decorations for partially overlapping spans,
 and split those so that only fully overlapping spans are left (to
@@ -464,7 +464,7 @@ A new array with overlaps removed, or the original if no overlaps exist
 static create(doc, decorations): DecorationSet;
 ```
 
-Defined in: [decoration/DecorationSet.ts:105](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationSet.ts#L105)
+Defined in: [decoration/DecorationSet.ts:105](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationSet.ts#L105)
 
 Create a set of decorations, using the structure of the given
 document. This will consume (modify) the `decorations` array, so
@@ -491,7 +491,7 @@ A new decoration set organized by the document structure
 protected static sortDecorations(spans): PmDecoration[];
 ```
 
-Defined in: [decoration/AbstractDecorationSource.ts:96](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/AbstractDecorationSource.ts#L96)
+Defined in: [decoration/AbstractDecorationSource.ts:96](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/AbstractDecorationSource.ts#L96)
 
 Comparator function used to sort decorations by position.
 Decorations with lower start positions come first, and within

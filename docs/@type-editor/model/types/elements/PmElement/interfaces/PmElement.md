@@ -6,10 +6,10 @@
 
 # Interface: PmElement
 
-Defined in: [packages/model/src/types/elements/PmElement.ts:3](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/types/elements/PmElement.ts#L3)
+Defined in: [packages/model/src/types/elements/PmElement.ts:3](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/types/elements/PmElement.ts#L3)
 
 ## Properties
 
 | Property                                        | Modifier   | Type                                                                          | Defined in                                                                                                                                                                              |
 | ----------------------------------------------- | ---------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-elementtype"></a> `elementType` | `readonly` | [`ElementType`](../../../../elements/ElementType/enumerations/ElementType.md) | [packages/model/src/types/elements/PmElement.ts:5](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/types/elements/PmElement.ts#L5) |
+| <a id="property-elementtype"></a> `elementType` | `readonly` | [`ElementType`](../../../../elements/ElementType/enumerations/ElementType.md) | [packages/model/src/types/elements/PmElement.ts:5](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/types/elements/PmElement.ts#L5) |

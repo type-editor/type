@@ -10,7 +10,7 @@
 function createDOMFromPlainText(_view, text, _$context): HTMLDivElement;
 ```
 
-Defined in: [clipboard/parse/create-dom-from-plain-text.ts:21](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/clipboard/parse/create-dom-from-plain-text.ts#L21)
+Defined in: [clipboard/parse/create-dom-from-plain-text.ts:21](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/clipboard/parse/create-dom-from-plain-text.ts#L21)
 
 Create a DOM structure from plain text, splitting on line breaks
 and creating paragraph elements. Applies current marks from context.

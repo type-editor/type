@@ -10,7 +10,7 @@
 function handleSelectionOnlyChange(view, compositionID): void;
 ```
 
-Defined in: [parse-change/handle-selection-only-change.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/parse-change/handle-selection-only-change.ts#L29)
+Defined in: [parse-change/handle-selection-only-change.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/parse-change/handle-selection-only-change.ts#L29)
 
 Handles selection-only changes (when no content has changed).
 

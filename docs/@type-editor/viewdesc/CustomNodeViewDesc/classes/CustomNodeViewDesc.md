@@ -6,7 +6,7 @@
 
 # Class: CustomNodeViewDesc
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:24](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L24)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:24](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L24)
 
 A separate subclass is used for customized node views, so that the
 extra checks only have to be made for nodes that are actually
@@ -37,7 +37,7 @@ new CustomNodeViewDesc(
 ): CustomNodeViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:40](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L40)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:40](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L40)
 
 Creates a new CustomNodeViewDesc.
 
@@ -66,15 +66,15 @@ Creates a new CustomNodeViewDesc.
 
 | Property                                        | Modifier             | Type                                                                    | Default value              | Inherited from                                                                                                                                | Defined in                                                                                                                                                                         |
 | ----------------------------------------------- | -------------------- | ----------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-_children"></a> `_children`     | `protected`          | [`ViewDesc`](../../ViewDesc/classes/ViewDesc.md)[]                      | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_children`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_children)     | [viewdesc/src/view-desc/ViewDesc.ts:28](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L28)         |
-| <a id="property-_contentdom"></a> `_contentDOM` | `protected readonly` | `HTMLElement`                                                           | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_contentDOM`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_contentdom) | [viewdesc/src/view-desc/ViewDesc.ts:24](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L24)         |
-| <a id="property-_dirty"></a> `_dirty`           | `protected`          | [`ViewDirtyState`](../../ViewDirtyState/enumerations/ViewDirtyState.md) | `ViewDirtyState.NOT_DIRTY` | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_dirty`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_dirty)           | [viewdesc/src/view-desc/ViewDesc.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L25)         |
-| <a id="property-_dom"></a> `_dom`               | `protected`          | `Node`                                                                  | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_dom`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_dom)               | [viewdesc/src/view-desc/ViewDesc.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L29)         |
-| <a id="property-_innerdeco"></a> `_innerDeco`   | `protected`          | `DecorationSource`                                                      | `null`                     | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_innerDeco`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_innerdeco)   | [viewdesc/src/view-desc/NodeViewDesc.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L22) |
-| <a id="property-_node"></a> `_node`             | `protected`          | `Node_2`                                                                | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_node`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_node)             | [viewdesc/src/view-desc/ViewDesc.ts:26](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L26)         |
-| <a id="property-_nodedom"></a> `_nodeDOM`       | `protected readonly` | `Node`                                                                  | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_nodeDOM`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_nodedom)       | [viewdesc/src/view-desc/NodeViewDesc.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L20) |
-| <a id="property-_outerdeco"></a> `_outerDeco`   | `protected`          | readonly `PmDecoration`[]                                               | `null`                     | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_outerDeco`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_outerdeco)   | [viewdesc/src/view-desc/NodeViewDesc.ts:21](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L21) |
-| <a id="property-_parent"></a> `_parent`         | `protected`          | [`ViewDesc`](../../ViewDesc/classes/ViewDesc.md)                        | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_parent`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_parent)         | [viewdesc/src/view-desc/ViewDesc.ts:27](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L27)         |
+| <a id="property-_children"></a> `_children`     | `protected`          | [`ViewDesc`](../../ViewDesc/classes/ViewDesc.md)[]                      | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_children`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_children)     | [viewdesc/src/view-desc/ViewDesc.ts:28](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L28)         |
+| <a id="property-_contentdom"></a> `_contentDOM` | `protected readonly` | `HTMLElement`                                                           | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_contentDOM`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_contentdom) | [viewdesc/src/view-desc/ViewDesc.ts:24](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L24)         |
+| <a id="property-_dirty"></a> `_dirty`           | `protected`          | [`ViewDirtyState`](../../ViewDirtyState/enumerations/ViewDirtyState.md) | `ViewDirtyState.NOT_DIRTY` | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_dirty`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_dirty)           | [viewdesc/src/view-desc/ViewDesc.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L25)         |
+| <a id="property-_dom"></a> `_dom`               | `protected`          | `Node`                                                                  | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_dom`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_dom)               | [viewdesc/src/view-desc/ViewDesc.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L29)         |
+| <a id="property-_innerdeco"></a> `_innerDeco`   | `protected`          | `DecorationSource`                                                      | `null`                     | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_innerDeco`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_innerdeco)   | [viewdesc/src/view-desc/NodeViewDesc.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L22) |
+| <a id="property-_node"></a> `_node`             | `protected`          | `Node_2`                                                                | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_node`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_node)             | [viewdesc/src/view-desc/ViewDesc.ts:26](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L26)         |
+| <a id="property-_nodedom"></a> `_nodeDOM`       | `protected readonly` | `Node`                                                                  | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_nodeDOM`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_nodedom)       | [viewdesc/src/view-desc/NodeViewDesc.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L20) |
+| <a id="property-_outerdeco"></a> `_outerDeco`   | `protected`          | readonly `PmDecoration`[]                                               | `null`                     | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_outerDeco`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_outerdeco)   | [viewdesc/src/view-desc/NodeViewDesc.ts:21](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L21) |
+| <a id="property-_parent"></a> `_parent`         | `protected`          | [`ViewDesc`](../../ViewDesc/classes/ViewDesc.md)                        | `undefined`                | [`NodeViewDesc`](../../NodeViewDesc/classes/NodeViewDesc.md).[`_parent`](../../NodeViewDesc/classes/NodeViewDesc.md#property-_parent)         | [viewdesc/src/view-desc/ViewDesc.ts:27](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L27)         |
 
 ## Accessors
 
@@ -86,7 +86,7 @@ Creates a new CustomNodeViewDesc.
 get border(): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:77](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L77)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:77](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L77)
 
 For block nodes, this represents the space taken up by their
 start/end tokens.
@@ -109,7 +109,7 @@ start/end tokens.
 get children(): ViewDesc[];
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:88](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L88)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:88](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L88)
 
 The child view descriptions of this view.
 
@@ -123,7 +123,7 @@ The child view descriptions of this view.
 set children(children): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:92](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L92)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:92](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L92)
 
 ##### Parameters
 
@@ -149,7 +149,7 @@ Defined in: [viewdesc/src/view-desc/ViewDesc.ts:92](https://github.com/type-edit
 get contentDOM(): HTMLElement;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:106](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L106)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:106](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L106)
 
 The DOM node that contains child content, if any.
 
@@ -171,7 +171,7 @@ The DOM node that contains child content, if any.
 get contentLost(): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:134](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L134)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:134](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L134)
 
 Checks if the content DOM has been detached from the main DOM.
 
@@ -193,7 +193,7 @@ Checks if the content DOM has been detached from the main DOM.
 get dirty(): ViewDirtyState;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:59](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L59)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:59](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L59)
 
 The dirty state of this description. Can be NOT_DIRTY, CHILD_DIRTY, CONTENT_DIRTY, or NODE_DIRTY.
 
@@ -207,7 +207,7 @@ The dirty state of this description. Can be NOT_DIRTY, CHILD_DIRTY, CONTENT_DIRT
 set dirty(dirty): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:63](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L63)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:63](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L63)
 
 ##### Parameters
 
@@ -233,7 +233,7 @@ Defined in: [viewdesc/src/view-desc/ViewDesc.ts:63](https://github.com/type-edit
 get dom(): Node;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:99](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L99)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:99](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L99)
 
 The DOM node this description represents.
 
@@ -255,7 +255,7 @@ The DOM node this description represents.
 get domAtom(): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:81](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L81)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:81](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L81)
 
 Whether this description represents an atomic node that should be treated as a single unit.
 
@@ -277,7 +277,7 @@ Whether this description represents an atomic node that should be treated as a s
 get ignoreForCoords(): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:120](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L120)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:120](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L120)
 
 Whether this view should be ignored when determining coordinates.
 
@@ -299,7 +299,7 @@ Whether this view should be ignored when determining coordinates.
 get ignoreForSelection(): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:127](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L127)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:127](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L127)
 
 Whether this view should be ignored for selection purposes.
 
@@ -321,7 +321,7 @@ Whether this view should be ignored for selection purposes.
 get innerDeco(): DecorationSource;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:61](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L61)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:61](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L61)
 
 The decoration source for decorations inside this node.
 Provides access to decorations that should be applied to child content.
@@ -344,7 +344,7 @@ Provides access to decorations that should be applied to child content.
 get node(): Node_2;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:70](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L70)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:70](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L70)
 
 The ProseMirror node this description represents, if any.
 
@@ -366,7 +366,7 @@ The ProseMirror node this description represents, if any.
 get nodeDOM(): Node;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:69](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L69)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:69](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L69)
 
 The DOM node that directly represents this ProseMirror node.
 May differ from `dom` if outer decorations wrap it.
@@ -389,7 +389,7 @@ May differ from `dom` if outer decorations wrap it.
 get outerDeco(): readonly PmDecoration[];
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:53](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L53)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:53](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L53)
 
 The decorations that wrap this node from the outside.
 These might add attributes, classes, or wrapper elements around the node.
@@ -412,7 +412,7 @@ readonly `PmDecoration`[]
 get parent(): ViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:77](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L77)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:77](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L77)
 
 The parent view description in the tree.
 
@@ -426,7 +426,7 @@ The parent view description in the tree.
 set parent(parent): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:81](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L81)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:81](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L81)
 
 ##### Parameters
 
@@ -452,7 +452,7 @@ Defined in: [viewdesc/src/view-desc/ViewDesc.ts:81](https://github.com/type-edit
 get posAfter(): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:155](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L155)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:155](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L155)
 
 The document position just after this view.
 
@@ -474,7 +474,7 @@ The document position just after this view.
 get posAtEnd(): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:162](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L162)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:162](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L162)
 
 The document position at the end of this view's content.
 
@@ -496,7 +496,7 @@ The document position at the end of this view's content.
 get posAtStart(): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:148](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L148)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:148](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L148)
 
 The document position at the start of this view's content.
 
@@ -518,7 +518,7 @@ The document position at the start of this view's content.
 get posBefore(): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:141](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L141)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:141](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L141)
 
 The document position just before this view.
 
@@ -540,7 +540,7 @@ The document position just before this view.
 get side(): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:185](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L185)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:185](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L185)
 
 Gets the side value which determines positioning behavior of the view.
 
@@ -566,7 +566,7 @@ Gets the side value which determines positioning behavior of the view.
 get size(): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:73](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L73)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:73](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L73)
 
 The size of the content represented by this desc.
 
@@ -588,7 +588,7 @@ The size of the content represented by this desc.
 get spec(): NodeView;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:52](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L52)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:52](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L52)
 
 ##### Returns
 
@@ -602,7 +602,7 @@ Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:52](https://github.com
 descAt(pos): ViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:371](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L371)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:371](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L371)
 
 Find the desc for the node after the given pos, if any. (When a
 parent node overrode rendering, there might not be one.)
@@ -631,7 +631,7 @@ The view description at that position, or undefined
 deselectNode(): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:70](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L70)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:70](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L70)
 
 Delegates to custom deselectNode if defined, otherwise uses default behavior.
 
@@ -651,7 +651,7 @@ Delegates to custom deselectNode if defined, otherwise uses default behavior.
 destroy(): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:100](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L100)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:100](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L100)
 
 Calls custom destroy handler if defined, then performs default cleanup.
 
@@ -671,7 +671,7 @@ Calls custom destroy handler if defined, then performs default cleanup.
 domAfterPos(pos): Node;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:468](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L468)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:468](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L468)
 
 Gets the DOM node immediately after a given document position.
 
@@ -707,7 +707,7 @@ domFromPos(pos, side): {
 };
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:408](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L408)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:408](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L408)
 
 Converts a document position to a DOM position.
 
@@ -739,9 +739,9 @@ Object containing the DOM node, offset, and optionally an atom marker
 
 | Name     | Type     | Defined in                                                                                                                                                                   |
 | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `atom?`  | `number` | [viewdesc/src/view-desc/ViewDesc.ts:409](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L409) |
-| `node`   | `Node`   | [viewdesc/src/view-desc/ViewDesc.ts:409](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L409) |
-| `offset` | `number` | [viewdesc/src/view-desc/ViewDesc.ts:409](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L409) |
+| `atom?`  | `number` | [viewdesc/src/view-desc/ViewDesc.ts:409](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L409) |
+| `node`   | `Node`   | [viewdesc/src/view-desc/ViewDesc.ts:409](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L409) |
+| `offset` | `number` | [viewdesc/src/view-desc/ViewDesc.ts:409](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L409) |
 
 #### Inherited from
 
@@ -755,7 +755,7 @@ Object containing the DOM node, offset, and optionally an atom marker
 emptyChildAt(side): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:452](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L452)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:452](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L452)
 
 Checks if there's an empty child at the start or end of this view.
 
@@ -783,7 +783,7 @@ True if there's an empty child at the specified side
 getDesc(dom): ViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:333](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L333)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:333](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L333)
 
 Gets a view description from a DOM node if it's a descendant of this description.
 
@@ -811,7 +811,7 @@ The view description if it's a descendant, undefined otherwise
 getType(): ViewDescType;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:127](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L127)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:127](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L127)
 
 #### Returns
 
@@ -829,7 +829,7 @@ Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:127](https://github.co
 ignoreMutation(mutation): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:123](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L123)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:123](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L123)
 
 Delegates mutation handling to custom ignoreMutation if defined.
 
@@ -857,7 +857,7 @@ True if mutation should be ignored
 isText(_text): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:549](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L549)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:549](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L549)
 
 Checks if this view represents text with a specific content.
 
@@ -889,7 +889,7 @@ localPosFromDOM(
 ): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:316](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L316)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:316](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L316)
 
 Converts a DOM position within this view to a document position.
 
@@ -924,7 +924,7 @@ The document position corresponding to the DOM position
 markDirty(from, to): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:524](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L524)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:524](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L524)
 
 Marks a subtree that has been touched by a DOM change for redrawing.
 
@@ -957,7 +957,7 @@ the dirty range, then either:
 markParentsDirty(): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:557](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L557)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:557](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L557)
 
 Marks this description and its parents as dirty, propagating the dirty state up the tree.
 Sets the dirty level to CONTENT_DIRTY for the immediate parent and CHILD_DIRTY for ancestors.
@@ -978,7 +978,7 @@ Sets the dirty level to CONTENT_DIRTY for the immediate parent and CHILD_DIRTY f
 matchesHack(_nodeName): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:236](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L236)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:236](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L236)
 
 Checks if this description matches a hack node with a specific name.
 
@@ -1006,7 +1006,7 @@ True if this is a hack node with the given name
 matchesMark(_mark): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:214](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L214)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:214](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L214)
 
 Checks if this description matches a given mark.
 
@@ -1038,7 +1038,7 @@ matchesNode(
 ): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:434](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L434)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:434](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L434)
 
 Checks if this description matches a given node with decorations.
 
@@ -1068,7 +1068,7 @@ True if this description represents the given node with matching decorations
 matchesWidget(_widget): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:199](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L199)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:199](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L199)
 
 Checks if this description matches a given widget decoration.
 
@@ -1106,7 +1106,7 @@ parseRange(
 };
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:435](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L435)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:435](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L435)
 
 Finds a DOM range in a single parent for a given changed range.
 
@@ -1138,11 +1138,11 @@ Object containing the DOM node and offsets for the range
 
 | Name         | Type     | Defined in                                                                                                                                                                   |
 | ------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `from`       | `number` | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
-| `fromOffset` | `number` | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
-| `node`       | `Node`   | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
-| `to`         | `number` | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
-| `toOffset`   | `number` | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
+| `from`       | `number` | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
+| `fromOffset` | `number` | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
+| `node`       | `Node`   | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
+| `to`         | `number` | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
+| `toOffset`   | `number` | [viewdesc/src/view-desc/ViewDesc.ts:437](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L437) |
 
 #### Inherited from
 
@@ -1156,7 +1156,7 @@ Object containing the DOM node and offsets for the range
 parseRule(): Omit<TagParseRule, "tag">;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:396](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L396)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:396](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L396)
 
 When parsing in-editor content (in domchange.js), we allow
 descriptions to determine the parse rules that should be used to
@@ -1178,7 +1178,7 @@ parse them.
 posBeforeChild(child): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:293](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L293)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:293](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L293)
 
 Calculates the document position just before a given child view.
 
@@ -1210,7 +1210,7 @@ posFromDOM(
 ): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:354](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L354)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:354](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L354)
 
 Converts a DOM position to a document position.
 
@@ -1240,7 +1240,7 @@ The document position, or -1 if not found
 selectNode(): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:59](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L59)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:59](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L59)
 
 Delegates to custom selectNode if defined, otherwise uses default behavior.
 
@@ -1260,7 +1260,7 @@ Delegates to custom selectNode if defined, otherwise uses default behavior.
 protected setDomNode(dom): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDesc.ts:575](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewDesc.ts#L575)
+Defined in: [viewdesc/src/view-desc/ViewDesc.ts:575](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewDesc.ts#L575)
 
 Sets the DOM node for this description and establishes the bidirectional link.
 
@@ -1291,7 +1291,7 @@ setSelection(
 ): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:86](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L86)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:86](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L86)
 
 Delegates to custom setSelection if defined, otherwise uses default behavior.
 
@@ -1320,7 +1320,7 @@ Delegates to custom setSelection if defined, otherwise uses default behavior.
 stopEvent(event): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:113](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L113)
+Defined in: [viewdesc/src/view-desc/CustomNodeViewDesc.ts:113](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/CustomNodeViewDesc.ts#L113)
 
 Delegates event handling to custom stopEvent if defined.
 
@@ -1352,7 +1352,7 @@ updateInner(
 ): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:450](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L450)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:450](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L450)
 
 Updates the internal state of this node view with new node and decorations.
 
@@ -1380,7 +1380,7 @@ Updates the internal state of this node view with new node and decorations.
 updateOuterDeco(outerDeco): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:463](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L463)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:463](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L463)
 
 Updates the outer decorations on this node, patching the DOM as needed.
 
@@ -1410,7 +1410,7 @@ static applyOuterDeco(
 ): Node;
 ```
 
-Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:93](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L93)
+Defined in: [viewdesc/src/view-desc/NodeViewDesc.ts:93](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/NodeViewDesc.ts#L93)
 
 Apply outer decorations to a DOM node.
 

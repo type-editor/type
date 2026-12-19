@@ -6,7 +6,7 @@
 
 # Class: CellSelection
 
-Defined in: [tables/src/cellselection/CellSelection.ts:33](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L33)
+Defined in: [tables/src/cellselection/CellSelection.ts:33](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L33)
 
 A Selection subclass that represents a cell selection spanning part of a table.
 With the plugin enabled, these will be created when the user selects across cells,
@@ -45,7 +45,7 @@ const colSel = CellSelection.colSelection($anchorCell, $headCell);
 new CellSelection($anchorCell, $headCell?): CellSelection;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:52](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L52)
+Defined in: [tables/src/cellselection/CellSelection.ts:52](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L52)
 
 Creates a table cell selection identified by its anchor and head cells.
 The positions given to this constructor should point _before_ two
@@ -113,7 +113,7 @@ Defined in: state/dist/index.d.ts:177
 get $anchorCell(): ResolvedPos;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:65](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L65)
+Defined in: [tables/src/cellselection/CellSelection.ts:65](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L65)
 
 The resolved position of the anchor cell (the fixed endpoint of the selection).
 
@@ -205,7 +205,7 @@ Defined in: state/dist/index.d.ts:178
 get $headCell(): ResolvedPos;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:73](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L73)
+Defined in: [tables/src/cellselection/CellSelection.ts:73](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L73)
 
 The resolved position of the head cell (the moving endpoint of the selection).
 
@@ -481,7 +481,7 @@ Defined in: state/dist/index.d.ts:187
 content(): Slice;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:356](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L356)
+Defined in: [tables/src/cellselection/CellSelection.ts:356](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L356)
 
 Returns a rectangular slice of table rows containing the selected cells.
 
@@ -515,7 +515,7 @@ If a cell cannot be found at an expected position.
 eq(other): boolean;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:522](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L522)
+Defined in: [tables/src/cellselection/CellSelection.ts:522](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L522)
 
 Compares this selection with another for equality.
 
@@ -549,7 +549,7 @@ Two CellSelections are equal if they have the same anchor and head positions.
 forEachCell(callbackFunc): void;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:439](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L439)
+Defined in: [tables/src/cellselection/CellSelection.ts:439](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L439)
 
 Iterates over all cells in the selection, calling the provided callback
 for each cell with the cell node and its absolute document position.
@@ -580,7 +580,7 @@ selection.forEachCell((cell, pos) => {
 getBookmark(): CellBookmark;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:548](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L548)
+Defined in: [tables/src/cellselection/CellSelection.ts:548](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L548)
 
 Returns a bookmark that can be used to recreate this selection after document changes.
 
@@ -628,7 +628,7 @@ Defined in: state/dist/index.d.ts:201
 isColSelection(): boolean;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:467](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L467)
+Defined in: [tables/src/cellselection/CellSelection.ts:467](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L467)
 
 Checks whether this selection spans entire columns (from top to bottom of the table).
 
@@ -671,7 +671,7 @@ Defined in: state/dist/index.d.ts:200
 isRowSelection(): boolean;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:492](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L492)
+Defined in: [tables/src/cellselection/CellSelection.ts:492](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L492)
 
 Checks whether this selection spans entire rows (from left to right of the table).
 
@@ -714,7 +714,7 @@ Defined in: state/dist/index.d.ts:199
 map(doc, mapping): CellSelection | Selection_2;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:324](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L324)
+Defined in: [tables/src/cellselection/CellSelection.ts:324](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L324)
 
 Maps this selection through a document change.
 
@@ -752,7 +752,7 @@ A new CellSelection if cells are still valid, or a TextSelection fallback.
 replace(transaction, content?): void;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:384](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L384)
+Defined in: [tables/src/cellselection/CellSelection.ts:384](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L384)
 
 Replaces the content of all selected cells with the given content.
 
@@ -787,7 +787,7 @@ to a valid position.
 replaceWith(tr, node): void;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:421](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L421)
+Defined in: [tables/src/cellselection/CellSelection.ts:421](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L421)
 
 Replaces the content of all selected cells with the given node.
 
@@ -818,7 +818,7 @@ Replaces the content of all selected cells with the given node.
 toJSON(): CellSelectionJSON;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:535](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L535)
+Defined in: [tables/src/cellselection/CellSelection.ts:535](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L535)
 
 Converts this selection to a JSON-serializable object.
 
@@ -922,7 +922,7 @@ Defined in: state/dist/index.d.ts:194
 static colSelection($anchorCell, $headCell?): CellSelection;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:93](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L93)
+Defined in: [tables/src/cellselection/CellSelection.ts:93](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L93)
 
 Creates the smallest column selection that covers the given anchor and head cells.
 
@@ -961,7 +961,7 @@ static create(
 ): CellSelection;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:178](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L178)
+Defined in: [tables/src/cellselection/CellSelection.ts:178](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L178)
 
 Factory method to create a CellSelection from anchor and head cell positions.
 
@@ -1017,7 +1017,7 @@ Defined in: state/dist/index.d.ts:191
 static fromJSON(doc, json): CellSelection;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:166](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L166)
+Defined in: [tables/src/cellselection/CellSelection.ts:166](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L166)
 
 Creates a CellSelection from a JSON representation.
 
@@ -1217,7 +1217,7 @@ Defined in: state/dist/index.d.ts:163
 static rowSelection($anchorCell, $headCell?): CellSelection;
 ```
 
-Defined in: [tables/src/cellselection/CellSelection.ts:134](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellSelection.ts#L134)
+Defined in: [tables/src/cellselection/CellSelection.ts:134](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellSelection.ts#L134)
 
 Creates the smallest row selection that covers the given anchor and head cells.
 

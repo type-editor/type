@@ -6,7 +6,7 @@
 
 # Class: TextNode
 
-Defined in: [packages/model/src/elements/TextNode.ts:18](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L18)
+Defined in: [packages/model/src/elements/TextNode.ts:18](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L18)
 
 A text node represents a piece of text in the document. Text nodes
 are leaf nodes that contain only text content and cannot have children.
@@ -33,7 +33,7 @@ new TextNode(
 ): TextNode;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:30](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L30)
+Defined in: [packages/model/src/elements/TextNode.ts:30](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L30)
 
 Create a text node. For most use cases, you should use
 Schema's text() method instead of calling this directly.
@@ -63,12 +63,12 @@ If the content is empty (empty text nodes are not allowed).
 
 | Property                                  | Modifier             | Type                                                         | Default value | Description                                            | Inherited from                                                                                  | Defined in                                                                                                                                                          |
 | ----------------------------------------- | -------------------- | ------------------------------------------------------------ | ------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-_attrs"></a> `_attrs`     | `protected readonly` | [`Attrs`](../../../types/schema/Attrs/type-aliases/Attrs.md) | `undefined`   | -                                                      | [`Node`](../../Node/classes/Node.md).[`_attrs`](../../Node/classes/Node.md#property-_attrs)     | [packages/model/src/elements/Node.ts:39](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L39) |
-| <a id="property-_content"></a> `_content` | `protected readonly` | [`Fragment`](../../Fragment/classes/Fragment.md)             | `undefined`   | A container holding the node's children.               | [`Node`](../../Node/classes/Node.md).[`_content`](../../Node/classes/Node.md#property-_content) | [packages/model/src/elements/Node.ts:38](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L38) |
-| <a id="property-_marks"></a> `_marks`     | `protected readonly` | readonly [`Mark`](../../Mark/classes/Mark.md)[]              | `undefined`   | -                                                      | [`Node`](../../Node/classes/Node.md).[`_marks`](../../Node/classes/Node.md#property-_marks)     | [packages/model/src/elements/Node.ts:40](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L40) |
-| <a id="property-_tag"></a> `_tag`         | `protected`          | `Record`&lt;`string`, `number`&gt;                           | `{}`          | -                                                      | [`Node`](../../Node/classes/Node.md).[`_tag`](../../Node/classes/Node.md#property-_tag)         | [packages/model/src/elements/Node.ts:42](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L42) |
-| <a id="property-_text"></a> `_text`       | `protected readonly` | `string`                                                     | `undefined`   | For text nodes, this contains the node's text content. | [`Node`](../../Node/classes/Node.md).[`_text`](../../Node/classes/Node.md#property-_text)       | [packages/model/src/elements/Node.ts:46](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L46) |
-| <a id="property-nodetype"></a> `nodeType` | `protected readonly` | [`NodeType`](../../../schema/NodeType/classes/NodeType.md)   | `undefined`   | -                                                      | [`Node`](../../Node/classes/Node.md).[`nodeType`](../../Node/classes/Node.md#property-nodetype) | [packages/model/src/elements/Node.ts:41](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L41) |
+| <a id="property-_attrs"></a> `_attrs`     | `protected readonly` | [`Attrs`](../../../types/schema/Attrs/type-aliases/Attrs.md) | `undefined`   | -                                                      | [`Node`](../../Node/classes/Node.md).[`_attrs`](../../Node/classes/Node.md#property-_attrs)     | [packages/model/src/elements/Node.ts:39](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L39) |
+| <a id="property-_content"></a> `_content` | `protected readonly` | [`Fragment`](../../Fragment/classes/Fragment.md)             | `undefined`   | A container holding the node's children.               | [`Node`](../../Node/classes/Node.md).[`_content`](../../Node/classes/Node.md#property-_content) | [packages/model/src/elements/Node.ts:38](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L38) |
+| <a id="property-_marks"></a> `_marks`     | `protected readonly` | readonly [`Mark`](../../Mark/classes/Mark.md)[]              | `undefined`   | -                                                      | [`Node`](../../Node/classes/Node.md).[`_marks`](../../Node/classes/Node.md#property-_marks)     | [packages/model/src/elements/Node.ts:40](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L40) |
+| <a id="property-_tag"></a> `_tag`         | `protected`          | `Record`&lt;`string`, `number`&gt;                           | `{}`          | -                                                      | [`Node`](../../Node/classes/Node.md).[`_tag`](../../Node/classes/Node.md#property-_tag)         | [packages/model/src/elements/Node.ts:42](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L42) |
+| <a id="property-_text"></a> `_text`       | `protected readonly` | `string`                                                     | `undefined`   | For text nodes, this contains the node's text content. | [`Node`](../../Node/classes/Node.md).[`_text`](../../Node/classes/Node.md#property-_text)       | [packages/model/src/elements/Node.ts:46](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L46) |
+| <a id="property-nodetype"></a> `nodeType` | `protected readonly` | [`NodeType`](../../../schema/NodeType/classes/NodeType.md)   | `undefined`   | -                                                      | [`Node`](../../Node/classes/Node.md).[`nodeType`](../../Node/classes/Node.md#property-nodetype) | [packages/model/src/elements/Node.ts:41](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L41) |
 
 ## Accessors
 
@@ -80,7 +80,7 @@ If the content is empty (empty text nodes are not allowed).
 get attrs(): Attrs;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:115](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L115)
+Defined in: [packages/model/src/elements/Node.ts:115](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L115)
 
 An object mapping attribute names to values.
 
@@ -102,7 +102,7 @@ An object mapping attribute names to values.
 get childCount(): number;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:147](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L147)
+Defined in: [packages/model/src/elements/Node.ts:147](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L147)
 
 The number of children that the node has.
 
@@ -124,7 +124,7 @@ The number of children that the node has.
 get children(): readonly Node[];
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:129](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L129)
+Defined in: [packages/model/src/elements/Node.ts:129](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L129)
 
 The array of this node's child nodes.
 
@@ -146,7 +146,7 @@ readonly [`Node`](../../Node/classes/Node.md)[]
 get content(): Fragment;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:94](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L94)
+Defined in: [packages/model/src/elements/Node.ts:94](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L94)
 
 A fragment containing the node's children.
 
@@ -168,7 +168,7 @@ A fragment containing the node's children.
 get elementType(): ElementType;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:42](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L42)
+Defined in: [packages/model/src/elements/TextNode.ts:42](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L42)
 
 ##### Returns
 
@@ -192,7 +192,7 @@ Defined in: [packages/model/src/elements/TextNode.ts:42](https://github.com/type
 get firstChild(): Node;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:165](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L165)
+Defined in: [packages/model/src/elements/Node.ts:165](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L165)
 
 Returns this node's first child, or `null` if there are no
 children.
@@ -215,7 +215,7 @@ children.
 get inlineContent(): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:195](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L195)
+Defined in: [packages/model/src/elements/Node.ts:195](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L195)
 
 True when this node allows inline content.
 
@@ -237,7 +237,7 @@ True when this node allows inline content.
 get isAtom(): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:228](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L228)
+Defined in: [packages/model/src/elements/Node.ts:228](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L228)
 
 True when this is an atom, i.e. when it does not have directly
 editable content. This is usually the same as `isLeaf`, but can
@@ -263,7 +263,7 @@ an uneditable [node view](#view.NodeView)).
 get isBlock(): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:180](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L180)
+Defined in: [packages/model/src/elements/Node.ts:180](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L180)
 
 True when this is a block (non-inline node)
 
@@ -285,7 +285,7 @@ True when this is a block (non-inline node)
 get isInline(): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:203](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L203)
+Defined in: [packages/model/src/elements/Node.ts:203](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L203)
 
 True when this is an inline node (a text node or a node that can
 appear among text).
@@ -308,7 +308,7 @@ appear among text).
 get isLeaf(): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:217](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L217)
+Defined in: [packages/model/src/elements/Node.ts:217](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L217)
 
 True when this is a leaf node.
 
@@ -330,7 +330,7 @@ True when this is a leaf node.
 get isText(): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:210](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L210)
+Defined in: [packages/model/src/elements/Node.ts:210](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L210)
 
 True when this is a text node.
 
@@ -352,7 +352,7 @@ True when this is a text node.
 get isTextblock(): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:188](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L188)
+Defined in: [packages/model/src/elements/Node.ts:188](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L188)
 
 True when this is a textblock node, a block node with inline
 content.
@@ -375,7 +375,7 @@ content.
 get lastChild(): Node;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:173](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L173)
+Defined in: [packages/model/src/elements/Node.ts:173](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L173)
 
 Returns this node's last child, or `null` if there are no
 children.
@@ -398,7 +398,7 @@ children.
 get marks(): readonly Mark[];
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:122](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L122)
+Defined in: [packages/model/src/elements/Node.ts:122](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L122)
 
 The marks applied to this node.
 
@@ -420,7 +420,7 @@ readonly [`Mark`](../../Mark/classes/Mark.md)[]
 get nodeSize(): number;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:59](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L59)
+Defined in: [packages/model/src/elements/TextNode.ts:59](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L59)
 
 The size of this text node, which equals the length of its text content.
 
@@ -442,7 +442,7 @@ The size of this text node, which equals the length of its text content.
 get tag(): Record<string, number>;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:79](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L79)
+Defined in: [packages/model/src/elements/Node.ts:79](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L79)
 
 ##### Returns
 
@@ -454,7 +454,7 @@ Defined in: [packages/model/src/elements/Node.ts:79](https://github.com/type-edi
 set tag(tag): void;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:83](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L83)
+Defined in: [packages/model/src/elements/Node.ts:83](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L83)
 
 ##### Parameters
 
@@ -480,7 +480,7 @@ Defined in: [packages/model/src/elements/Node.ts:83](https://github.com/type-edi
 get text(): string;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:101](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L101)
+Defined in: [packages/model/src/elements/Node.ts:101](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L101)
 
 For text nodes, this contains the node's text content. For other nodes, returns null.
 
@@ -502,7 +502,7 @@ For text nodes, this contains the node's text content. For other nodes, returns 
 get textContent(): string;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:52](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L52)
+Defined in: [packages/model/src/elements/TextNode.ts:52](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L52)
 
 The text content of this text node. For text nodes, this returns
 the actual text string contained in the node.
@@ -527,7 +527,7 @@ The text content as a string.
 get type(): NodeType;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:108](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L108)
+Defined in: [packages/model/src/elements/Node.ts:108](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L108)
 
 The type of node that this is.
 
@@ -547,7 +547,7 @@ The type of node that this is.
 canAppend(other): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:746](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L746)
+Defined in: [packages/model/src/elements/Node.ts:746](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L746)
 
 Test whether the given node's content could be appended to this
 node. If that node is empty, this will only return true if there
@@ -584,7 +584,7 @@ canReplace(
 ): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:695](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L695)
+Defined in: [packages/model/src/elements/Node.ts:695](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L695)
 
 Test whether replacing the range between `from` and `to` (by
 child index) with the given replacement fragment (which defaults
@@ -625,7 +625,7 @@ canReplaceWith(
 ): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:724](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L724)
+Defined in: [packages/model/src/elements/Node.ts:724](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L724)
 
 Test whether replacing the range `from` to `to` (by index) with
 a node of the given type would leave the node's content valid.
@@ -657,7 +657,7 @@ a node of the given type would leave the node's content valid.
 check(): void;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:760](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L760)
+Defined in: [packages/model/src/elements/Node.ts:760](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L760)
 
 Check whether this node and its descendants conform to the
 schema, and raise an exception when they do not.
@@ -682,7 +682,7 @@ If the node or its descendants don't conform to the schema.
 child(index): Node;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:303](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L303)
+Defined in: [packages/model/src/elements/Node.ts:303](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L303)
 
 Get the child node at the given index. Raises an error when the
 index is out of range.
@@ -719,7 +719,7 @@ childAfter(pos): {
 };
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:580](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L580)
+Defined in: [packages/model/src/elements/Node.ts:580](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L580)
 
 Find the (direct) child node after the given offset, if any,
 and return it along with its index and offset relative to this
@@ -745,9 +745,9 @@ An object containing the node, its index, and its offset.
 
 | Name     | Type                                 | Defined in                                                                                                                                                            |
 | -------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index`  | `number`                             | [packages/model/src/elements/Node.ts:580](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L580) |
-| `node`   | [`Node`](../../Node/classes/Node.md) | [packages/model/src/elements/Node.ts:580](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L580) |
-| `offset` | `number`                             | [packages/model/src/elements/Node.ts:580](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L580) |
+| `index`  | `number`                             | [packages/model/src/elements/Node.ts:580](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L580) |
+| `node`   | [`Node`](../../Node/classes/Node.md) | [packages/model/src/elements/Node.ts:580](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L580) |
+| `offset` | `number`                             | [packages/model/src/elements/Node.ts:580](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L580) |
 
 #### Inherited from
 
@@ -765,7 +765,7 @@ childBefore(pos): {
 };
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:593](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L593)
+Defined in: [packages/model/src/elements/Node.ts:593](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L593)
 
 Find the (direct) child node before the given offset, if any,
 and return it along with its index and offset relative to this
@@ -791,9 +791,9 @@ An object containing the node, its index, and its offset.
 
 | Name     | Type                                 | Defined in                                                                                                                                                            |
 | -------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index`  | `number`                             | [packages/model/src/elements/Node.ts:593](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L593) |
-| `node`   | [`Node`](../../Node/classes/Node.md) | [packages/model/src/elements/Node.ts:593](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L593) |
-| `offset` | `number`                             | [packages/model/src/elements/Node.ts:593](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L593) |
+| `index`  | `number`                             | [packages/model/src/elements/Node.ts:593](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L593) |
+| `node`   | [`Node`](../../Node/classes/Node.md) | [packages/model/src/elements/Node.ts:593](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L593) |
+| `offset` | `number`                             | [packages/model/src/elements/Node.ts:593](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L593) |
 
 #### Inherited from
 
@@ -807,7 +807,7 @@ An object containing the node, its index, and its offset.
 contentMatchAt(index): ContentMatch;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:673](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L673)
+Defined in: [packages/model/src/elements/Node.ts:673](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L673)
 
 Get the content match in this node at the given index.
 
@@ -839,7 +839,7 @@ If the node has invalid content.
 copy(content?): Node;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:470](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L470)
+Defined in: [packages/model/src/elements/Node.ts:470](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L470)
 
 Create a new node with the same markup as this node, containing
 the given content (or empty, if no content is given).
@@ -868,7 +868,7 @@ A new node with the same markup but different content, or this node if content i
 cut(from?, to?): TextNode;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:145](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L145)
+Defined in: [packages/model/src/elements/TextNode.ts:145](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L145)
 
 Create a copy of this text node containing only the text between
 the given positions.
@@ -898,7 +898,7 @@ A new text node with the specified text range, or this node if the range is unch
 descendants(callbackFunc): void;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:365](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L365)
+Defined in: [packages/model/src/elements/Node.ts:365](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L365)
 
 Call the given callback for every descendant node. Doesn't
 descend into a node when the callback returns `false`.
@@ -925,7 +925,7 @@ descend into a node when the callback returns `false`.
 eq(other): boolean;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:162](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L162)
+Defined in: [packages/model/src/elements/TextNode.ts:162](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L162)
 
 Test whether this text node is equal to another node.
 
@@ -953,7 +953,7 @@ Test whether this text node is equal to another node.
 forEach(callbackFunc): void;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:324](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L324)
+Defined in: [packages/model/src/elements/Node.ts:324](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L324)
 
 Call `f` for every child node, passing the node, it's offset
 into this parent node, and its index.
@@ -984,7 +984,7 @@ hasMarkup(
 ): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:423](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L423)
+Defined in: [packages/model/src/elements/Node.ts:423](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L423)
 
 Check whether this node's markup correspond to the given type,
 attributes, and marks.
@@ -1015,7 +1015,7 @@ attributes, and marks.
 mark(marks): TextNode;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:120](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L120)
+Defined in: [packages/model/src/elements/TextNode.ts:120](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L120)
 
 Create a copy of this text node with the given marks applied.
 
@@ -1043,7 +1043,7 @@ A new text node with the specified marks, or this node if marks are unchanged.
 maybeChild(index): Node;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:313](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L313)
+Defined in: [packages/model/src/elements/Node.ts:313](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L313)
 
 Get the child node at the given index, if it exists.
 
@@ -1071,7 +1071,7 @@ The child node at the specified index, or null if the index is out of range.
 nodeAt(pos?): Node;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:552](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L552)
+Defined in: [packages/model/src/elements/Node.ts:552](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L552)
 
 Find the node directly after the given position.
 
@@ -1104,7 +1104,7 @@ nodesBetween(
 ): void;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:347](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L347)
+Defined in: [packages/model/src/elements/Node.ts:347](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L347)
 
 Invoke a callback for all descendant nodes recursively overlapping
 the given two positions that are relative to start of this
@@ -1145,7 +1145,7 @@ rangeHasMark(
 ): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:637](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L637)
+Defined in: [packages/model/src/elements/Node.ts:637](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L637)
 
 Test whether a given mark or mark type occurs in this document
 between the two given positions.
@@ -1180,7 +1180,7 @@ replace(
 ): Node;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:542](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L542)
+Defined in: [packages/model/src/elements/Node.ts:542](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L542)
 
 Replace the part of the document between the given positions with
 the given slice. The slice must 'fit', meaning its open sides
@@ -1219,7 +1219,7 @@ If the slice doesn't fit in the specified location.
 resolve(pos): ResolvedPos;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:614](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L614)
+Defined in: [packages/model/src/elements/Node.ts:614](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L614)
 
 Resolve the given position in the document, returning an
 [object](#model.ResolvedPos) with information about its context.
@@ -1248,7 +1248,7 @@ A ResolvedPos object with information about the position's context.
 resolveNoCache(pos): ResolvedPos;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:624](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L624)
+Defined in: [packages/model/src/elements/Node.ts:624](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L624)
 
 Resolve the given position without using the cache.
 
@@ -1276,7 +1276,7 @@ A ResolvedPos object with information about the position's context.
 sameMarkup(other): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:410](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L410)
+Defined in: [packages/model/src/elements/Node.ts:410](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L410)
 
 Compare the markup (type, attributes, and marks) of this node to
 those of another. Returns `true` if both have the same markup.
@@ -1309,7 +1309,7 @@ slice(
 ): Slice;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:513](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L513)
+Defined in: [packages/model/src/elements/Node.ts:513](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L513)
 
 Cut out the part of the document between the given positions, and
 return it as a `Slice` object.
@@ -1340,7 +1340,7 @@ A Slice object representing the content between the positions.
 textBetween(from, to): string;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:110](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L110)
+Defined in: [packages/model/src/elements/TextNode.ts:110](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L110)
 
 Get the text content between the given positions within this text node.
 
@@ -1369,7 +1369,7 @@ The text content between the positions.
 toJSON(): TextNodeJSON;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:171](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L171)
+Defined in: [packages/model/src/elements/TextNode.ts:171](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L171)
 
 Return a JSON-serializable representation of this text node.
 
@@ -1391,7 +1391,7 @@ A JSON representation of this text node.
 toString(): string;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:96](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L96)
+Defined in: [packages/model/src/elements/TextNode.ts:96](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L96)
 
 Return a string representation of this text node for debugging purposes.
 
@@ -1413,7 +1413,7 @@ A debug string representation of this node.
 withText(text): TextNode;
 ```
 
-Defined in: [packages/model/src/elements/TextNode.ts:130](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/TextNode.ts#L130)
+Defined in: [packages/model/src/elements/TextNode.ts:130](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/TextNode.ts#L130)
 
 Create a copy of this text node with different text content.
 
@@ -1437,7 +1437,7 @@ A new text node with the specified text, or this node if text is unchanged.
 protected wrapMarks(marks, content): string;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:819](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L819)
+Defined in: [packages/model/src/elements/Node.ts:819](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L819)
 
 #### Parameters
 
@@ -1462,7 +1462,7 @@ Defined in: [packages/model/src/elements/Node.ts:819](https://github.com/type-ed
 static fromJSON(schema, json): Node;
 ```
 
-Defined in: [packages/model/src/elements/Node.ts:257](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Node.ts#L257)
+Defined in: [packages/model/src/elements/Node.ts:257](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Node.ts#L257)
 
 Deserialize a node from its JSON representation.
 

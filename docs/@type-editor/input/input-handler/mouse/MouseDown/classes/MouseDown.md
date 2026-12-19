@@ -6,7 +6,7 @@
 
 # Class: MouseDown
 
-Defined in: [input-handler/mouse/MouseDown.ts:40](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/mouse/MouseDown.ts#L40)
+Defined in: [input-handler/mouse/MouseDown.ts:40](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/mouse/MouseDown.ts#L40)
 
 Manages a mouse press in the editor. Creates the editor selection for the
 pressed position (and for the positions the mouse is dragged over), unless
@@ -29,7 +29,7 @@ new MouseDown(
 ): MouseDown;
 ```
 
-Defined in: [input-handler/mouse/MouseDown.ts:75](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/mouse/MouseDown.ts#L75)
+Defined in: [input-handler/mouse/MouseDown.ts:75](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/mouse/MouseDown.ts#L75)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ Defined in: [input-handler/mouse/MouseDown.ts:75](https://github.com/type-editor
 get mightDrag(): boolean | DragInfo;
 ```
 
-Defined in: [input-handler/mouse/MouseDown.ts:113](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/mouse/MouseDown.ts#L113)
+Defined in: [input-handler/mouse/MouseDown.ts:113](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/mouse/MouseDown.ts#L113)
 
 Information about a potential drag operation
 
@@ -74,7 +74,7 @@ Information about a potential drag operation
 done(): void;
 ```
 
-Defined in: [input-handler/mouse/MouseDown.ts:121](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/mouse/MouseDown.ts#L121)
+Defined in: [input-handler/mouse/MouseDown.ts:121](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/mouse/MouseDown.ts#L121)
 
 Cleans up the mouse down state, removing event listeners and
 restoring DOM attributes that were modified for dragging.

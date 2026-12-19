@@ -10,7 +10,7 @@
 function replaceCommand(wrap, moveForward): Command;
 ```
 
-Defined in: [commands/util/replace-command.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/search/src/commands/util/replace-command.ts#L19)
+Defined in: [commands/util/replace-command.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/search/src/commands/util/replace-command.ts#L19)
 
 Factory function that creates a command for replacing search matches.
 

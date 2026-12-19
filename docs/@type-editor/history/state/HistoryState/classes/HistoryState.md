@@ -6,7 +6,7 @@
 
 # Class: HistoryState
 
-Defined in: [state/HistoryState.ts:28](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L28)
+Defined in: [state/HistoryState.ts:28](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L28)
 
 Represents the complete undo/redo history state for an editor.
 
@@ -29,7 +29,7 @@ new HistoryState(
 ): HistoryState;
 ```
 
-Defined in: [state/HistoryState.ts:46](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L46)
+Defined in: [state/HistoryState.ts:46](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L46)
 
 Creates a new history state.
 
@@ -58,7 +58,7 @@ Creates a new history state.
 get done(): Branch;
 ```
 
-Defined in: [state/HistoryState.ts:72](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L72)
+Defined in: [state/HistoryState.ts:72](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L72)
 
 Gets the undo history branch.
 
@@ -72,7 +72,7 @@ Gets the undo history branch.
 set done(branch): void;
 ```
 
-Defined in: [state/HistoryState.ts:79](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L79)
+Defined in: [state/HistoryState.ts:79](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L79)
 
 Sets the undo history branch.
 
@@ -96,7 +96,7 @@ Sets the undo history branch.
 get prevComposition(): number;
 ```
 
-Defined in: [state/HistoryState.ts:107](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L107)
+Defined in: [state/HistoryState.ts:107](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L107)
 
 Gets the composition ID of the previous transaction.
 
@@ -114,7 +114,7 @@ Gets the composition ID of the previous transaction.
 get prevRanges(): readonly number[];
 ```
 
-Defined in: [state/HistoryState.ts:93](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L93)
+Defined in: [state/HistoryState.ts:93](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L93)
 
 Gets the position ranges from the previous transaction.
 
@@ -132,7 +132,7 @@ readonly `number`[]
 get prevTime(): number;
 ```
 
-Defined in: [state/HistoryState.ts:100](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L100)
+Defined in: [state/HistoryState.ts:100](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L100)
 
 Gets the timestamp of the previous transaction.
 
@@ -150,7 +150,7 @@ Gets the timestamp of the previous transaction.
 get selectionMoved(): boolean;
 ```
 
-Defined in: [state/HistoryState.ts:65](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L65)
+Defined in: [state/HistoryState.ts:65](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L65)
 
 Whether the selection was explicitly moved since the last change.
 When it wasn't, undo/redo derive the selection bookmark for the
@@ -170,7 +170,7 @@ opposite branch from the changes instead of the current selection.
 get undone(): Branch;
 ```
 
-Defined in: [state/HistoryState.ts:86](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L86)
+Defined in: [state/HistoryState.ts:86](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L86)
 
 Gets the redo history branch.
 
@@ -190,7 +190,7 @@ static createClosed(
 ): HistoryState;
 ```
 
-Defined in: [state/HistoryState.ts:129](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L129)
+Defined in: [state/HistoryState.ts:129](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L129)
 
 Creates a closed history state, which prevents grouping with previous changes.
 This is used when the history should start a new group for the next transaction.
@@ -217,7 +217,7 @@ A new HistoryState with reset metadata to prevent grouping
 static createEmpty(): HistoryState;
 ```
 
-Defined in: [state/HistoryState.ts:116](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/HistoryState.ts#L116)
+Defined in: [state/HistoryState.ts:116](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/HistoryState.ts#L116)
 
 Creates an empty history state with no undo or redo history.
 

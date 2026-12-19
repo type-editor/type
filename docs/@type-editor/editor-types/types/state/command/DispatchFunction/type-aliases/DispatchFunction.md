@@ -10,7 +10,7 @@
 type DispatchFunction = (transaction) => void;
 ```
 
-Defined in: [packages/editor-types/src/types/state/command/DispatchFunction.ts:3](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/command/DispatchFunction.ts#L3)
+Defined in: [packages/editor-types/src/types/state/command/DispatchFunction.ts:3](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/command/DispatchFunction.ts#L3)
 
 ## Parameters
 

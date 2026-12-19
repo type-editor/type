@@ -10,7 +10,7 @@
 function wrapRangeInList(transaction, range, listType, attrs?): boolean;
 ```
 
-Defined in: [list-commands/wrap-range-in-list.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/schema/src/list-commands/wrap-range-in-list.ts#L25)
+Defined in: [list-commands/wrap-range-in-list.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/schema/src/list-commands/wrap-range-in-list.ts#L25)
 
 Attempts to wrap the given node range in a list of the specified type.
 

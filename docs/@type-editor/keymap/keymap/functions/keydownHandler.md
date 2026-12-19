@@ -10,7 +10,7 @@
 function keydownHandler(bindings): (view, event) => boolean;
 ```
 
-Defined in: [keymap.ts:72](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/keymap/src/keymap.ts#L72)
+Defined in: [keymap.ts:72](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/keymap/src/keymap.ts#L72)
 
 Creates a keydown handler function from a set of key bindings.
 

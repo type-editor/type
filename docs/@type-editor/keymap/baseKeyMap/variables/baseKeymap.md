@@ -10,4 +10,4 @@
 const baseKeymap: Record<string, Command>;
 ```
 
-Defined in: [baseKeyMap.ts:136](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/keymap/src/baseKeyMap.ts#L136)
+Defined in: [baseKeyMap.ts:136](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/keymap/src/baseKeyMap.ts#L136)

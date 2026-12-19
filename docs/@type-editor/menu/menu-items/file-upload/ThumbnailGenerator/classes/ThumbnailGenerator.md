@@ -6,7 +6,7 @@
 
 # Class: ThumbnailGenerator
 
-Defined in: [packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts:67](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts#L67)
+Defined in: [packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts:67](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts#L67)
 
 Generates thumbnail images from various file types including PDFs, images, and text files.
 
@@ -31,7 +31,7 @@ if (thumbnail) {
 new ThumbnailGenerator(options?): ThumbnailGenerator;
 ```
 
-Defined in: [packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts:84](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts#L84)
+Defined in: [packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts:84](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts#L84)
 
 Creates a new ThumbnailGenerator instance.
 
@@ -53,7 +53,7 @@ Creates a new ThumbnailGenerator instance.
 generateThumbnail(file): Promise<Thumbnail>;
 ```
 
-Defined in: [packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts:101](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts#L101)
+Defined in: [packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts:101](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/file-upload/ThumbnailGenerator.ts#L101)
 
 Generates a thumbnail for the given file.
 

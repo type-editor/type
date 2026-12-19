@@ -10,7 +10,7 @@
 function readHTML(html): HTMLElement;
 ```
 
-Defined in: [clipboard/parse/read-html.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/clipboard/parse/read-html.ts#L15)
+Defined in: [clipboard/parse/read-html.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/clipboard/parse/read-html.ts#L15)
 
 Parse an HTML string into a detached document body, applying necessary wrappers
 for certain elements so innerHTML works across browsers. Style sheets defined in

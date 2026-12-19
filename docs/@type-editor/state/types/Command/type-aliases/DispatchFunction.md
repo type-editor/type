@@ -10,7 +10,7 @@
 type DispatchFunction = (transaction) => void;
 ```
 
-Defined in: [state/src/types/Command.ts:16](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/types/Command.ts#L16)
+Defined in: [state/src/types/Command.ts:16](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/types/Command.ts#L16)
 
 Commands are functions that take a state and a an optional
 transaction dispatch function and...

@@ -6,7 +6,7 @@
 
 # Class: AddMarkStep
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:23](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L23)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:23](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L23)
 
 A step that adds a mark to all inline content between two positions.
 
@@ -37,7 +37,7 @@ new AddMarkStep(
 ): AddMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:35](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L35)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:35](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L35)
 
 Create a mark step.
 
@@ -61,8 +61,8 @@ Create a mark step.
 
 | Property                          | Modifier          | Type     | Defined in                                                                                                                                                                                        |
 | --------------------------------- | ----------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-from"></a> `from` | `public readonly` | `number` | [packages/transform/src/change-steps/AddMarkStep.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L25) |
-| <a id="property-mark"></a> `mark` | `public readonly` | `Mark`   | [packages/transform/src/change-steps/AddMarkStep.ts:26](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L26) |
+| <a id="property-from"></a> `from` | `public readonly` | `number` | [packages/transform/src/change-steps/AddMarkStep.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L25) |
+| <a id="property-mark"></a> `mark` | `public readonly` | `Mark`   | [packages/transform/src/change-steps/AddMarkStep.ts:26](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L26) |
 
 ## Accessors
 
@@ -74,7 +74,7 @@ Create a mark step.
 get to(): number;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:44](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L44)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:44](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L44)
 
 ##### Returns
 
@@ -86,7 +86,7 @@ Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:44](https://gith
 set to(to): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:48](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L48)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:48](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L48)
 
 ##### Parameters
 
@@ -106,7 +106,7 @@ Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:48](https://gith
 apply(doc): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:90](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L90)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:90](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L90)
 
 Apply this step to a document, adding the mark to all inline content in the range.
 
@@ -138,7 +138,7 @@ A StepResult indicating success (with the modified document) or failure (with er
 getMap(): StepMap;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L86)
+Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L86)
 
 Get the step map that represents the changes made by this step,
 and which can be used to transform between positions in the old
@@ -162,7 +162,7 @@ A StepMap describing the position changes, or StepMap.empty if no changes.
 invert(doc): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:120](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L120)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:120](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L120)
 
 Create an inverted version of this step that removes the mark.
 
@@ -193,7 +193,7 @@ A RemoveMarkStep that undoes this step by removing the added mark.
 map(mapping): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:150](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L150)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:150](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L150)
 
 Map this step through a mappable object, adjusting positions.
 
@@ -229,7 +229,7 @@ protected mapFragment(
 ): Fragment;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L144)
+Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L144)
 
 Recursively map over inline nodes in a fragment, applying a callback function.
 
@@ -263,7 +263,7 @@ A new fragment with transformed nodes, preserving the structure.
 merge(other): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:170](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L170)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:170](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L170)
 
 Try to merge this step with another step for optimization.
 
@@ -295,7 +295,7 @@ A merged AddMarkStep covering the combined range if compatible, or null if the s
 toJSON(): StepJSON;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:190](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L190)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:190](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L190)
 
 Serialize this step to JSON for storage or transmission.
 
@@ -319,7 +319,7 @@ The JSON representation of this step including stepType, mark, from, and to prop
 static fromJSON(schema, json): AddMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:63](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/AddMarkStep.ts#L63)
+Defined in: [packages/transform/src/change-steps/AddMarkStep.ts:63](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/AddMarkStep.ts#L63)
 
 Deserialize an AddMarkStep from its JSON representation.
 
@@ -355,7 +355,7 @@ When the JSON is invalid, positions are negative, from \> to, or mark is missing
 static registerStep(jsonId, stepClass): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L61)
+Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L61)
 
 To be able to serialize steps to JSON, each step needs a string
 ID to attach to its JSON representation. Use this method to

@@ -10,7 +10,7 @@
 function split(transform, pos, depth?, typesAfter?): void;
 ```
 
-Defined in: [packages/transform/src/block-changes/split.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/block-changes/split.ts#L15)
+Defined in: [packages/transform/src/block-changes/split.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/block-changes/split.ts#L15)
 
 Split the node at the given position at the specified depth.
 Creates a gap in the document by duplicating ancestor nodes.

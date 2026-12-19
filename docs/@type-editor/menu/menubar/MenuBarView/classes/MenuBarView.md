@@ -6,7 +6,7 @@
 
 # Class: MenuBarView
 
-Defined in: [packages/menu/src/menubar/MenuBarView.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/MenuBarView.ts#L19)
+Defined in: [packages/menu/src/menubar/MenuBarView.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/MenuBarView.ts#L19)
 
 View class that manages the menu bar display and behavior.
 
@@ -22,7 +22,7 @@ automatically adjusts its position and visibility.
 new MenuBarView(editorView, options): MenuBarView;
 ```
 
-Defined in: [packages/menu/src/menubar/MenuBarView.ts:79](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/MenuBarView.ts#L79)
+Defined in: [packages/menu/src/menubar/MenuBarView.ts:79](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/MenuBarView.ts#L79)
 
 Creates a new MenuBarView instance.
 
@@ -48,7 +48,7 @@ optionally configures floating behavior with scroll listeners.
 destroy(): void;
 ```
 
-Defined in: [packages/menu/src/menubar/MenuBarView.ts:448](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/MenuBarView.ts#L448)
+Defined in: [packages/menu/src/menubar/MenuBarView.ts:448](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/MenuBarView.ts#L448)
 
 Cleans up the menu bar view when the plugin is destroyed.
 
@@ -68,7 +68,7 @@ Also removes all event listeners to prevent memory leaks.
 update(): void;
 ```
 
-Defined in: [packages/menu/src/menubar/MenuBarView.ts:141](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/MenuBarView.ts#L141)
+Defined in: [packages/menu/src/menubar/MenuBarView.ts:141](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/MenuBarView.ts#L141)
 
 Updates the menu bar content and layout.
 

@@ -10,7 +10,7 @@
 function maybeSetSelection(state, dispatch, selection): boolean;
 ```
 
-Defined in: [tables/src/input/util/maybe-set-selection.ts:13](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/input/util/maybe-set-selection.ts#L13)
+Defined in: [tables/src/input/util/maybe-set-selection.ts:13](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/input/util/maybe-set-selection.ts#L13)
 
 Conditionally sets a new selection if it differs from the current one.
 

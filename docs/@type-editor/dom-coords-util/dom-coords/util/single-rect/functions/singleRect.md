@@ -10,7 +10,7 @@
 function singleRect(target, bias): DOMRect;
 ```
 
-Defined in: [dom-coords/util/single-rect.ts:10](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/dom-coords/util/single-rect.ts#L10)
+Defined in: [dom-coords/util/single-rect.ts:10](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/dom-coords/util/single-rect.ts#L10)
 
 Get a single non-zero rectangle from an element or range.
 Prefers the first or last rectangle based on bias, falling back to

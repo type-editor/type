@@ -6,7 +6,7 @@
 
 # Class: Append&lt;T&gt;
 
-Defined in: [state/create-rope-sequence.ts:407](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L407)
+Defined in: [state/create-rope-sequence.ts:407](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L407)
 
 Internal node in the rope sequence tree structure.
 Combines two child rope sequences (left and right) without copying their elements.
@@ -33,7 +33,7 @@ Combines two child rope sequences (left and right) without copying their element
 new Append<T>(left, right): Append<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:432](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L432)
+Defined in: [state/create-rope-sequence.ts:432](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L432)
 
 Create an internal node combining two rope sequences.
 
@@ -56,8 +56,8 @@ Create an internal node combining two rope sequences.
 
 | Property                                              | Modifier                    | Type     | Default value | Description                                                                                                                                     | Overrides                                                                                                                                                                              | Inherited from                        | Defined in                                                                                                                                                                     |
 | ----------------------------------------------------- | --------------------------- | -------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <a id="property-depth"></a> `depth`                   | `public readonly`           | `number` | `undefined`   | The depth of this subtree in the overall rope structure.                                                                                        | [`RopeSequence`](../../../types/RopeSequence/interfaces/RopeSequence.md).[`depth`](../../../types/RopeSequence/interfaces/RopeSequence.md#property-depth) `AbstractRopeSequence.depth` | -                                     | [state/create-rope-sequence.ts:412](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L412) |
-| <a id="property-good_leaf_size"></a> `GOOD_LEAF_SIZE` | `protected static readonly` | `200`    | `200`         | The maximum size for a leaf node before it should be split into an internal node. This value balances between memory efficiency and tree depth. | -                                                                                                                                                                                      | `AbstractRopeSequence.GOOD_LEAF_SIZE` | [state/create-rope-sequence.ts:23](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L23)   |
+| <a id="property-depth"></a> `depth`                   | `public readonly`           | `number` | `undefined`   | The depth of this subtree in the overall rope structure.                                                                                        | [`RopeSequence`](../../../types/RopeSequence/interfaces/RopeSequence.md).[`depth`](../../../types/RopeSequence/interfaces/RopeSequence.md#property-depth) `AbstractRopeSequence.depth` | -                                     | [state/create-rope-sequence.ts:412](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L412) |
+| <a id="property-good_leaf_size"></a> `GOOD_LEAF_SIZE` | `protected static readonly` | `200`    | `200`         | The maximum size for a leaf node before it should be split into an internal node. This value balances between memory efficiency and tree depth. | -                                                                                                                                                                                      | `AbstractRopeSequence.GOOD_LEAF_SIZE` | [state/create-rope-sequence.ts:23](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L23)   |
 
 ## Accessors
 
@@ -69,7 +69,7 @@ Create an internal node combining two rope sequences.
 get length(): number;
 ```
 
-Defined in: [state/create-rope-sequence.ts:440](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L440)
+Defined in: [state/create-rope-sequence.ts:440](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L440)
 
 The total number of elements in this rope sequence.
 
@@ -95,7 +95,7 @@ The total number of elements in this rope sequence.
 append(other): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:46](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L46)
+Defined in: [state/create-rope-sequence.ts:46](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L46)
 
 Append an array or other rope to this one, returning a new rope.
 
@@ -131,7 +131,7 @@ A new rope sequence containing all elements from this rope followed by elements 
 appendInner(other): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:501](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L501)
+Defined in: [state/create-rope-sequence.ts:501](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L501)
 
 Internal method to create an Append node combining two ropes.
 Can be overridden by subclasses to implement balancing strategies.
@@ -164,7 +164,7 @@ A new rope sequence combining this and other
 flatten(): T[];
 ```
 
-Defined in: [state/create-rope-sequence.ts:449](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L449)
+Defined in: [state/create-rope-sequence.ts:449](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L449)
 
 Recursively flattens both child ropes and concatenates the results.
 
@@ -194,7 +194,7 @@ forEach(
 ): void;
 ```
 
-Defined in: [state/create-rope-sequence.ts:152](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L152)
+Defined in: [state/create-rope-sequence.ts:152](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L152)
 
 Call the given function for each element between the given indices.
 
@@ -236,7 +236,7 @@ forEachInner(
 ): boolean;
 ```
 
-Defined in: [state/create-rope-sequence.ts:453](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L453)
+Defined in: [state/create-rope-sequence.ts:453](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L453)
 
 Internal implementation of forward forEach operation.
 
@@ -276,7 +276,7 @@ forEachInvertedInner(
 ): boolean;
 ```
 
-Defined in: [state/create-rope-sequence.ts:469](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L469)
+Defined in: [state/create-rope-sequence.ts:469](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L469)
 
 Internal implementation of reverse forEach operation.
 
@@ -311,7 +311,7 @@ False if iteration was stopped early, undefined otherwise
 protected from(values): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:542](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L542)
+Defined in: [state/create-rope-sequence.ts:542](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L542)
 
 Create a rope sequence from an array or return the rope if already a rope.
 
@@ -339,7 +339,7 @@ A rope sequence
 get(i): T;
 ```
 
-Defined in: [state/create-rope-sequence.ts:133](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L133)
+Defined in: [state/create-rope-sequence.ts:133](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L133)
 
 Retrieve the element at the given position from this rope.
 
@@ -374,7 +374,7 @@ The element at the specified index, or undefined if the index is out of bounds
 protected getEmptySequence(): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:538](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L538)
+Defined in: [state/create-rope-sequence.ts:538](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L538)
 
 Get an empty rope sequence of the same type.
 
@@ -396,7 +396,7 @@ An empty rope sequence
 protected getInner(elementIndex): T;
 ```
 
-Defined in: [state/create-rope-sequence.ts:514](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L514)
+Defined in: [state/create-rope-sequence.ts:514](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L514)
 
 Retrieves an element by determining which child rope contains it.
 
@@ -424,7 +424,7 @@ The element at the specified index
 leafAppend(other): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:485](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L485)
+Defined in: [state/create-rope-sequence.ts:485](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L485)
 
 Try to append another rope to this one at the leaf level.
 
@@ -459,7 +459,7 @@ A new merged rope sequence, or undefined if leaf-level append is not possible
 leafPrepend(other): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:493](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L493)
+Defined in: [state/create-rope-sequence.ts:493](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L493)
 
 Try to prepend another rope to this one at the leaf level.
 
@@ -498,7 +498,7 @@ map<U>(
 ): U[];
 ```
 
-Defined in: [state/create-rope-sequence.ts:174](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L174)
+Defined in: [state/create-rope-sequence.ts:174](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L174)
 
 Map the given function over the elements of the rope, producing a flat array.
 
@@ -541,7 +541,7 @@ A new array containing the transformed elements
 prepend(other): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:88](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L88)
+Defined in: [state/create-rope-sequence.ts:88](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L88)
 
 Prepend an array or other rope to this one, returning a new rope.
 
@@ -575,7 +575,7 @@ A new rope sequence containing all elements from other followed by elements from
 slice(from?, to?): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:117](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L117)
+Defined in: [state/create-rope-sequence.ts:117](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L117)
 
 Create a rope representing a sub-sequence of this rope.
 
@@ -611,7 +611,7 @@ A new rope sequence containing elements from [from, to)
 protected sliceInner(from, to): RopeSequence<T>;
 ```
 
-Defined in: [state/create-rope-sequence.ts:524](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/create-rope-sequence.ts#L524)
+Defined in: [state/create-rope-sequence.ts:524](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/create-rope-sequence.ts#L524)
 
 Internal implementation of slice operation.
 Assumes from and to are already validated and within bounds.

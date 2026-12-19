@@ -10,7 +10,7 @@
 function getVersion(state): number;
 ```
 
-Defined in: [get-version.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/collab/src/get-version.ts#L15)
+Defined in: [get-version.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/collab/src/get-version.ts#L15)
 
 Gets the version up to which the collab plugin has synced with the
 central authority.

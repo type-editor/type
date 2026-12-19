@@ -10,7 +10,7 @@
 function sameOuterDeco(a, b): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/util/same-outer-deco.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/util/same-outer-deco.ts#L11)
+Defined in: [viewdesc/src/view-desc/util/same-outer-deco.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/util/same-outer-deco.ts#L11)
 
 Check if two arrays of outer decorations are the same.
 

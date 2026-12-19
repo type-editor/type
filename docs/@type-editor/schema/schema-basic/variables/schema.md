@@ -10,7 +10,7 @@
 const schema: Schema;
 ```
 
-Defined in: [schema-basic.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/schema/src/schema-basic.ts#L19)
+Defined in: [schema-basic.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/schema/src/schema-basic.ts#L19)
 
 This schema roughly corresponds to the document schema used by
 [CommonMark](http://commonmark.org/), minus the list elements,

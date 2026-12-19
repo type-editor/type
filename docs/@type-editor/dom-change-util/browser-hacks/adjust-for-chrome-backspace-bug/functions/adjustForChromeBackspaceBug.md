@@ -10,7 +10,7 @@
 function adjustForChromeBackspaceBug(view, parent, fromOffset, toOffset): number;
 ```
 
-Defined in: [browser-hacks/adjust-for-chrome-backspace-bug.ts:30](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/browser-hacks/adjust-for-chrome-backspace-bug.ts#L30)
+Defined in: [browser-hacks/adjust-for-chrome-backspace-bug.ts:30](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/browser-hacks/adjust-for-chrome-backspace-bug.ts#L30)
 
 Adjusts the toOffset to work around Chrome's backspace bug where it sometimes
 replaces deleted content with a random BR node (issues #799, #831).

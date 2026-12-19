@@ -10,7 +10,7 @@
 function isOnEdge(node, offset, parent): boolean;
 ```
 
-Defined in: [is-on-edge.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-util/src/dom/is-on-edge.ts#L22)
+Defined in: [is-on-edge.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-util/src/dom/is-on-edge.ts#L22)
 
 Checks if a position is at the start or end edge of a parent node.
 

@@ -10,7 +10,7 @@
 function documentIsNotEmpty(state): boolean;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/document-is-not-empty.ts:13](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/document-is-not-empty.ts#L13)
+Defined in: [packages/menu/src/menu-items/util/document-is-not-empty.ts:13](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/document-is-not-empty.ts#L13)
 
 Checks if the document contains any meaningful content.
 

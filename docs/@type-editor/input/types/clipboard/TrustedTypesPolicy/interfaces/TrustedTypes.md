@@ -6,13 +6,13 @@
 
 # Interface: TrustedTypes
 
-Defined in: [types/clipboard/TrustedTypesPolicy.ts:8](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L8)
+Defined in: [types/clipboard/TrustedTypesPolicy.ts:8](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L8)
 
 ## Properties
 
 | Property                                             | Type                                          | Defined in                                                                                                                                                                               |
 | ---------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-defaultpolicy"></a> `defaultPolicy?` | [`TrustedTypesPolicy`](TrustedTypesPolicy.md) | [types/clipboard/TrustedTypesPolicy.ts:9](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L9) |
+| <a id="property-defaultpolicy"></a> `defaultPolicy?` | [`TrustedTypesPolicy`](TrustedTypesPolicy.md) | [types/clipboard/TrustedTypesPolicy.ts:9](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L9) |
 
 ## Methods
 
@@ -22,7 +22,7 @@ Defined in: [types/clipboard/TrustedTypesPolicy.ts:8](https://github.com/type-ed
 createPolicy(name, rules): TrustedTypesPolicy;
 ```
 
-Defined in: [types/clipboard/TrustedTypesPolicy.ts:10](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L10)
+Defined in: [types/clipboard/TrustedTypesPolicy.ts:10](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L10)
 
 #### Parameters
 

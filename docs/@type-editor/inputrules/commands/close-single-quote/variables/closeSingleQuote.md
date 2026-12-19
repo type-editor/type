@@ -10,4 +10,4 @@
 const closeSingleQuote: InputRule;
 ```
 
-Defined in: [commands/close-single-quote.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/commands/close-single-quote.ts#L11)
+Defined in: [commands/close-single-quote.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/commands/close-single-quote.ts#L11)

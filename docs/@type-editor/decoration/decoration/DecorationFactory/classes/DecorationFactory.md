@@ -6,7 +6,7 @@
 
 # Class: DecorationFactory
 
-Defined in: [decoration/DecorationFactory.ts:5](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationFactory.ts#L5)
+Defined in: [decoration/DecorationFactory.ts:5](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationFactory.ts#L5)
 
 ## Constructors
 
@@ -32,7 +32,7 @@ static createDecoration(
 ): PmDecoration;
 ```
 
-Defined in: [decoration/DecorationFactory.ts:18](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/DecorationFactory.ts#L18)
+Defined in: [decoration/DecorationFactory.ts:18](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/DecorationFactory.ts#L18)
 
 Creates a decoration with the given range and type.
 

@@ -10,7 +10,7 @@
 const joinTextblockBackward: Command;
 ```
 
-Defined in: [join-textblock-backward.ts:39](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/join-textblock-backward.ts#L39)
+Defined in: [join-textblock-backward.ts:39](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/join-textblock-backward.ts#L39)
 
 Joins the current textblock with the textblock before it.
 

@@ -10,7 +10,7 @@
 function hasNodeDesc(dom): boolean;
 ```
 
-Defined in: [has-node-desc.ts:10](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-util/src/dom/has-node-desc.ts#L10)
+Defined in: [has-node-desc.ts:10](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-util/src/dom/has-node-desc.ts#L10)
 
 Checks if a DOM element is the DOM or content DOM of a ViewDesc that
 represents a document node (of any kind, not only blocks).

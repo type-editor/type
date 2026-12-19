@@ -10,7 +10,7 @@
 function autoJoin(command, isJoinable): Command;
 ```
 
-Defined in: [auto-join.ts:34](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/auto-join.ts#L34)
+Defined in: [auto-join.ts:34](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/auto-join.ts#L34)
 
 Wraps a command to automatically join adjacent nodes when they become joinable
 after the command executes.

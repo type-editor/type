@@ -10,7 +10,7 @@
 function isAndroidEnterSuggestionQuirk($from, $to, inlineChange, parse, change): boolean;
 ```
 
-Defined in: [browser-hacks/is-android-enter-suggestion-quirk.ts:41](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/browser-hacks/is-android-enter-suggestion-quirk.ts#L41)
+Defined in: [browser-hacks/is-android-enter-suggestion-quirk.ts:41](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/browser-hacks/is-android-enter-suggestion-quirk.ts#L41)
 
 Checks if the Android virtual keyboard enter-and-pick-suggestion quirk is happening.
 

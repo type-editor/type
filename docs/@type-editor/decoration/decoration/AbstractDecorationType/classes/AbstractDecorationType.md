@@ -6,7 +6,7 @@
 
 # Class: AbstractDecorationType
 
-Defined in: [decoration/AbstractDecorationType.ts:9](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/AbstractDecorationType.ts#L9)
+Defined in: [decoration/AbstractDecorationType.ts:9](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/AbstractDecorationType.ts#L9)
 
 Base class for decoration types that provides common functionality
 for comparing decoration specifications.
@@ -37,7 +37,7 @@ new AbstractDecorationType(): AbstractDecorationType;
 
 | Property                                                                                | Modifier                    | Type                              | Default value | Description                                                        | Defined in                                                                                                                                                                                    |
 | --------------------------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-empty_decoration_widget_options"></a> `EMPTY_DECORATION_WIDGET_OPTIONS` | `protected static readonly` | `Record`&lt;`string`, `never`&gt; | `{}`          | Empty options object used as default to avoid repeated allocations | [decoration/AbstractDecorationType.ts:12](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/AbstractDecorationType.ts#L12) |
+| <a id="property-empty_decoration_widget_options"></a> `EMPTY_DECORATION_WIDGET_OPTIONS` | `protected static readonly` | `Record`&lt;`string`, `never`&gt; | `{}`          | Empty options object used as default to avoid repeated allocations | [decoration/AbstractDecorationType.ts:12](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/AbstractDecorationType.ts#L12) |
 
 ## Methods
 
@@ -47,7 +47,7 @@ new AbstractDecorationType(): AbstractDecorationType;
 protected compareObjs(a, b): boolean;
 ```
 
-Defined in: [decoration/AbstractDecorationType.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/AbstractDecorationType.ts#L22)
+Defined in: [decoration/AbstractDecorationType.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/AbstractDecorationType.ts#L22)
 
 Deep comparison of two objects to check if they have the same properties
 and values. This is used to determine if two decoration specs are equal.

@@ -10,7 +10,7 @@
 function touchCancelHandler(view, _event): boolean;
 ```
 
-Defined in: [input-handler/touch/touch-cancel-handler.ts:6](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/touch/touch-cancel-handler.ts#L6)
+Defined in: [input-handler/touch/touch-cancel-handler.ts:6](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/touch/touch-cancel-handler.ts#L6)
 
 Handles touchcancel events, discarding the tracked touch.
 

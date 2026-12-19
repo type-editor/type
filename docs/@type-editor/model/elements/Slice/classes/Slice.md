@@ -6,7 +6,7 @@
 
 # Class: Slice
 
-Defined in: [packages/model/src/elements/Slice.ts:16](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L16)
+Defined in: [packages/model/src/elements/Slice.ts:16](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L16)
 
 A slice represents a piece cut out of a larger document. It
 stores not only a fragment, but also the depth up to which nodes on
@@ -28,7 +28,7 @@ new Slice(
 ): Slice;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:59](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L59)
+Defined in: [packages/model/src/elements/Slice.ts:59](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L59)
 
 Create a slice. When specifying a non-zero open depth, you must
 make sure that there are nodes of at least that depth at the
@@ -67,7 +67,7 @@ If openStart or openEnd are negative.
 get content(): Fragment;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:102](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L102)
+Defined in: [packages/model/src/elements/Slice.ts:102](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L102)
 
 The fragment containing the slice's content.
 
@@ -85,7 +85,7 @@ The fragment containing the slice's content.
 get elementType(): ElementType;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:68](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L68)
+Defined in: [packages/model/src/elements/Slice.ts:68](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L68)
 
 ##### Returns
 
@@ -105,7 +105,7 @@ Defined in: [packages/model/src/elements/Slice.ts:68](https://github.com/type-ed
 get openEnd(): number;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:118](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L118)
+Defined in: [packages/model/src/elements/Slice.ts:118](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L118)
 
 The open depth at the end of the slice.
 Indicates how many parent nodes are open (cut through) at the end.
@@ -124,7 +124,7 @@ Indicates how many parent nodes are open (cut through) at the end.
 get openStart(): number;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:110](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L110)
+Defined in: [packages/model/src/elements/Slice.ts:110](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L110)
 
 The open depth at the start of the slice.
 Indicates how many parent nodes are open (cut through) at the beginning.
@@ -143,7 +143,7 @@ Indicates how many parent nodes are open (cut through) at the beginning.
 get size(): number;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:129](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L129)
+Defined in: [packages/model/src/elements/Slice.ts:129](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L129)
 
 The size this slice would add when inserted into a document.
 This is calculated as the content size minus the open depths on both sides,
@@ -165,7 +165,7 @@ The effective size of the slice for insertion purposes.
 get static empty(): Slice;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:92](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L92)
+Defined in: [packages/model/src/elements/Slice.ts:92](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L92)
 
 Returns the singleton empty slice instance.
 An empty slice has no content and zero open depths on both sides.
@@ -184,7 +184,7 @@ A shared empty Slice instance.
 eq(other): boolean;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:238](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L238)
+Defined in: [packages/model/src/elements/Slice.ts:238](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L238)
 
 Tests whether this slice is equal to another slice.
 Two slices are equal if they have the same content, openStart, and openEnd values.
@@ -209,7 +209,7 @@ True if the slices are equal, false otherwise.
 insertAt(pos, fragment): Slice;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:198](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L198)
+Defined in: [packages/model/src/elements/Slice.ts:198](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L198)
 
 Insert a fragment at a specific position within this slice.
 
@@ -238,7 +238,7 @@ If the position is invalid (negative).
 removeBetween(from, to): Slice;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:220](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L220)
+Defined in: [packages/model/src/elements/Slice.ts:220](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L220)
 
 Remove content between two positions in this slice.
 
@@ -267,7 +267,7 @@ If the range is invalid or not flat (spans multiple depth levels).
 toJSON(): SliceJSON;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:258](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L258)
+Defined in: [packages/model/src/elements/Slice.ts:258](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L258)
 
 Convert a slice to a JSON-serializable representation.
 
@@ -285,7 +285,7 @@ A JSON representation of the slice, or null if the slice is empty.
 toString(): string;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:249](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L249)
+Defined in: [packages/model/src/elements/Slice.ts:249](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L249)
 
 Return a string representation of the slice for debugging purposes.
 
@@ -303,7 +303,7 @@ A string representation showing the content and open depths.
 static fromJSON(schema, json): Slice;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:140](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L140)
+Defined in: [packages/model/src/elements/Slice.ts:140](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L140)
 
 Deserialize a slice from its JSON representation.
 
@@ -328,7 +328,7 @@ A new Slice instance or the empty slice if json is null/undefined.
 static maxOpen(fragment, openIsolating?): Slice;
 ```
 
-Defined in: [packages/model/src/elements/Slice.ts:164](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/Slice.ts#L164)
+Defined in: [packages/model/src/elements/Slice.ts:164](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/Slice.ts#L164)
 
 Create a slice from a fragment by taking the maximum possible
 open value on both sides of the fragment. This traverses down

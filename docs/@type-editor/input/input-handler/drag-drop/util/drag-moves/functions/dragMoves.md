@@ -10,7 +10,7 @@
 function dragMoves(view, event): boolean;
 ```
 
-Defined in: [input-handler/drag-drop/util/drag-moves.ts:12](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/drag-drop/util/drag-moves.ts#L12)
+Defined in: [input-handler/drag-drop/util/drag-moves.ts:12](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/drag-drop/util/drag-moves.ts#L12)
 
 Determines whether a drag operation should be a move (vs. copy).
 Checks dragCopies prop and drag modifier key state.

@@ -10,7 +10,7 @@
 function textRange(node, from?, to?): Range;
 ```
 
-Defined in: [text-range.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-util/src/dom/text-range.ts#L22)
+Defined in: [text-range.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-util/src/dom/text-range.ts#L22)
 
 Creates or reuses a DOM Range for a text node.
 

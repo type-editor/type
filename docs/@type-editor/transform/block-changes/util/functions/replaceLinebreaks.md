@@ -10,7 +10,7 @@
 function replaceLinebreaks(transform, node, pos, mapFrom): void;
 ```
 
-Defined in: [packages/transform/src/block-changes/util.ts:51](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/block-changes/util.ts#L51)
+Defined in: [packages/transform/src/block-changes/util.ts:51](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/block-changes/util.ts#L51)
 
 Replace all linebreak replacement nodes with newline characters.
 This is used when joining blocks that should collapse line breaks to text.

@@ -10,7 +10,7 @@
 function anchorInRightPlace(view): boolean;
 ```
 
-Defined in: [anchor-in-right-place.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/selection-util/src/selection/anchor-in-right-place.ts#L15)
+Defined in: [anchor-in-right-place.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/selection-util/src/selection/anchor-in-right-place.ts#L15)
 
 Checks if the DOM selection's anchor is at the expected position.
 

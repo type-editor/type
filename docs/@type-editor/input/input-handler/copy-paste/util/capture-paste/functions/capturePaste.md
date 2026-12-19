@@ -10,7 +10,7 @@
 function capturePaste(view, event): void;
 ```
 
-Defined in: [input-handler/copy-paste/util/capture-paste.ts:17](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/copy-paste/util/capture-paste.ts#L17)
+Defined in: [input-handler/copy-paste/util/capture-paste.ts:17](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/copy-paste/util/capture-paste.ts#L17)
 
 Fallback paste mechanism for browsers with broken clipboard APIs.
 Creates a temporary off-screen element, focuses it to receive the paste,

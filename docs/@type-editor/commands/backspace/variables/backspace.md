@@ -10,7 +10,7 @@
 const backspace: Command;
 ```
 
-Defined in: [backspace.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/backspace.ts#L20)
+Defined in: [backspace.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/backspace.ts#L20)
 
 Default command for the backspace key.
 

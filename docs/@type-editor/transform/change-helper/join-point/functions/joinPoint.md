@@ -10,7 +10,7 @@
 function joinPoint(doc, pos, dir?): number;
 ```
 
-Defined in: [packages/transform/src/change-helper/join-point.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-helper/join-point.ts#L15)
+Defined in: [packages/transform/src/change-helper/join-point.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-helper/join-point.ts#L15)
 
 Find an ancestor of the given position that can be joined to the
 block before (or after if `dir` is positive). Returns the joinable

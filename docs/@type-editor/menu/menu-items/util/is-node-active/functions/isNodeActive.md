@@ -16,7 +16,7 @@ function isNodeActive(
 ): boolean;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/is-node-active.ts:18](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/is-node-active.ts#L18)
+Defined in: [packages/menu/src/menu-items/util/is-node-active.ts:18](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/is-node-active.ts#L18)
 
 Checks if a node of a specific type is active at the current selection.
 

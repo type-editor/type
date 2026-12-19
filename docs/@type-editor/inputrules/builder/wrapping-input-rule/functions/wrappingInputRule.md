@@ -12,7 +12,7 @@
 function wrappingInputRule(regexp, config): InputRule;
 ```
 
-Defined in: [builder/wrapping-input-rule.ts:36](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/builder/wrapping-input-rule.ts#L36)
+Defined in: [builder/wrapping-input-rule.ts:36](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/builder/wrapping-input-rule.ts#L36)
 
 Build an input rule for automatically wrapping a textblock when a
 given string is typed. The `regexp` argument is
@@ -52,7 +52,7 @@ it accepts the [InputRuleOptions](../../../types/InputRuleOptions/interfaces/Inp
 function wrappingInputRule(regexp, nodeType, getAttrs?, joinPredicate?): InputRule;
 ```
 
-Defined in: [builder/wrapping-input-rule.ts:37](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/builder/wrapping-input-rule.ts#L37)
+Defined in: [builder/wrapping-input-rule.ts:37](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/builder/wrapping-input-rule.ts#L37)
 
 Build an input rule for automatically wrapping a textblock when a
 given string is typed. The `regexp` argument is

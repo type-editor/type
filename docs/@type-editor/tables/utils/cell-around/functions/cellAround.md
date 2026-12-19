@@ -10,7 +10,7 @@
 function cellAround($pos): ResolvedPos;
 ```
 
-Defined in: [tables/src/utils/cell-around.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/utils/cell-around.ts#L22)
+Defined in: [tables/src/utils/cell-around.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/utils/cell-around.ts#L22)
 
 Finds the resolved position of the cell containing the given position.
 

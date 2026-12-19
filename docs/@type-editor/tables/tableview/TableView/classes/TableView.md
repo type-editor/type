@@ -6,7 +6,7 @@
 
 # Class: TableView
 
-Defined in: [tables/src/tableview/TableView.ts:21](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/tableview/TableView.ts#L21)
+Defined in: [tables/src/tableview/TableView.ts:21](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/tableview/TableView.ts#L21)
 
 Custom NodeView implementation for rendering table nodes with column resizing support.
 
@@ -34,7 +34,7 @@ const tableView = new TableView(tableNode, 100);
 new TableView(node, defaultCellMinWidth): TableView;
 ```
 
-Defined in: [tables/src/tableview/TableView.ts:64](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/tableview/TableView.ts#L64)
+Defined in: [tables/src/tableview/TableView.ts:64](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/tableview/TableView.ts#L64)
 
 Creates a new TableView instance.
 
@@ -59,7 +59,7 @@ Creates a new TableView instance.
 get contentDOM(): HTMLTableSectionElement;
 ```
 
-Defined in: [tables/src/tableview/TableView.ts:88](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/tableview/TableView.ts#L88)
+Defined in: [tables/src/tableview/TableView.ts:88](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/tableview/TableView.ts#L88)
 
 The DOM element where ProseMirror should render the node's content.
 For tables, this is the tbody element.
@@ -82,7 +82,7 @@ For tables, this is the tbody element.
 get dom(): HTMLDivElement;
 ```
 
-Defined in: [tables/src/tableview/TableView.ts:80](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/tableview/TableView.ts#L80)
+Defined in: [tables/src/tableview/TableView.ts:80](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/tableview/TableView.ts#L80)
 
 The outer DOM element for this node view.
 ProseMirror uses this as the root element for the table.
@@ -103,7 +103,7 @@ ProseMirror uses this as the root element for the table.
 ignoreMutation(record): boolean;
 ```
 
-Defined in: [tables/src/tableview/TableView.ts:122](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/tableview/TableView.ts#L122)
+Defined in: [tables/src/tableview/TableView.ts:122](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/tableview/TableView.ts#L122)
 
 Determines whether a DOM mutation should be ignored by ProseMirror.
 
@@ -134,7 +134,7 @@ these are managed by the column resizing logic, not by document changes.
 update(node): boolean;
 ```
 
-Defined in: [tables/src/tableview/TableView.ts:98](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/tableview/TableView.ts#L98)
+Defined in: [tables/src/tableview/TableView.ts:98](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/tableview/TableView.ts#L98)
 
 Updates the view when the underlying node changes.
 

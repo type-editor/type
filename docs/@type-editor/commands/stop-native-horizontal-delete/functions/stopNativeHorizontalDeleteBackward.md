@@ -10,7 +10,7 @@
 function stopNativeHorizontalDeleteBackward(_state, _dispatch, view): boolean;
 ```
 
-Defined in: [stop-native-horizontal-delete.ts:13](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/stop-native-horizontal-delete.ts#L13)
+Defined in: [stop-native-horizontal-delete.ts:13](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/stop-native-horizontal-delete.ts#L13)
 
 ## Parameters
 

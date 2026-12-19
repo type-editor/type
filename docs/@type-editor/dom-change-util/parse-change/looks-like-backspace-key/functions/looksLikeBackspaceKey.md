@@ -10,7 +10,7 @@
 function looksLikeBackspaceKey(view, doc, change, $from, $to): boolean;
 ```
 
-Defined in: [parse-change/looks-like-backspace-key.ts:32](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/parse-change/looks-like-backspace-key.ts#L32)
+Defined in: [parse-change/looks-like-backspace-key.ts:32](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/parse-change/looks-like-backspace-key.ts#L32)
 
 Checks if the change looks like the effect of pressing the Backspace key.
 

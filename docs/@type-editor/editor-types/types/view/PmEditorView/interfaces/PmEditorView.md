@@ -6,31 +6,31 @@
 
 # Interface: PmEditorView
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L15)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L15)
 
 ## Properties
 
 | Property                                                          | Modifier   | Type                                                                                                         | Defined in                                                                                                                                                                                            |
 | ----------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-composing"></a> `composing`                       | `readonly` | `boolean`                                                                                                    | [packages/editor-types/src/types/view/PmEditorView.ts:32](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L32) |
-| <a id="property-cursorwrapper"></a> `cursorWrapper`               | `readonly` | \{ `deco`: [`PmDecoration`](../../decoration/PmDecoration/interfaces/PmDecoration.md); `dom`: `Node`; \}     | [packages/editor-types/src/types/view/PmEditorView.ts:21](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L21) |
-| `cursorWrapper.deco`                                              | `public`   | [`PmDecoration`](../../decoration/PmDecoration/interfaces/PmDecoration.md)                                   | [packages/editor-types/src/types/view/PmEditorView.ts:21](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L21) |
-| `cursorWrapper.dom`                                               | `public`   | `Node`                                                                                                       | [packages/editor-types/src/types/view/PmEditorView.ts:21](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L21) |
-| <a id="property-docview"></a> `docView`                           | `readonly` | [`PmNodeViewDesc`](../../view-desc/PmNodeViewDesc/interfaces/PmNodeViewDesc.md)                              | [packages/editor-types/src/types/view/PmEditorView.ts:23](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L23) |
-| <a id="property-dom"></a> `dom`                                   | `readonly` | `HTMLElement`                                                                                                | [packages/editor-types/src/types/view/PmEditorView.ts:27](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L27) |
-| <a id="property-domobserver"></a> `domObserver`                   | `readonly` | [`PmDOMObserver`](../../PmDOMObserver/interfaces/PmDOMObserver.md)                                           | [packages/editor-types/src/types/view/PmEditorView.ts:30](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L30) |
-| <a id="property-dragging"></a> `dragging`                         | `public`   | [`PmDragging`](../../input-handler/PmDragging/interfaces/PmDragging.md)                                      | [packages/editor-types/src/types/view/PmEditorView.ts:26](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L26) |
-| <a id="property-editable"></a> `editable`                         | `readonly` | `boolean`                                                                                                    | [packages/editor-types/src/types/view/PmEditorView.ts:28](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L28) |
-| <a id="property-focused"></a> `focused`                           | `public`   | `boolean`                                                                                                    | [packages/editor-types/src/types/view/PmEditorView.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L19) |
-| <a id="property-input"></a> `input`                               | `readonly` | [`PmInputState`](../../input-handler/PmInputState/interfaces/PmInputState.md)                                | [packages/editor-types/src/types/view/PmEditorView.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L29) |
-| <a id="property-isdestroyed"></a> `isDestroyed`                   | `readonly` | `boolean`                                                                                                    | [packages/editor-types/src/types/view/PmEditorView.ts:33](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L33) |
-| <a id="property-lastselectedviewdesc"></a> `lastSelectedViewDesc` | `public`   | [`PmViewDesc`](../../view-desc/PmViewDesc/interfaces/PmViewDesc.md)                                          | [packages/editor-types/src/types/view/PmEditorView.ts:24](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L24) |
-| <a id="property-markcursor"></a> `markCursor`                     | `public`   | readonly `Mark`[]                                                                                            | [packages/editor-types/src/types/view/PmEditorView.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L20) |
-| <a id="property-nodeviews"></a> `nodeViews`                       | `readonly` | `Readonly`&lt;[`NodeViewSet`](../../editor-view/NodeViewSet/type-aliases/NodeViewSet.md)&gt;                 | [packages/editor-types/src/types/view/PmEditorView.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L22) |
-| <a id="property-props"></a> `props`                               | `readonly` | `Readonly`&lt;[`DirectEditorProps`](../../editor-view/DirectEditorProps/interfaces/DirectEditorProps.md)&gt; | [packages/editor-types/src/types/view/PmEditorView.ts:17](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L17) |
-| <a id="property-root"></a> `root`                                 | `readonly` | `Document` \| `ShadowRoot`                                                                                   | [packages/editor-types/src/types/view/PmEditorView.ts:18](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L18) |
-| <a id="property-state"></a> `state`                               | `readonly` | [`PmEditorState`](../../../state/editor-state/PmEditorState/interfaces/PmEditorState.md)                     | [packages/editor-types/src/types/view/PmEditorView.ts:31](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L31) |
-| <a id="property-trackwrites"></a> `trackWrites`                   | `readonly` | `Node`                                                                                                       | [packages/editor-types/src/types/view/PmEditorView.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L25) |
+| <a id="property-composing"></a> `composing`                       | `readonly` | `boolean`                                                                                                    | [packages/editor-types/src/types/view/PmEditorView.ts:32](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L32) |
+| <a id="property-cursorwrapper"></a> `cursorWrapper`               | `readonly` | \{ `deco`: [`PmDecoration`](../../decoration/PmDecoration/interfaces/PmDecoration.md); `dom`: `Node`; \}     | [packages/editor-types/src/types/view/PmEditorView.ts:21](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L21) |
+| `cursorWrapper.deco`                                              | `public`   | [`PmDecoration`](../../decoration/PmDecoration/interfaces/PmDecoration.md)                                   | [packages/editor-types/src/types/view/PmEditorView.ts:21](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L21) |
+| `cursorWrapper.dom`                                               | `public`   | `Node`                                                                                                       | [packages/editor-types/src/types/view/PmEditorView.ts:21](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L21) |
+| <a id="property-docview"></a> `docView`                           | `readonly` | [`PmNodeViewDesc`](../../view-desc/PmNodeViewDesc/interfaces/PmNodeViewDesc.md)                              | [packages/editor-types/src/types/view/PmEditorView.ts:23](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L23) |
+| <a id="property-dom"></a> `dom`                                   | `readonly` | `HTMLElement`                                                                                                | [packages/editor-types/src/types/view/PmEditorView.ts:27](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L27) |
+| <a id="property-domobserver"></a> `domObserver`                   | `readonly` | [`PmDOMObserver`](../../PmDOMObserver/interfaces/PmDOMObserver.md)                                           | [packages/editor-types/src/types/view/PmEditorView.ts:30](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L30) |
+| <a id="property-dragging"></a> `dragging`                         | `public`   | [`PmDragging`](../../input-handler/PmDragging/interfaces/PmDragging.md)                                      | [packages/editor-types/src/types/view/PmEditorView.ts:26](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L26) |
+| <a id="property-editable"></a> `editable`                         | `readonly` | `boolean`                                                                                                    | [packages/editor-types/src/types/view/PmEditorView.ts:28](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L28) |
+| <a id="property-focused"></a> `focused`                           | `public`   | `boolean`                                                                                                    | [packages/editor-types/src/types/view/PmEditorView.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L19) |
+| <a id="property-input"></a> `input`                               | `readonly` | [`PmInputState`](../../input-handler/PmInputState/interfaces/PmInputState.md)                                | [packages/editor-types/src/types/view/PmEditorView.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L29) |
+| <a id="property-isdestroyed"></a> `isDestroyed`                   | `readonly` | `boolean`                                                                                                    | [packages/editor-types/src/types/view/PmEditorView.ts:33](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L33) |
+| <a id="property-lastselectedviewdesc"></a> `lastSelectedViewDesc` | `public`   | [`PmViewDesc`](../../view-desc/PmViewDesc/interfaces/PmViewDesc.md)                                          | [packages/editor-types/src/types/view/PmEditorView.ts:24](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L24) |
+| <a id="property-markcursor"></a> `markCursor`                     | `public`   | readonly `Mark`[]                                                                                            | [packages/editor-types/src/types/view/PmEditorView.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L20) |
+| <a id="property-nodeviews"></a> `nodeViews`                       | `readonly` | `Readonly`&lt;[`NodeViewSet`](../../editor-view/NodeViewSet/type-aliases/NodeViewSet.md)&gt;                 | [packages/editor-types/src/types/view/PmEditorView.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L22) |
+| <a id="property-props"></a> `props`                               | `readonly` | `Readonly`&lt;[`DirectEditorProps`](../../editor-view/DirectEditorProps/interfaces/DirectEditorProps.md)&gt; | [packages/editor-types/src/types/view/PmEditorView.ts:17](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L17) |
+| <a id="property-root"></a> `root`                                 | `readonly` | `Document` \| `ShadowRoot`                                                                                   | [packages/editor-types/src/types/view/PmEditorView.ts:18](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L18) |
+| <a id="property-state"></a> `state`                               | `readonly` | [`PmEditorState`](../../../state/editor-state/PmEditorState/interfaces/PmEditorState.md)                     | [packages/editor-types/src/types/view/PmEditorView.ts:31](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L31) |
+| <a id="property-trackwrites"></a> `trackWrites`                   | `readonly` | `Node`                                                                                                       | [packages/editor-types/src/types/view/PmEditorView.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L25) |
 
 ## Methods
 
@@ -40,7 +40,7 @@ Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:15](https://gi
 addPlugin(plugin): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:426](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L426)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:426](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L426)
 
 Dynamically adds a plugin to the editor view. The plugin will be
 initialized and its state will be included in subsequent transactions.
@@ -74,7 +74,7 @@ view.addPlugin(myPlugin);
 clearTrackWrites(): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:39](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L39)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:39](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L39)
 
 **`Internal`**
 
@@ -97,7 +97,7 @@ coordsAtPos(pos, side?): {
 };
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L211)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L211)
 
 Returns the viewport rectangle at a given document position.
 `left` and `right` will be the same number, as this returns a
@@ -128,10 +128,10 @@ An object with left, right, top, and bottom properties
 
 | Name     | Type     | Defined in                                                                                                                                                                                              |
 | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bottom` | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L211) |
-| `left`   | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L211) |
-| `right`  | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L211) |
-| `top`    | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L211) |
+| `bottom` | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L211) |
+| `left`   | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L211) |
+| `right`  | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L211) |
+| `top`    | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:211](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L211) |
 
 #### Example
 
@@ -154,7 +154,7 @@ tooltip.style.top = rect.bottom + 'px';
 destroy(): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:324](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L324)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:324](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L324)
 
 Removes the editor from the DOM and destroys all [node
 views](#view.NodeView). After calling this method, the view
@@ -183,7 +183,7 @@ componentWillUnmount() {
 dispatch(transaction): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:368](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L368)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:368](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L368)
 
 Dispatch a transaction. Will call
 [`dispatchTransaction`](#view.DirectEditorProps.dispatchTransaction)
@@ -222,7 +222,7 @@ view.dispatch(view.state.transaction.deleteSelection());
 dispatchEvent(event): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:331](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L331)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:331](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L331)
 
 Used for testing. Dispatches a DOM event to the input state handler.
 
@@ -247,7 +247,7 @@ domAtPos(pos, side?): {
 };
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:227](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L227)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:227](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L227)
 
 Find the DOM position that corresponds to the given document
 position. When `side` is negative, find the position as close as
@@ -278,8 +278,8 @@ An object with the DOM node and offset
 
 | Name     | Type     | Defined in                                                                                                                                                                                              |
 | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `node`   | `Node`   | [packages/editor-types/src/types/view/PmEditorView.ts:227](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L227) |
-| `offset` | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:227](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L227) |
+| `node`   | `Node`   | [packages/editor-types/src/types/view/PmEditorView.ts:227](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L227) |
+| `offset` | `number` | [packages/editor-types/src/types/view/PmEditorView.ts:227](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L227) |
 
 ---
 
@@ -289,7 +289,7 @@ An object with the DOM node and offset
 domSelection(): Selection;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:345](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L345)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:345](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L345)
 
 Gets the current DOM selection object.
 
@@ -307,7 +307,7 @@ The DOM selection object, or null if not available
 domSelectionRange(): DOMSelectionRange;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:338](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L338)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:338](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L338)
 
 Gets the current DOM selection range, with workarounds for Safari shadow DOM.
 
@@ -325,7 +325,7 @@ The DOM selection range with focus and anchor information
 endOfTextblock(dir, state?): boolean;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:274](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L274)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:274](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L274)
 
 Find out whether the selection is at the end of a textblock when
 moving in a given direction. When, for example, given `'left'`,
@@ -355,7 +355,7 @@ true if at the end of a textblock in the given direction
 focus(): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:151](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L151)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:151](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L151)
 
 Focus the editor.
 
@@ -382,7 +382,7 @@ view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, po
 hasFocus(): boolean;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:136](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L136)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:136](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L136)
 
 Query whether the view has focus.
 
@@ -409,7 +409,7 @@ if (view.hasFocus()) {
 nodeDOM(pos): Node;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:242](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L242)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:242](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L242)
 
 Find the DOM node that represents the document node after the
 given position. May return `null` when the position doesn't point
@@ -440,7 +440,7 @@ The DOM node at the position, or null if not found or inside opaque view
 pasteHTML(html, event?): boolean;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:285](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L285)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:285](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L285)
 
 Run the editor's paste logic with the given HTML string. The
 `event`, if given, will be passed to the
@@ -467,7 +467,7 @@ true if the paste was handled
 pasteText(text, event?): boolean;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:294](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L294)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:294](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L294)
 
 Run the editor's paste logic with the given plain-text input.
 
@@ -496,7 +496,7 @@ posAtCoords(coords): {
 };
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:185](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L185)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:185](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L185)
 
 Given a pair of viewport coordinates, return the document
 position that corresponds to them. May return null if the given
@@ -531,9 +531,9 @@ An object with pos, inside and affinity properties, or null if outside editor
 
 | Name       | Type               | Defined in                                                                                                                                                                                              |
 | ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `affinity` | `-1` \| `0` \| `1` | [packages/editor-types/src/types/view/PmEditorView.ts:185](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L185) |
-| `inside`   | `number`           | [packages/editor-types/src/types/view/PmEditorView.ts:185](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L185) |
-| `pos`      | `number`           | [packages/editor-types/src/types/view/PmEditorView.ts:185](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L185) |
+| `affinity` | `-1` \| `0` \| `1` | [packages/editor-types/src/types/view/PmEditorView.ts:185](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L185) |
+| `inside`   | `number`           | [packages/editor-types/src/types/view/PmEditorView.ts:185](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L185) |
+| `pos`      | `number`           | [packages/editor-types/src/types/view/PmEditorView.ts:185](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L185) |
 
 #### Example
 
@@ -559,7 +559,7 @@ posAtDOM(
 ): number;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:260](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L260)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:260](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L260)
 
 Find the document position that corresponds to a given DOM
 position. (Whenever possible, it is preferable to inspect the
@@ -596,7 +596,7 @@ If the DOM position is not inside the editor
 scrollToSelection(): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:86](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L86)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:86](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L86)
 
 Scrolls the current selection into view if it's not already visible.
 
@@ -616,7 +616,7 @@ serializeForClipboard(slice): {
 };
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:307](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L307)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:307](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L307)
 
 Serialize the given slice as it would be if it was copied from
 this editor. Returns a DOM element that contains a
@@ -645,9 +645,9 @@ An object containing the DOM representation, text, and transformed slice
 
 | Name    | Type          | Defined in                                                                                                                                                                                              |
 | ------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dom`   | `HTMLElement` | [packages/editor-types/src/types/view/PmEditorView.ts:307](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L307) |
-| `slice` | `Slice`       | [packages/editor-types/src/types/view/PmEditorView.ts:307](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L307) |
-| `text`  | `string`      | [packages/editor-types/src/types/view/PmEditorView.ts:307](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L307) |
+| `dom`   | `HTMLElement` | [packages/editor-types/src/types/view/PmEditorView.ts:307](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L307) |
+| `slice` | `Slice`       | [packages/editor-types/src/types/view/PmEditorView.ts:307](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L307) |
+| `text`  | `string`      | [packages/editor-types/src/types/view/PmEditorView.ts:307](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L307) |
 
 ---
 
@@ -657,7 +657,7 @@ An object containing the DOM representation, text, and transformed slice
 setProps(props): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:66](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L66)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:66](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L66)
 
 Update the view by updating existing props object with the object
 given as argument. Equivalent to `view.update(Object.assign({},
@@ -683,7 +683,7 @@ view.props, props))`.
 someProp<PropName, Result>(propName, callbackFunc): Result;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:111](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L111)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:111](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L111)
 
 Goes over the values of a prop, first those provided directly,
 then those from plugins given to the view, then from plugins in
@@ -730,7 +730,7 @@ const decos = view.someProp('decorations');
 someProp<PropName>(propName): NonNullable<EditorProps<any>[PropName]>;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:116](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L116)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:116](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L116)
 
 ##### Type Parameters
 
@@ -756,7 +756,7 @@ someProp<PropName, Result>(propName, callbackFunc?):
   | Result;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:118](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L118)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:118](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L118)
 
 ##### Type Parameters
 
@@ -785,7 +785,7 @@ Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:118](https://g
 toHtml(): string;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:408](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L408)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:408](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L408)
 
 Serializes the editor content to an HTML string representation.
 This uses the schema's DOM serializer to convert the document
@@ -816,7 +816,7 @@ navigator.clipboard.writeText(view.toHtml());
 toJSON(pluginFields?): string;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:389](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L389)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:389](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L389)
 
 Serializes the editor state to a JSON string representation.
 This can be used to save the document state for persistence or
@@ -853,7 +853,7 @@ const jsonWithPlugins = view.toJSON({ myPlugin: myPluginInstance });
 update(props): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:57](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L57)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:57](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L57)
 
 Update the view's props. Will immediately cause an update to
 the DOM.
@@ -887,7 +887,7 @@ view.update({
 updateRoot(): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:157](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L157)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:157](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L157)
 
 When an existing editor view is moved to a new document or
 shadow tree, call this to make it recompute its root.
@@ -904,7 +904,7 @@ shadow tree, call this to make it recompute its root.
 updateState(state): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:81](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/PmEditorView.ts#L81)
+Defined in: [packages/editor-types/src/types/view/PmEditorView.ts:81](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/PmEditorView.ts#L81)
 
 Update the editor's `state` prop, without touching any of the
 other props.

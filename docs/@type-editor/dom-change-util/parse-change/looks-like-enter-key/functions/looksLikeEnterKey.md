@@ -10,7 +10,7 @@
 function looksLikeEnterKey(view, parse, $from, $to, inlineChange, addedNodes): boolean;
 ```
 
-Defined in: [parse-change/looks-like-enter-key.ts:40](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/parse-change/looks-like-enter-key.ts#L40)
+Defined in: [parse-change/looks-like-enter-key.ts:40](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/parse-change/looks-like-enter-key.ts#L40)
 
 Checks if the change looks like the effect of pressing the Enter key.
 

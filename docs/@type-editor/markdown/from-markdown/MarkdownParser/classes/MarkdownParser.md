@@ -6,7 +6,7 @@
 
 # Class: MarkdownParser
 
-Defined in: [from-markdown/MarkdownParser.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/from-markdown/MarkdownParser.ts#L15)
+Defined in: [from-markdown/MarkdownParser.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/from-markdown/MarkdownParser.ts#L15)
 
 A configuration of a Markdown parser. Such a parser uses
 [markdown-it](https://github.com/markdown-it/markdown-it) to
@@ -25,7 +25,7 @@ new MarkdownParser(
 ): MarkdownParser;
 ```
 
-Defined in: [from-markdown/MarkdownParser.ts:35](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/from-markdown/MarkdownParser.ts#L35)
+Defined in: [from-markdown/MarkdownParser.ts:35](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/from-markdown/MarkdownParser.ts#L35)
 
 Create a parser with the given configuration. You can configure
 the markdown-it parser to parse the dialect you want, and provide
@@ -50,9 +50,9 @@ have the following properties:
 
 | Property                                    | Modifier             | Type                                                                                      | Defined in                                                                                                                                                                        |
 | ------------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-schema"></a> `schema`       | `protected readonly` | `Schema`                                                                                  | [from-markdown/MarkdownParser.ts:17](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/from-markdown/MarkdownParser.ts#L17) |
-| <a id="property-tokenizer"></a> `tokenizer` | `protected readonly` | `MarkdownIt`                                                                              | [from-markdown/MarkdownParser.ts:18](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/from-markdown/MarkdownParser.ts#L18) |
-| <a id="property-tokens"></a> `tokens`       | `protected readonly` | `Record`&lt;`string`, [`ParseSpec`](../../../types/ParseSpec/interfaces/ParseSpec.md)&gt; | [from-markdown/MarkdownParser.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/from-markdown/MarkdownParser.ts#L19) |
+| <a id="property-schema"></a> `schema`       | `protected readonly` | `Schema`                                                                                  | [from-markdown/MarkdownParser.ts:17](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/from-markdown/MarkdownParser.ts#L17) |
+| <a id="property-tokenizer"></a> `tokenizer` | `protected readonly` | `MarkdownIt`                                                                              | [from-markdown/MarkdownParser.ts:18](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/from-markdown/MarkdownParser.ts#L18) |
+| <a id="property-tokens"></a> `tokens`       | `protected readonly` | `Record`&lt;`string`, [`ParseSpec`](../../../types/ParseSpec/interfaces/ParseSpec.md)&gt; | [from-markdown/MarkdownParser.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/from-markdown/MarkdownParser.ts#L19) |
 
 ## Methods
 
@@ -62,7 +62,7 @@ have the following properties:
 parse(text, markdownEnv?): Node_2;
 ```
 
-Defined in: [from-markdown/MarkdownParser.ts:58](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/from-markdown/MarkdownParser.ts#L58)
+Defined in: [from-markdown/MarkdownParser.ts:58](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/from-markdown/MarkdownParser.ts#L58)
 
 Parse a string as [CommonMark](http://commonmark.org/) markup,
 and create a ProseMirror document as prescribed by this parser's

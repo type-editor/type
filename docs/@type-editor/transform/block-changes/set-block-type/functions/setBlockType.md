@@ -10,7 +10,7 @@
 function setBlockType(transform, from, to, type, attrs): void;
 ```
 
-Defined in: [packages/transform/src/block-changes/set-block-type.ts:28](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/block-changes/set-block-type.ts#L28)
+Defined in: [packages/transform/src/block-changes/set-block-type.ts:28](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/block-changes/set-block-type.ts#L28)
 
 Change the type of all textblocks in a range to a different type.
 

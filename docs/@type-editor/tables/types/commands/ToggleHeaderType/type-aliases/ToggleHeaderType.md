@@ -10,6 +10,6 @@
 type ToggleHeaderType = 'column' | 'row' | 'cell';
 ```
 
-Defined in: [tables/src/types/commands/ToggleHeaderType.ts:2](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/types/commands/ToggleHeaderType.ts#L2)
+Defined in: [tables/src/types/commands/ToggleHeaderType.ts:2](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/types/commands/ToggleHeaderType.ts#L2)
 
 The type of header to toggle

@@ -10,7 +10,7 @@
 function getIcon(root, icon, title, showLabel?, isLegacy?): HTMLElement;
 ```
 
-Defined in: [packages/menu/src/menubar/icons/get-icon.ts:38](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/icons/get-icon.ts#L38)
+Defined in: [packages/menu/src/menubar/icons/get-icon.ts:38](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/icons/get-icon.ts#L38)
 
 Creates an HTML element representation of an icon.
 Supports three icon types: SVG-based, DOM-based, and text-based.

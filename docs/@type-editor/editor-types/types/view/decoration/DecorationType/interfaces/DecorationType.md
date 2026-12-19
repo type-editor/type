@@ -6,7 +6,7 @@
 
 # Interface: DecorationType
 
-Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:12](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/decoration/DecorationType.ts#L12)
+Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:12](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/decoration/DecorationType.ts#L12)
 
 Interface representing the different types of decorations that can be applied to the editor.
 Each decoration type defines how it is mapped, validated, compared, and destroyed.
@@ -15,7 +15,7 @@ Each decoration type defines how it is mapped, validated, compared, and destroye
 
 | Property                          | Type                                                                    | Description                                                                 | Defined in                                                                                                                                                                                                                      |
 | --------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-spec"></a> `spec` | [`DecorationSpec`](../../DecorationSpec/type-aliases/DecorationSpec.md) | The specification object containing configuration for this decoration type. | [packages/editor-types/src/types/view/decoration/DecorationType.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/decoration/DecorationType.ts#L15) |
+| <a id="property-spec"></a> `spec` | [`DecorationSpec`](../../DecorationSpec/type-aliases/DecorationSpec.md) | The specification object containing configuration for this decoration type. | [packages/editor-types/src/types/view/decoration/DecorationType.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/decoration/DecorationType.ts#L15) |
 
 ## Methods
 
@@ -25,7 +25,7 @@ Each decoration type defines how it is mapped, validated, compared, and destroye
 destroy(dom): void;
 ```
 
-Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:47](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/decoration/DecorationType.ts#L47)
+Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:47](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/decoration/DecorationType.ts#L47)
 
 Performs cleanup when the decoration is removed.
 
@@ -47,7 +47,7 @@ Performs cleanup when the decoration is removed.
 eq(other): boolean;
 ```
 
-Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:41](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/decoration/DecorationType.ts#L41)
+Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:41](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/decoration/DecorationType.ts#L41)
 
 Checks if this decoration type is equal to another.
 
@@ -76,7 +76,7 @@ map(
 ): PmDecoration;
 ```
 
-Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/decoration/DecorationType.ts#L25)
+Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/decoration/DecorationType.ts#L25)
 
 Maps this decoration type through a change in the document.
 
@@ -107,7 +107,7 @@ valid(
 ): boolean;
 ```
 
-Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:34](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/decoration/DecorationType.ts#L34)
+Defined in: [packages/editor-types/src/types/view/decoration/DecorationType.ts:34](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/decoration/DecorationType.ts#L34)
 
 Validates that this decoration is still valid for the given node.
 

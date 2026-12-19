@@ -10,7 +10,7 @@
 function menuBarPlugin(options): Plugin_2;
 ```
 
-Defined in: [packages/menu/src/menu-bar-plugin.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-bar-plugin.ts#L20)
+Defined in: [packages/menu/src/menu-bar-plugin.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-bar-plugin.ts#L20)
 
 A plugin that will place a menu bar above the editor. Note that
 this involves wrapping the editor in an additional `<div>`.

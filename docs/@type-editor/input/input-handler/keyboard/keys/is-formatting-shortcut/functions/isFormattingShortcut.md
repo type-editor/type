@@ -10,7 +10,7 @@
 function isFormattingShortcut(key, inputState): boolean;
 ```
 
-Defined in: [input-handler/keyboard/keys/is-formatting-shortcut.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/keyboard/keys/is-formatting-shortcut.ts#L11)
+Defined in: [input-handler/keyboard/keys/is-formatting-shortcut.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/keyboard/keys/is-formatting-shortcut.ts#L11)
 
 Checks if the key combination is a formatting shortcut (Bold, Italic, Undo, Redo).
 

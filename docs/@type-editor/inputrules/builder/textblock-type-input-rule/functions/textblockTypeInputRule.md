@@ -12,7 +12,7 @@
 function textblockTypeInputRule(regexp, config): InputRule;
 ```
 
-Defined in: [builder/textblock-type-input-rule.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/builder/textblock-type-input-rule.ts#L25)
+Defined in: [builder/textblock-type-input-rule.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/builder/textblock-type-input-rule.ts#L25)
 
 Build an input rule that changes the type of a textblock when the
 matched text is typed into it. You'll usually want to start your
@@ -43,7 +43,7 @@ are passed on to the created rule.
 function textblockTypeInputRule(regexp, nodeType, getAttrs?): InputRule;
 ```
 
-Defined in: [builder/textblock-type-input-rule.ts:26](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/inputrules/src/builder/textblock-type-input-rule.ts#L26)
+Defined in: [builder/textblock-type-input-rule.ts:26](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/inputrules/src/builder/textblock-type-input-rule.ts#L26)
 
 Build an input rule that changes the type of a textblock when the
 matched text is typed into it. You'll usually want to start your

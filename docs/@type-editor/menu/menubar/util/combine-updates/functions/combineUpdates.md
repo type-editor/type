@@ -10,7 +10,7 @@
 function combineUpdates(updates, nodes): (state) => boolean;
 ```
 
-Defined in: [packages/menu/src/menubar/util/combine-updates.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/util/combine-updates.ts#L11)
+Defined in: [packages/menu/src/menubar/util/combine-updates.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/util/combine-updates.ts#L11)
 
 Combines multiple update functions into a single update function.
 Each update function controls the visibility of its corresponding node.

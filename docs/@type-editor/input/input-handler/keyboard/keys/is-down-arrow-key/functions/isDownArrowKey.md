@@ -10,7 +10,7 @@
 function isDownArrowKey(key, inputState): boolean;
 ```
 
-Defined in: [input-handler/keyboard/keys/is-down-arrow-key.ts:13](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/keyboard/keys/is-down-arrow-key.ts#L13)
+Defined in: [input-handler/keyboard/keys/is-down-arrow-key.ts:13](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/keyboard/keys/is-down-arrow-key.ts#L13)
 
 Checks if the key event represents a down arrow action.
 

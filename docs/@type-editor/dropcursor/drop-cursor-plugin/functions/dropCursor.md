@@ -10,7 +10,7 @@
 function dropCursor(options?): PmPlugin;
 ```
 
-Defined in: [drop-cursor-plugin.ts:35](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dropcursor/src/drop-cursor-plugin.ts#L35)
+Defined in: [drop-cursor-plugin.ts:35](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dropcursor/src/drop-cursor-plugin.ts#L35)
 
 Creates a plugin that displays a visual drop cursor indicator when content is dragged over the editor.
 

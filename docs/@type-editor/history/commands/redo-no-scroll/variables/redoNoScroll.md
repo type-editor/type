@@ -10,7 +10,7 @@
 const redoNoScroll: Command;
 ```
 
-Defined in: [commands/redo-no-scroll.ts:14](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/commands/redo-no-scroll.ts#L14)
+Defined in: [commands/redo-no-scroll.ts:14](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/commands/redo-no-scroll.ts#L14)
 
 A command function that redoes the last undone change without scrolling
 the selection into view.

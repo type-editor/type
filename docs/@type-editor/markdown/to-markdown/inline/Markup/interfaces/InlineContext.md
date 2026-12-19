@@ -6,7 +6,7 @@
 
 # Interface: InlineContext
 
-Defined in: [to-markdown/inline/Markup.ts:17](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/inline/Markup.ts#L17)
+Defined in: [to-markdown/inline/Markup.ts:17](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/inline/Markup.ts#L17)
 
 Inline content accumulated while serializing a textblock, together with the
 delimiters that still have to be checked for flanking problems.
@@ -15,6 +15,6 @@ delimiters that still have to be checked for flanking problems.
 
 | Property                              | Type                               | Defined in                                                                                                                                                                  |
 | ------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-markup"></a> `markup` | [`Markup`](../classes/Markup.md)[] | [to-markdown/inline/Markup.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/inline/Markup.ts#L19) |
-| <a id="property-start"></a> `start`   | `boolean`                          | [to-markdown/inline/Markup.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/inline/Markup.ts#L20) |
-| <a id="property-text"></a> `text`     | `string`                           | [to-markdown/inline/Markup.ts:18](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/to-markdown/inline/Markup.ts#L18) |
+| <a id="property-markup"></a> `markup` | [`Markup`](../classes/Markup.md)[] | [to-markdown/inline/Markup.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/inline/Markup.ts#L19) |
+| <a id="property-start"></a> `start`   | `boolean`                          | [to-markdown/inline/Markup.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/inline/Markup.ts#L20) |
+| <a id="property-text"></a> `text`     | `string`                           | [to-markdown/inline/Markup.ts:18](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/to-markdown/inline/Markup.ts#L18) |

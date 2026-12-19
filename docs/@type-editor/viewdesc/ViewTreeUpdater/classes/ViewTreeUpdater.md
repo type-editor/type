@@ -6,7 +6,7 @@
 
 # Class: ViewTreeUpdater
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L29)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L29)
 
 Helper class for incrementally updating a tree of mark descs and
 the widget and node descs inside of them.
@@ -31,7 +31,7 @@ new ViewTreeUpdater(
 ): ViewTreeUpdater;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:62](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L62)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:62](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L62)
 
 Creates a new ViewTreeUpdater.
 
@@ -57,7 +57,7 @@ Creates a new ViewTreeUpdater.
 get changed(): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:72](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L72)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:72](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L72)
 
 ##### Returns
 
@@ -76,7 +76,7 @@ addNode(
 ): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:290](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L290)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:290](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L290)
 
 Insert the node as a newly created node desc.
 
@@ -101,7 +101,7 @@ Insert the node as a newly created node desc.
 addTextblockHacks(): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:334](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L334)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:334](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L334)
 
 Make sure a textblock looks and behaves correctly in contentEditable.
 
@@ -121,7 +121,7 @@ On some browsers, also adds IMG separators to work around cursor bugs.
 destroyRemaining(): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:79](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L79)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:79](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L79)
 
 Destroy all remaining children in `this.top` from the current index onwards.
 
@@ -137,7 +137,7 @@ Destroy all remaining children in `this.top` from the current index onwards.
 findIndexWithChild(domNode): number;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:189](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L189)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:189](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L189)
 
 Find the index of the child that contains a given DOM node.
 
@@ -166,7 +166,7 @@ findNodeMatch(
 ): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:117](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L117)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:117](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L117)
 
 Try to find a node desc matching the given data. Skip over it and
 return true when successful.
@@ -194,7 +194,7 @@ True if a match was found and used
 placeWidget(widget, pos): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:309](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L309)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:309](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L309)
 
 Place a widget decoration at the current position.
 Reuses existing widget if it matches, otherwise creates a new one.
@@ -222,7 +222,7 @@ syncToMarks(
 ): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:97](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L97)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:97](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L97)
 
 Syncs the current stack of mark descs with the given array of marks.
 
@@ -260,7 +260,7 @@ updateNextNode(
 ): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:222](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L222)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:222](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L222)
 
 Try to update the next node, if any, to the given data. Checks
 pre-matches to avoid overwriting nodes that could still be used.
@@ -294,7 +294,7 @@ updateNodeAt(
 ): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:161](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L161)
+Defined in: [viewdesc/src/view-desc/ViewTreeUpdater.ts:161](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/ViewTreeUpdater.ts#L161)
 
 Try to update the node view at a specific index.
 

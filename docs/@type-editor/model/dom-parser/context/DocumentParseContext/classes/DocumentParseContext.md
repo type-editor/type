@@ -6,7 +6,7 @@
 
 # Class: DocumentParseContext
 
-Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:46](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/dom-parser/context/DocumentParseContext.ts#L46)
+Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:46](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/dom-parser/context/DocumentParseContext.ts#L46)
 
 Manages the state and operations for parsing DOM content into ProseMirror nodes.
 
@@ -32,7 +32,7 @@ new DocumentParseContext(
 ): DocumentParseContext;
 ```
 
-Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:104](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/dom-parser/context/DocumentParseContext.ts#L104)
+Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:104](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/dom-parser/context/DocumentParseContext.ts#L104)
 
 Creates a new parse context for converting DOM to ProseMirror nodes.
 
@@ -63,7 +63,7 @@ based on the provided options and whether parsing is open-ended.
 get currentPos(): number;
 ```
 
-Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:138](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/dom-parser/context/DocumentParseContext.ts#L138)
+Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:138](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/dom-parser/context/DocumentParseContext.ts#L138)
 
 Calculates the current document position based on content added so far.
 
@@ -102,7 +102,7 @@ and is used for tracking DOM position mappings.
 get top(): NodeParseContext;
 ```
 
-Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:123](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/dom-parser/context/DocumentParseContext.ts#L123)
+Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:123](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/dom-parser/context/DocumentParseContext.ts#L123)
 
 Gets the currently active node context at the top of the stack.
 
@@ -135,7 +135,7 @@ addAll(
 ): void;
 ```
 
-Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:165](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/dom-parser/context/DocumentParseContext.ts#L165)
+Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:165](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/dom-parser/context/DocumentParseContext.ts#L165)
 
 Parses and adds all child nodes from a DOM element to the current context.
 
@@ -171,7 +171,7 @@ finish():
   | Node;
 ```
 
-Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:195](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/dom-parser/context/DocumentParseContext.ts#L195)
+Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:195](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/dom-parser/context/DocumentParseContext.ts#L195)
 
 Completes the parsing process and returns the final result.
 
@@ -203,7 +203,7 @@ This method:
 matchesContext(context): boolean;
 ```
 
-Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:220](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/dom-parser/context/DocumentParseContext.ts#L220)
+Defined in: [packages/model/src/dom-parser/context/DocumentParseContext.ts:220](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/dom-parser/context/DocumentParseContext.ts#L220)
 
 Determines whether the given context string matches this context.
 

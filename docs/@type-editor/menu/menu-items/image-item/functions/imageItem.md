@@ -10,7 +10,7 @@
 function imageItem(title?, imgType?, figureType?, codeBlockNodeType?): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/image-item.ts:92](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/image-item.ts#L92)
+Defined in: [packages/menu/src/menu-items/image-item.ts:92](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/image-item.ts#L92)
 
 Creates a menu item for inserting and editing images in the editor.
 

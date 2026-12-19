@@ -10,7 +10,7 @@
 function insertCells(state, dispatch, tableStart, rect, cells): void;
 ```
 
-Defined in: [tables/src/copypaste/insert-cells.ts:42](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/copypaste/insert-cells.ts#L42)
+Defined in: [tables/src/copypaste/insert-cells.ts:42](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/copypaste/insert-cells.ts#L42)
 
 Inserts a rectangular area of cells into a table at a specified position.
 

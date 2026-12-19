@@ -10,7 +10,7 @@
 function selectionCollapsed(domSel): boolean;
 ```
 
-Defined in: [selection-collapsed.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/selection-util/src/selection/selection-collapsed.ts#L22)
+Defined in: [selection-collapsed.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/selection-util/src/selection/selection-collapsed.ts#L22)
 
 Checks if a DOM selection is collapsed (has no range).
 

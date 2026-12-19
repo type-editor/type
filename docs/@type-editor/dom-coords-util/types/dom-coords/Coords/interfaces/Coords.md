@@ -6,11 +6,11 @@
 
 # Interface: Coords
 
-Defined in: [types/dom-coords/Coords.ts:1](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/types/dom-coords/Coords.ts#L1)
+Defined in: [types/dom-coords/Coords.ts:1](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/types/dom-coords/Coords.ts#L1)
 
 ## Properties
 
 | Property                          | Type     | Defined in                                                                                                                                                                   |
 | --------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-left"></a> `left` | `number` | [types/dom-coords/Coords.ts:3](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/types/dom-coords/Coords.ts#L3) |
-| <a id="property-top"></a> `top`   | `number` | [types/dom-coords/Coords.ts:2](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/types/dom-coords/Coords.ts#L2) |
+| <a id="property-left"></a> `left` | `number` | [types/dom-coords/Coords.ts:3](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/types/dom-coords/Coords.ts#L3) |
+| <a id="property-top"></a> `top`   | `number` | [types/dom-coords/Coords.ts:2](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/types/dom-coords/Coords.ts#L2) |

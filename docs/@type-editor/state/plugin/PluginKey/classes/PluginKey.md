@@ -6,7 +6,7 @@
 
 # Class: PluginKey&lt;PluginState&gt;
 
-Defined in: [state/src/plugin/PluginKey.ts:13](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/plugin/PluginKey.ts#L13)
+Defined in: [state/src/plugin/PluginKey.ts:13](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/plugin/PluginKey.ts#L13)
 
 A key is used to [tag](#state.PluginSpec.key) plugins in a way
 that makes it possible to find them, given an editor state.
@@ -35,7 +35,7 @@ active in a state.
 new PluginKey<PluginState>(name?): PluginKey<PluginState>;
 ```
 
-Defined in: [state/src/plugin/PluginKey.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/plugin/PluginKey.ts#L20)
+Defined in: [state/src/plugin/PluginKey.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/plugin/PluginKey.ts#L20)
 
 Create a plugin key.
 
@@ -63,7 +63,7 @@ Create a plugin key.
 get key(): string;
 ```
 
-Defined in: [state/src/plugin/PluginKey.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/plugin/PluginKey.ts#L25)
+Defined in: [state/src/plugin/PluginKey.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/plugin/PluginKey.ts#L25)
 
 ##### Returns
 
@@ -81,7 +81,7 @@ Defined in: [state/src/plugin/PluginKey.ts:25](https://github.com/type-editor/ty
 protected createKey(name): string;
 ```
 
-Defined in: [state/src/plugin/PluginBase.ts:10](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/plugin/PluginBase.ts#L10)
+Defined in: [state/src/plugin/PluginBase.ts:10](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/plugin/PluginBase.ts#L10)
 
 Creates a unique key by appending a counter to the given name.
 Each call with the same name increments the counter.
@@ -108,7 +108,7 @@ Each call with the same name increments the counter.
 get(state): PmPlugin<PluginState>;
 ```
 
-Defined in: [state/src/plugin/PluginKey.ts:33](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/plugin/PluginKey.ts#L33)
+Defined in: [state/src/plugin/PluginKey.ts:33](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/plugin/PluginKey.ts#L33)
 
 Get the active plugin with this key, if any, from an editor
 state.
@@ -135,7 +135,7 @@ state.
 getState(state): PluginState;
 ```
 
-Defined in: [state/src/plugin/PluginKey.ts:53](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/plugin/PluginKey.ts#L53)
+Defined in: [state/src/plugin/PluginKey.ts:53](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/plugin/PluginKey.ts#L53)
 
 Get the plugin's state from an editor state.
 

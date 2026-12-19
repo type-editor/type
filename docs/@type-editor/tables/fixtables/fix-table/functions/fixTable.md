@@ -10,7 +10,7 @@
 function fixTable(state, table, tablePos, transaction): PmTransaction;
 ```
 
-Defined in: [tables/src/fixtables/fix-table.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/fixtables/fix-table.ts#L22)
+Defined in: [tables/src/fixtables/fix-table.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/fixtables/fix-table.ts#L22)
 
 Fix the given table, if necessary. Will append to the transaction
 it was given, if non-null, or create a new one if necessary.

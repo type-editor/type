@@ -10,7 +10,7 @@
 function setCellAttr(name, value): Command;
 ```
 
-Defined in: [tables/src/commands/set-cell-attr.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/commands/set-cell-attr.ts#L20)
+Defined in: [tables/src/commands/set-cell-attr.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/commands/set-cell-attr.ts#L20)
 
 Creates a command that sets a specific attribute to a given value on the selected cell(s).
 

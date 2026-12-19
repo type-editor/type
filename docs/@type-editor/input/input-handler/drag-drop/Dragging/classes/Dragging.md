@@ -6,7 +6,7 @@
 
 # Class: Dragging
 
-Defined in: [input-handler/drag-drop/Dragging.ts:9](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/drag-drop/Dragging.ts#L9)
+Defined in: [input-handler/drag-drop/Dragging.ts:9](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/drag-drop/Dragging.ts#L9)
 
 Represents an active drag operation, storing information about what
 is being dragged and whether it's a move or copy operation.
@@ -27,7 +27,7 @@ new Dragging(
 ): Dragging;
 ```
 
-Defined in: [input-handler/drag-drop/Dragging.ts:26](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/drag-drop/Dragging.ts#L26)
+Defined in: [input-handler/drag-drop/Dragging.ts:26](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/drag-drop/Dragging.ts#L26)
 
 Creates a new Dragging instance.
 
@@ -57,7 +57,7 @@ Error if nodeSelection is provided but is not a NodeSelection
 get move(): boolean;
 ```
 
-Defined in: [input-handler/drag-drop/Dragging.ts:41](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/drag-drop/Dragging.ts#L41)
+Defined in: [input-handler/drag-drop/Dragging.ts:41](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/drag-drop/Dragging.ts#L41)
 
 Whether this is a move operation
 
@@ -79,7 +79,7 @@ Whether this is a move operation
 get nodeSelection(): PmSelection;
 ```
 
-Defined in: [input-handler/drag-drop/Dragging.ts:46](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/drag-drop/Dragging.ts#L46)
+Defined in: [input-handler/drag-drop/Dragging.ts:46](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/drag-drop/Dragging.ts#L46)
 
 The node selection being dragged, if any
 
@@ -101,7 +101,7 @@ The node selection being dragged, if any
 get slice(): Slice;
 ```
 
-Defined in: [input-handler/drag-drop/Dragging.ts:36](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/drag-drop/Dragging.ts#L36)
+Defined in: [input-handler/drag-drop/Dragging.ts:36](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/drag-drop/Dragging.ts#L36)
 
 The content slice being dragged
 

@@ -10,7 +10,7 @@
 const defaultMarkdownParser: MarkdownParser;
 ```
 
-Defined in: [from-markdown/default-markdown-parser.ts:13](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/from-markdown/default-markdown-parser.ts#L13)
+Defined in: [from-markdown/default-markdown-parser.ts:13](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/from-markdown/default-markdown-parser.ts#L13)
 
 A default markdown parser instance configured to parse CommonMark
 without HTML support, using the markdown schema.

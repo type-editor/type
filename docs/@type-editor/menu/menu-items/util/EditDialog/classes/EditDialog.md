@@ -6,7 +6,7 @@
 
 # Class: EditDialog
 
-Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:58](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/EditDialog.ts#L58)
+Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:58](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/EditDialog.ts#L58)
 
 A utility class for creating and managing modal dialogs in the editor.
 Provides a fluent API for building dialog content with rows and custom HTML.
@@ -44,7 +44,7 @@ new EditDialog(): EditDialog;
 add(content): EditDialog;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:163](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/EditDialog.ts#L163)
+Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:163](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/EditDialog.ts#L163)
 
 Adds custom HTML content to the current dialog page.
 Can be chained for fluent API usage.
@@ -75,7 +75,7 @@ addListener(
 ): void;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:90](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/EditDialog.ts#L90)
+Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:90](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/EditDialog.ts#L90)
 
 Adds an event listener to a DOM element and tracks it for cleanup.
 Supports element IDs, direct element references, or the string 'window'.
@@ -107,7 +107,7 @@ If domElement is null or undefined
 addPage(label): EditDialog;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:194](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/EditDialog.ts#L194)
+Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:194](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/EditDialog.ts#L194)
 
 Adds a new page to the dialog with a tab button.
 Each page can contain different content and is accessible via tab navigation.
@@ -133,7 +133,7 @@ The current EditDialog instance for chaining
 addRow(content): EditDialog;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:178](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/EditDialog.ts#L178)
+Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:178](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/EditDialog.ts#L178)
 
 Adds a content row to the dialog with proper wrapper elements.
 Can be chained for fluent API usage.
@@ -160,7 +160,7 @@ The current EditDialog instance for chaining
 close(editorView): void;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:140](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/EditDialog.ts#L140)
+Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:140](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/EditDialog.ts#L140)
 
 Closes the dialog and cleans up all event listeners.
 Returns focus to the editor view.
@@ -187,7 +187,7 @@ open(
 ): void;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:120](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menu-items/util/EditDialog.ts#L120)
+Defined in: [packages/menu/src/menu-items/util/EditDialog.ts:120](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menu-items/util/EditDialog.ts#L120)
 
 Opens the dialog in the editor view.
 Creates the dialog element, positions it, and displays it as a modal (if supported).

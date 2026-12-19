@@ -6,7 +6,7 @@
 
 # Class: PmMapResult
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:32](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L32)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:32](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L32)
 
 An object representing a mapped position with additional information about the mapping.
 
@@ -53,7 +53,7 @@ new PmMapResult(
 ): PmMapResult;
 ```
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:85](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L85)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:85](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L85)
 
 Create a mapping result object.
 
@@ -92,7 +92,7 @@ const resultWithRecover = new MapResult(10, DeletionInfo.AFTER, 12345);
 get deleted(): boolean;
 ```
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:214](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L214)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:214](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L214)
 
 Indicates whether the position was deleted during the transformation.
 
@@ -142,7 +142,7 @@ deleteMap.mapResult(20, 1).deleted; // false
 get deletedAcross(): boolean;
 ```
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:310](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L310)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:310](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L310)
 
 Indicates whether a deletion spanned across the position.
 
@@ -191,7 +191,7 @@ deleteMap.mapResult(30, 1).deletedAcross; // false (no deletion here)
 get deletedAfter(): boolean;
 ```
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:277](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L277)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:277](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L277)
 
 Indicates whether content immediately after the mapped position was deleted.
 
@@ -239,7 +239,7 @@ deleteMap.mapResult(12, 1).deletedAfter; // true (ACROSS flag set)
 get deletedBefore(): boolean;
 ```
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:246](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L246)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:246](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L246)
 
 Indicates whether content immediately before the mapped position was deleted.
 
@@ -287,7 +287,7 @@ deleteMap.mapResult(8, 1).deletedBefore; // true (ACROSS flag set)
 get delInfo(): number;
 ```
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:145](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L145)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:145](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L145)
 
 Bitwise flags indicating what content was deleted at the mapped position.
 
@@ -339,7 +339,7 @@ A non-negative integer representing the bitwise combination of flags.
 get pos(): number;
 ```
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:110](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L110)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:110](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L110)
 
 The mapped position in the transformed document.
 
@@ -377,7 +377,7 @@ The mapped position as a non-negative integer.
 get recover(): number;
 ```
 
-Defined in: [packages/transform/src/change-map/PmMapResult.ts:181](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-map/PmMapResult.ts#L181)
+Defined in: [packages/transform/src/change-map/PmMapResult.ts:181](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-map/PmMapResult.ts#L181)
 
 Recovery value for mapping through mirrored transformations, or `null`.
 

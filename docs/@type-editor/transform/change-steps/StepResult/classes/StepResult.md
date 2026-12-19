@@ -6,7 +6,7 @@
 
 # Class: StepResult
 
-Defined in: [packages/transform/src/change-steps/StepResult.ts:9](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/StepResult.ts#L9)
+Defined in: [packages/transform/src/change-steps/StepResult.ts:9](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/StepResult.ts#L9)
 
 The result of [applying](#transform.Step.apply) a step. Contains either a
 new document or a failure value.
@@ -23,7 +23,7 @@ new document or a failure value.
 new StepResult(doc, failed): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/StepResult.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/StepResult.ts#L19)
+Defined in: [packages/transform/src/change-steps/StepResult.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/StepResult.ts#L19)
 
 **`Internal`**
 
@@ -48,7 +48,7 @@ Defined in: [packages/transform/src/change-steps/StepResult.ts:19](https://githu
 get doc(): Node_2;
 ```
 
-Defined in: [packages/transform/src/change-steps/StepResult.ts:28](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/StepResult.ts#L28)
+Defined in: [packages/transform/src/change-steps/StepResult.ts:28](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/StepResult.ts#L28)
 
 ##### Returns
 
@@ -68,7 +68,7 @@ Defined in: [packages/transform/src/change-steps/StepResult.ts:28](https://githu
 get failed(): string;
 ```
 
-Defined in: [packages/transform/src/change-steps/StepResult.ts:32](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/StepResult.ts#L32)
+Defined in: [packages/transform/src/change-steps/StepResult.ts:32](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/StepResult.ts#L32)
 
 ##### Returns
 
@@ -86,7 +86,7 @@ Defined in: [packages/transform/src/change-steps/StepResult.ts:32](https://githu
 static fail(message): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/StepResult.ts:55](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/StepResult.ts#L55)
+Defined in: [packages/transform/src/change-steps/StepResult.ts:55](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/StepResult.ts#L55)
 
 Create a failed step result.
 
@@ -115,7 +115,7 @@ static fromReplace(
 ): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/StepResult.ts:73](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/StepResult.ts#L73)
+Defined in: [packages/transform/src/change-steps/StepResult.ts:73](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/StepResult.ts#L73)
 
 Call [`Node.replace`](#model.Node.replace) with the given
 arguments. Create a successful result if it succeeds, and a
@@ -144,7 +144,7 @@ A StepResult indicating success or failure.
 static ok(doc): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/StepResult.ts:42](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/StepResult.ts#L42)
+Defined in: [packages/transform/src/change-steps/StepResult.ts:42](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/StepResult.ts#L42)
 
 Create a successful step result.
 

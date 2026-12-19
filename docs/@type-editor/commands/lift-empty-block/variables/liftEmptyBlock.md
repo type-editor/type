@@ -10,7 +10,7 @@
 const liftEmptyBlock: Command;
 ```
 
-Defined in: [lift-empty-block.ts:53](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/lift-empty-block.ts#L53)
+Defined in: [lift-empty-block.ts:53](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/lift-empty-block.ts#L53)
 
 Lifts an empty textblock out of its parent structure.
 

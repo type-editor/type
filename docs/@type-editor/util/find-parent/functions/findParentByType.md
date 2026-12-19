@@ -10,7 +10,7 @@
 function findParentByType(selection, nodeType): FindParentResult;
 ```
 
-Defined in: [find-parent.ts:62](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/util/src/find-parent.ts#L62)
+Defined in: [find-parent.ts:62](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/util/src/find-parent.ts#L62)
 
 Finds the nearest ancestor node of a specific type.
 

@@ -10,7 +10,7 @@
 function inSameTable($cellA, $cellB): boolean;
 ```
 
-Defined in: [tables/src/utils/in-same-table.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/utils/in-same-table.ts#L22)
+Defined in: [tables/src/utils/in-same-table.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/utils/in-same-table.ts#L22)
 
 Checks if two cell positions are within the same table.
 

@@ -10,7 +10,7 @@
 function findDiff(oldFragment, newFragment, pos, preferredPos, preferredSide): DocumentChange;
 ```
 
-Defined in: [parse-change/find-diff.ts:51](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-change-util/src/dom-change/parse-change/find-diff.ts#L51)
+Defined in: [parse-change/find-diff.ts:51](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-change-util/src/dom-change/parse-change/find-diff.ts#L51)
 
 Finds the difference between two fragments and returns the positions of the change.
 

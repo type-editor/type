@@ -6,7 +6,7 @@
 
 # Interface: MarkdownSerializeOptions
 
-Defined in: [types/MarkdownSerializerOptions.ts:2](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/types/MarkdownSerializerOptions.ts#L2)
+Defined in: [types/MarkdownSerializerOptions.ts:2](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/types/MarkdownSerializerOptions.ts#L2)
 
 ## Extended by
 
@@ -16,4 +16,4 @@ Defined in: [types/MarkdownSerializerOptions.ts:2](https://github.com/type-edito
 
 | Property                                       | Type      | Description                                                                                                                                      | Defined in                                                                                                                                                                            |
 | ---------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-tightlists"></a> `tightLists?` | `boolean` | Whether to render lists in a tight style. This can be overridden on a node level by specifying a tight attribute on the node. Defaults to false. | [types/MarkdownSerializerOptions.ts:8](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/markdown/src/types/MarkdownSerializerOptions.ts#L8) |
+| <a id="property-tightlists"></a> `tightLists?` | `boolean` | Whether to render lists in a tight style. This can be overridden on a node level by specifying a tight attribute on the node. Defaults to false. | [types/MarkdownSerializerOptions.ts:8](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/markdown/src/types/MarkdownSerializerOptions.ts#L8) |

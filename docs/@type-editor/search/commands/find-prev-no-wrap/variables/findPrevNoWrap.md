@@ -10,7 +10,7 @@
 const findPrevNoWrap: Command;
 ```
 
-Defined in: [commands/find-prev-no-wrap.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/search/src/commands/find-prev-no-wrap.ts#L11)
+Defined in: [commands/find-prev-no-wrap.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/search/src/commands/find-prev-no-wrap.ts#L11)
 
 Find the previous instance of the search query and move the
 selection to it. Don't wrap at the start of the document or search

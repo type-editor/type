@@ -6,7 +6,7 @@
 
 # Interface: DocumentRange
 
-Defined in: [types/DocumentRange.ts:4](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/search/src/types/DocumentRange.ts#L4)
+Defined in: [types/DocumentRange.ts:4](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/search/src/types/DocumentRange.ts#L4)
 
 Represents a range in the document.
 
@@ -14,5 +14,5 @@ Represents a range in the document.
 
 | Property                          | Type     | Defined in                                                                                                                                                  |
 | --------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-from"></a> `from` | `number` | [types/DocumentRange.ts:5](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/search/src/types/DocumentRange.ts#L5) |
-| <a id="property-to"></a> `to`     | `number` | [types/DocumentRange.ts:6](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/search/src/types/DocumentRange.ts#L6) |
+| <a id="property-from"></a> `from` | `number` | [types/DocumentRange.ts:5](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/search/src/types/DocumentRange.ts#L5) |
+| <a id="property-to"></a> `to`     | `number` | [types/DocumentRange.ts:6](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/search/src/types/DocumentRange.ts#L6) |

@@ -6,7 +6,7 @@
 
 # Class: GapCursor
 
-Defined in: [gapcursor/src/GapCursor.ts:51](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L51)
+Defined in: [gapcursor/src/GapCursor.ts:51](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L51)
 
 Represents a gap cursor selection - a cursor positioned between block nodes
 where regular text selection is not possible.
@@ -43,7 +43,7 @@ gap cursors don't represent a range but a single point between nodes.
 new GapCursor($pos): GapCursor;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:61](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L61)
+Defined in: [gapcursor/src/GapCursor.ts:61](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L61)
 
 Creates a new gap cursor at the given position.
 
@@ -368,7 +368,7 @@ Defined in: state/dist/index.d.ts:182
 get type(): string;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:66](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L66)
+Defined in: [gapcursor/src/GapCursor.ts:66](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L66)
 
 ##### Returns
 
@@ -432,7 +432,7 @@ Defined in: state/dist/index.d.ts:187
 content(): Slice;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:544](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L544)
+Defined in: [gapcursor/src/GapCursor.ts:544](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L544)
 
 Returns the content covered by this selection.
 
@@ -461,7 +461,7 @@ An empty slice.
 eq(other): boolean;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:556](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L556)
+Defined in: [gapcursor/src/GapCursor.ts:556](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L556)
 
 Tests whether this gap cursor is equal to another selection.
 
@@ -495,7 +495,7 @@ True if both selections are gap cursors at the same position, false otherwise.
 getBookmark(): SelectionBookmark;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:580](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L580)
+Defined in: [gapcursor/src/GapCursor.ts:580](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L580)
 
 Creates a bookmark for this gap cursor.
 
@@ -590,7 +590,7 @@ Defined in: state/dist/index.d.ts:199
 map(doc, mapping): Selection_2;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:531](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L531)
+Defined in: [gapcursor/src/GapCursor.ts:531](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L531)
 
 Maps this gap cursor through a document transformation.
 
@@ -627,7 +627,7 @@ A new selection at the mapped position (gap cursor if valid, or nearest selectio
 replace(): void;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:595](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L595)
+Defined in: [gapcursor/src/GapCursor.ts:595](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L595)
 
 Replaces the content covered by this selection.
 
@@ -662,7 +662,7 @@ the transaction's `insert` method at the cursor's position instead.
 replaceWith(): void;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:610](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L610)
+Defined in: [gapcursor/src/GapCursor.ts:610](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L610)
 
 Replaces the selection with a node.
 
@@ -697,7 +697,7 @@ the transaction's `insert` method at the cursor's position instead.
 toJSON(): SelectionJSON;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:568](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L568)
+Defined in: [gapcursor/src/GapCursor.ts:568](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L568)
 
 Serializes this gap cursor to a JSON representation.
 
@@ -838,7 +838,7 @@ static findGapCursorFrom(
 ): ResolvedPos;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:139](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L139)
+Defined in: [gapcursor/src/GapCursor.ts:139](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L139)
 
 Searches for a valid gap cursor position starting from the given position.
 
@@ -881,7 +881,7 @@ const nextGap = GapCursor.findGapCursorFrom($currentPos, 1, true);
 static fromJSON(doc, json): GapCursor;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:78](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L78)
+Defined in: [gapcursor/src/GapCursor.ts:78](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L78)
 
 Deserializes a gap cursor from its JSON representation.
 
@@ -1115,7 +1115,7 @@ Defined in: state/dist/index.d.ts:195
 static valid($pos): boolean;
 ```
 
-Defined in: [gapcursor/src/GapCursor.ts:97](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/gapcursor/src/GapCursor.ts#L97)
+Defined in: [gapcursor/src/GapCursor.ts:97](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/gapcursor/src/GapCursor.ts#L97)
 
 Checks whether a gap cursor is valid at the given position.
 

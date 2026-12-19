@@ -10,7 +10,7 @@
 type MenuElementInput = (MenuElement | null)[] | MenuItem | Dropdown | DropdownLegacy | undefined;
 ```
 
-Defined in: [packages/menu/src/MenuBarBuilder.ts:16](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/MenuBarBuilder.ts#L16)
+Defined in: [packages/menu/src/MenuBarBuilder.ts:16](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/MenuBarBuilder.ts#L16)
 
 Accepted input types for a single menu element entry in a group or dropdown.
 Arrays of `MenuElement` are flattened, while falsy values (`null`, `undefined`) are ignored.

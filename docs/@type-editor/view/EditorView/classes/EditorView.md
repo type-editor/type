@@ -6,7 +6,7 @@
 
 # Class: EditorView
 
-Defined in: [EditorView.ts:67](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L67)
+Defined in: [EditorView.ts:67](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L67)
 
 An editor view manages the DOM structure that represents an
 editable document. Its state and behavior are determined by its
@@ -32,7 +32,7 @@ The view is responsible for:
 new EditorView(editorContainer, props): EditorView;
 ```
 
-Defined in: [EditorView.ts:213](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L213)
+Defined in: [EditorView.ts:213](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L213)
 
 Create a view. `place` may be a DOM node that the editor should
 be appended to, a function that will place it into the document,
@@ -81,7 +81,7 @@ const view = new EditorView({ mount: document.querySelector('#editor') }, { stat
 get composing(): boolean;
 ```
 
-Defined in: [EditorView.ts:500](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L500)
+Defined in: [EditorView.ts:500](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L500)
 
 Holds `true` when a
 [composition](https://w3c.github.io/uievents/#events-compositionevents)
@@ -108,7 +108,7 @@ get cursorWrapper(): {
 };
 ```
 
-Defined in: [EditorView.ts:395](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L395)
+Defined in: [EditorView.ts:395](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L395)
 
 The cursor wrapper widget decoration used to display stored marks
 when the cursor is at a position with no text.
@@ -124,8 +124,8 @@ when the cursor is at a position with no text.
 
 | Name   | Type           | Defined in                                                                                                                                  |
 | ------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `deco` | `PmDecoration` | [EditorView.ts:395](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L395) |
-| `dom`  | `Node`         | [EditorView.ts:395](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L395) |
+| `deco` | `PmDecoration` | [EditorView.ts:395](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L395) |
+| `dom`  | `Node`         | [EditorView.ts:395](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L395) |
 
 #### Implementation of
 
@@ -141,7 +141,7 @@ when the cursor is at a position with no text.
 get docView(): NodeViewDesc;
 ```
 
-Defined in: [EditorView.ts:410](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L410)
+Defined in: [EditorView.ts:410](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L410)
 
 The document view descriptor, representing the entire document's
 DOM structure.
@@ -164,7 +164,7 @@ DOM structure.
 get dom(): HTMLElement;
 ```
 
-Defined in: [EditorView.ts:461](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L461)
+Defined in: [EditorView.ts:461](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L461)
 
 The editor's DOM node. This is the element that should be placed
 in the document.
@@ -187,7 +187,7 @@ in the document.
 get domObserver(): DOMObserver;
 ```
 
-Defined in: [EditorView.ts:484](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L484)
+Defined in: [EditorView.ts:484](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L484)
 
 **`Internal`**
 
@@ -211,7 +211,7 @@ The DOM observer that watches for external changes to the editor DOM.
 get dragging(): Dragging;
 ```
 
-Defined in: [EditorView.ts:445](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L445)
+Defined in: [EditorView.ts:445](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L445)
 
 When editor content is being dragged, this contains information
 about the dragged slice and whether it is being copied or moved.
@@ -227,7 +227,7 @@ At any other time, it is null.
 set dragging(dragging): void;
 ```
 
-Defined in: [EditorView.ts:453](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L453)
+Defined in: [EditorView.ts:453](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L453)
 
 Sets the current dragging state.
 
@@ -255,7 +255,7 @@ Sets the current dragging state.
 get editable(): boolean;
 ```
 
-Defined in: [EditorView.ts:468](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L468)
+Defined in: [EditorView.ts:468](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L468)
 
 Indicates whether the editor is currently editable.
 
@@ -277,7 +277,7 @@ Indicates whether the editor is currently editable.
 get focused(): boolean;
 ```
 
-Defined in: [EditorView.ts:362](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L362)
+Defined in: [EditorView.ts:362](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L362)
 
 **`Internal`**
 
@@ -293,7 +293,7 @@ Indicates whether the view currently has focus.
 set focused(focused): void;
 ```
 
-Defined in: [EditorView.ts:371](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L371)
+Defined in: [EditorView.ts:371](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L371)
 
 **`Internal`**
 
@@ -323,7 +323,7 @@ Sets the focused state of the view.
 get input(): InputState;
 ```
 
-Defined in: [EditorView.ts:476](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L476)
+Defined in: [EditorView.ts:476](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L476)
 
 **`Internal`**
 
@@ -347,7 +347,7 @@ The input state handler, managing keyboard and mouse input.
 get isDestroyed(): boolean;
 ```
 
-Defined in: [EditorView.ts:509](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L509)
+Defined in: [EditorView.ts:509](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L509)
 
 This is true when the view has been
 [destroyed](#view.EditorView.destroy) (and thus should not be
@@ -371,7 +371,7 @@ used anymore).
 get lastSelectedViewDesc(): ViewDesc;
 ```
 
-Defined in: [EditorView.ts:418](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L418)
+Defined in: [EditorView.ts:418](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L418)
 
 **`Internal`**
 
@@ -387,7 +387,7 @@ The view descriptor that was last selected (for internal use).
 set lastSelectedViewDesc(lastSelectedViewDesc): void;
 ```
 
-Defined in: [EditorView.ts:427](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L427)
+Defined in: [EditorView.ts:427](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L427)
 
 **`Internal`**
 
@@ -417,7 +417,7 @@ Sets the last selected view descriptor.
 get markCursor(): readonly Mark[];
 ```
 
-Defined in: [EditorView.ts:379](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L379)
+Defined in: [EditorView.ts:379](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L379)
 
 The marks that should be applied to the next input. This is used
 to represent stored marks in a zero-width position.
@@ -432,7 +432,7 @@ readonly `Mark`[]
 set markCursor(markCursor): void;
 ```
 
-Defined in: [EditorView.ts:387](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L387)
+Defined in: [EditorView.ts:387](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L387)
 
 Sets the marks to be applied to the next input.
 
@@ -460,7 +460,7 @@ Sets the marks to be applied to the next input.
 get nodeViews(): Readonly<NodeViewSet>;
 ```
 
-Defined in: [EditorView.ts:402](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L402)
+Defined in: [EditorView.ts:402](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L402)
 
 The set of node and mark view constructors currently in use.
 
@@ -482,7 +482,7 @@ The set of node and mark view constructors currently in use.
 get props(): Readonly<DirectEditorProps>;
 ```
 
-Defined in: [EditorView.ts:288](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L288)
+Defined in: [EditorView.ts:288](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L288)
 
 The view's current [props](#view.EditorProps).
 Returns a frozen copy of the props with the current state.
@@ -505,7 +505,7 @@ Returns a frozen copy of the props with the current state.
 get root(): Document | ShadowRoot;
 ```
 
-Defined in: [EditorView.ts:307](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L307)
+Defined in: [EditorView.ts:307](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L307)
 
 Get the document root in which the editor exists. This will
 usually be the top-level `document`, but might be a [shadow
@@ -530,7 +530,7 @@ root if the editor is inside one.
 get state(): PmEditorState;
 ```
 
-Defined in: [EditorView.ts:491](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L491)
+Defined in: [EditorView.ts:491](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L491)
 
 The view's current editor state.
 
@@ -552,7 +552,7 @@ The view's current editor state.
 get trackWrites(): Node;
 ```
 
-Defined in: [EditorView.ts:436](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L436)
+Defined in: [EditorView.ts:436](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L436)
 
 **`Internal`**
 
@@ -575,7 +575,7 @@ detect if it gets removed during updates.
 addPlugin(plugin): void;
 ```
 
-Defined in: [EditorView.ts:583](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L583)
+Defined in: [EditorView.ts:583](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L583)
 
 Dynamically adds a plugin to the editor view. The plugin must not have
 state components (state, filterTransaction, or appendTransaction) - such
@@ -618,7 +618,7 @@ view.addPlugin(myPlugin);
 clearTrackWrites(): void;
 ```
 
-Defined in: [EditorView.ts:599](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L599)
+Defined in: [EditorView.ts:599](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L599)
 
 **`Internal`**
 
@@ -645,7 +645,7 @@ coordsAtPos(pos, side?): {
 };
 ```
 
-Defined in: [EditorView.ts:880](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L880)
+Defined in: [EditorView.ts:880](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L880)
 
 Returns the viewport rectangle at a given document position.
 `left` and `right` will be the same number, as this returns a
@@ -676,10 +676,10 @@ An object with left, right, top, and bottom properties
 
 | Name     | Type     | Defined in                                                                                                                                  |
 | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bottom` | `number` | [EditorView.ts:880](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L880) |
-| `left`   | `number` | [EditorView.ts:880](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L880) |
-| `right`  | `number` | [EditorView.ts:880](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L880) |
-| `top`    | `number` | [EditorView.ts:880](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L880) |
+| `bottom` | `number` | [EditorView.ts:880](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L880) |
+| `left`   | `number` | [EditorView.ts:880](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L880) |
+| `right`  | `number` | [EditorView.ts:880](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L880) |
+| `top`    | `number` | [EditorView.ts:880](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L880) |
 
 #### Example
 
@@ -706,7 +706,7 @@ tooltip.style.top = rect.bottom + 'px';
 destroy(): void;
 ```
 
-Defined in: [EditorView.ts:1014](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L1014)
+Defined in: [EditorView.ts:1014](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L1014)
 
 Removes the editor from the DOM and destroys all [node
 views](#view.NodeView). After calling this method, the view
@@ -739,7 +739,7 @@ componentWillUnmount() {
 dispatch(transaction): void;
 ```
 
-Defined in: [EditorView.ts:1109](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L1109)
+Defined in: [EditorView.ts:1109](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L1109)
 
 Dispatch a transaction. Will call
 [`dispatchTransaction`](#view.DirectEditorProps.dispatchTransaction)
@@ -782,7 +782,7 @@ view.dispatch(view.state.transaction.deleteSelection());
 dispatchEvent(event): void;
 ```
 
-Defined in: [EditorView.ts:1047](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L1047)
+Defined in: [EditorView.ts:1047](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L1047)
 
 Used for testing. Dispatches a DOM event to the input state handler.
 
@@ -811,7 +811,7 @@ domAtPos(pos, side?): {
 };
 ```
 
-Defined in: [EditorView.ts:898](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L898)
+Defined in: [EditorView.ts:898](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L898)
 
 Find the DOM position that corresponds to the given document
 position. When `side` is negative, find the position as close as
@@ -842,8 +842,8 @@ An object with the DOM node and offset
 
 | Name     | Type     | Defined in                                                                                                                                  |
 | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `node`   | `Node`   | [EditorView.ts:898](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L898) |
-| `offset` | `number` | [EditorView.ts:898](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L898) |
+| `node`   | `Node`   | [EditorView.ts:898](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L898) |
+| `offset` | `number` | [EditorView.ts:898](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L898) |
 
 #### Implementation of
 
@@ -857,7 +857,7 @@ An object with the DOM node and offset
 domSelection(): Selection;
 ```
 
-Defined in: [EditorView.ts:1084](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L1084)
+Defined in: [EditorView.ts:1084](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L1084)
 
 Gets the current DOM selection object.
 
@@ -879,7 +879,7 @@ The DOM selection object, or null if not available
 domSelectionRange(): DOMSelectionRange;
 ```
 
-Defined in: [EditorView.ts:1056](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L1056)
+Defined in: [EditorView.ts:1056](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L1056)
 
 Gets the current DOM selection range, with workarounds for Safari shadow DOM.
 
@@ -901,7 +901,7 @@ The DOM selection range with focus and anchor information
 endOfTextblock(dir, state?): boolean;
 ```
 
-Defined in: [EditorView.ts:956](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L956)
+Defined in: [EditorView.ts:956](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L956)
 
 Find out whether the selection is at the end of a textblock when
 moving in a given direction. When, for example, given `'left'`,
@@ -935,7 +935,7 @@ true if at the end of a textblock in the given direction
 focus(): void;
 ```
 
-Defined in: [EditorView.ts:812](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L812)
+Defined in: [EditorView.ts:812](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L812)
 
 Focus the editor.
 
@@ -966,7 +966,7 @@ view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, po
 hasFocus(): boolean;
 ```
 
-Defined in: [EditorView.ts:793](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L793)
+Defined in: [EditorView.ts:793](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L793)
 
 Query whether the view has focus.
 
@@ -997,7 +997,7 @@ if (view.hasFocus()) {
 nodeDOM(pos): Node;
 ```
 
-Defined in: [EditorView.ts:915](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L915)
+Defined in: [EditorView.ts:915](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L915)
 
 Find the DOM node that represents the document node after the
 given position. May return `null` when the position doesn't point
@@ -1032,7 +1032,7 @@ The DOM node at the position, or null if not found or inside opaque view
 pasteHTML(html, event?): boolean;
 ```
 
-Defined in: [EditorView.ts:969](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L969)
+Defined in: [EditorView.ts:969](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L969)
 
 Run the editor's paste logic with the given HTML string. The
 `event`, if given, will be passed to the
@@ -1063,7 +1063,7 @@ true if the paste was handled
 pasteText(text, event?): boolean;
 ```
 
-Defined in: [EditorView.ts:980](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L980)
+Defined in: [EditorView.ts:980](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L980)
 
 Run the editor's paste logic with the given plain-text input.
 
@@ -1096,7 +1096,7 @@ posAtCoords(coords): {
 };
 ```
 
-Defined in: [EditorView.ts:852](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L852)
+Defined in: [EditorView.ts:852](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L852)
 
 Given a pair of viewport coordinates, return the document
 position that corresponds to them. May return null if the given
@@ -1128,9 +1128,9 @@ An object with pos and inside properties, or null if outside editor
 
 | Name       | Type               | Defined in                                                                                                                                  |
 | ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `affinity` | `-1` \| `0` \| `1` | [EditorView.ts:852](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L852) |
-| `inside`   | `number`           | [EditorView.ts:852](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L852) |
-| `pos`      | `number`           | [EditorView.ts:852](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L852) |
+| `affinity` | `-1` \| `0` \| `1` | [EditorView.ts:852](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L852) |
+| `inside`   | `number`           | [EditorView.ts:852](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L852) |
+| `pos`      | `number`           | [EditorView.ts:852](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L852) |
 
 #### Example
 
@@ -1160,7 +1160,7 @@ posAtDOM(
 ): number;
 ```
 
-Defined in: [EditorView.ts:936](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L936)
+Defined in: [EditorView.ts:936](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L936)
 
 Find the document position that corresponds to a given DOM
 position. (Whenever possible, it is preferable to inspect the
@@ -1201,7 +1201,7 @@ If the DOM position is not inside the editor
 scrollToSelection(): void;
 ```
 
-Defined in: [EditorView.ts:680](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L680)
+Defined in: [EditorView.ts:680](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L680)
 
 Scrolls the current selection into view if it's not already visible.
 
@@ -1225,7 +1225,7 @@ serializeForClipboard(slice): {
 };
 ```
 
-Defined in: [EditorView.ts:995](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L995)
+Defined in: [EditorView.ts:995](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L995)
 
 Serialize the given slice as it would be if it was copied from
 this editor. Returns a DOM element that contains a
@@ -1254,9 +1254,9 @@ An object containing the DOM representation, text, and transformed slice
 
 | Name    | Type          | Defined in                                                                                                                                  |
 | ------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dom`   | `HTMLElement` | [EditorView.ts:995](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L995) |
-| `slice` | `Slice`       | [EditorView.ts:995](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L995) |
-| `text`  | `string`      | [EditorView.ts:995](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L995) |
+| `dom`   | `HTMLElement` | [EditorView.ts:995](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L995) |
+| `slice` | `Slice`       | [EditorView.ts:995](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L995) |
+| `text`  | `string`      | [EditorView.ts:995](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L995) |
 
 #### Implementation of
 
@@ -1270,7 +1270,7 @@ An object containing the DOM representation, text, and transformed slice
 setProps(props): void;
 ```
 
-Defined in: [EditorView.ts:651](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L651)
+Defined in: [EditorView.ts:651](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L651)
 
 Update the view by updating existing props object with the object
 given as argument. Equivalent to `view.update(Object.assign({},
@@ -1300,7 +1300,7 @@ view.props, props))`.
 someProp<PropName, Result>(propName, callbackFunc): Result;
 ```
 
-Defined in: [EditorView.ts:729](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L729)
+Defined in: [EditorView.ts:729](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L729)
 
 Goes over the values of a prop, first those provided directly,
 then those from plugins given to the view, then from plugins in
@@ -1351,7 +1351,7 @@ const decos = view.someProp('decorations');
 someProp<PropName>(propName): NonNullable<EditorProps<any>[PropName]>;
 ```
 
-Defined in: [EditorView.ts:734](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L734)
+Defined in: [EditorView.ts:734](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L734)
 
 Goes over the values of a prop, first those provided directly,
 then those from plugins given to the view, then from plugins in
@@ -1402,7 +1402,7 @@ const decos = view.someProp('decorations');
 toHtml(): string;
 ```
 
-Defined in: [EditorView.ts:548](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L548)
+Defined in: [EditorView.ts:548](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L548)
 
 Converts the editor content to an HTML string with ProseMirror-specific
 classes removed. This provides a clean HTML representation suitable for
@@ -1435,7 +1435,7 @@ document.getElementById('preview').innerHTML = html;
 toJSON(pluginFields?): string;
 ```
 
-Defined in: [EditorView.ts:529](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L529)
+Defined in: [EditorView.ts:529](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L529)
 
 Serializes the current editor state to a JSON string.
 
@@ -1474,7 +1474,7 @@ localStorage.setItem('editorState', json);
 update(props): void;
 ```
 
-Defined in: [EditorView.ts:619](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L619)
+Defined in: [EditorView.ts:619](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L619)
 
 Update the view's props. Will immediately cause an update to
 the DOM.
@@ -1512,7 +1512,7 @@ view.update({
 updateRoot(): void;
 ```
 
-Defined in: [EditorView.ts:825](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L825)
+Defined in: [EditorView.ts:825](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L825)
 
 When an existing editor view is moved to a new document or
 shadow tree, call this to make it recompute its root.
@@ -1533,7 +1533,7 @@ shadow tree, call this to make it recompute its root.
 updateState(state): void;
 ```
 
-Defined in: [EditorView.ts:673](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L673)
+Defined in: [EditorView.ts:673](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L673)
 
 Update the editor's `state` prop, without touching any of the
 other props.
@@ -1575,7 +1575,7 @@ static fromHTML(
 ): EditorView;
 ```
 
-Defined in: [EditorView.ts:259](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L259)
+Defined in: [EditorView.ts:259](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L259)
 
 #### Parameters
 
@@ -1607,7 +1607,7 @@ static fromJSON(
 ): EditorView;
 ```
 
-Defined in: [EditorView.ts:249](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/EditorView.ts#L249)
+Defined in: [EditorView.ts:249](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/EditorView.ts#L249)
 
 #### Parameters
 

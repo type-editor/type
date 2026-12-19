@@ -10,7 +10,7 @@
 function deleteTable(state, dispatch?): boolean;
 ```
 
-Defined in: [tables/src/commands/delete-table.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/commands/delete-table.ts#L15)
+Defined in: [tables/src/commands/delete-table.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/commands/delete-table.ts#L15)
 
 Deletes the table containing the current selection.
 

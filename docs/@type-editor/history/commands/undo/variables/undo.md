@@ -10,7 +10,7 @@
 const undo: Command;
 ```
 
-Defined in: [commands/undo.ts:21](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/commands/undo.ts#L21)
+Defined in: [commands/undo.ts:21](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/commands/undo.ts#L21)
 
 A command function that undoes the last change, if any.
 

@@ -6,7 +6,7 @@
 
 # Class: DOMObserver
 
-Defined in: [dom-observer/DOMObserver.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L19)
+Defined in: [dom-observer/DOMObserver.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L19)
 
 Observes DOM changes and selection changes in a ProseMirror editor view.
 This class bridges between native browser events and ProseMirror's state management,
@@ -24,7 +24,7 @@ ensuring that external DOM modifications are properly synchronized with the edit
 new DOMObserver(view, handleDOMChange): DOMObserver;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:53](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L53)
+Defined in: [dom-observer/DOMObserver.ts:53](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L53)
 
 Creates a new DOM observer.
 
@@ -49,7 +49,7 @@ Creates a new DOM observer.
 get currentSelection(): SelectionState;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:84](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L84)
+Defined in: [dom-observer/DOMObserver.ts:84](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L84)
 
 Gets the current cached selection state.
 
@@ -73,7 +73,7 @@ The current selection state
 get flushingSoon(): number;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:68](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L68)
+Defined in: [dom-observer/DOMObserver.ts:68](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L68)
 
 Gets the timeout ID for pending flush operation.
 
@@ -97,7 +97,7 @@ The timeout ID, or -1 if no flush is scheduled
 get lastChangedTextNode(): Text;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:76](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L76)
+Defined in: [dom-observer/DOMObserver.ts:76](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L76)
 
 Gets the last text node that was modified.
 
@@ -121,7 +121,7 @@ The last changed text node or null
 get requiresGeckoHackNode(): boolean;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:88](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L88)
+Defined in: [dom-observer/DOMObserver.ts:88](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L88)
 
 ##### Returns
 
@@ -139,7 +139,7 @@ Defined in: [dom-observer/DOMObserver.ts:88](https://github.com/type-editor/type
 connectSelection(): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:212](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L212)
+Defined in: [dom-observer/DOMObserver.ts:212](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L212)
 
 Starts listening to selection change events.
 
@@ -159,7 +159,7 @@ Starts listening to selection change events.
 disconnectSelection(): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:220](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L220)
+Defined in: [dom-observer/DOMObserver.ts:220](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L220)
 
 Stops listening to selection change events.
 
@@ -179,7 +179,7 @@ Stops listening to selection change events.
 flush(): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:265](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L265)
+Defined in: [dom-observer/DOMObserver.ts:265](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L265)
 
 Processes all pending mutations and synchronizes the editor state.
 This is the main entry point for DOM change handling.
@@ -200,7 +200,7 @@ This is the main entry point for DOM change handling.
 flushSoon(): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:96](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L96)
+Defined in: [dom-observer/DOMObserver.ts:96](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L96)
 
 Schedules a flush operation to process pending mutations after a short delay.
 This helps batch multiple rapid changes together for better performance.
@@ -221,7 +221,7 @@ This helps batch multiple rapid changes together for better performance.
 forceFlush(always?): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:112](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L112)
+Defined in: [dom-observer/DOMObserver.ts:112](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L112)
 
 Cancels any pending flush and immediately processes all mutations.
 
@@ -247,7 +247,7 @@ Cancels any pending flush and immediately processes all mutations.
 pendingRecords(): MutationRecord[];
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:253](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L253)
+Defined in: [dom-observer/DOMObserver.ts:253](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L253)
 
 Retrieves all pending mutation records and returns the current queue.
 
@@ -269,7 +269,7 @@ Array of pending mutation records
 setCurSelection(): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:245](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L245)
+Defined in: [dom-observer/DOMObserver.ts:245](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L245)
 
 Updates the cached current selection from the DOM.
 
@@ -289,7 +289,7 @@ Updates the cached current selection from the DOM.
 start(): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:126](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L126)
+Defined in: [dom-observer/DOMObserver.ts:126](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L126)
 
 Starts observing DOM and selection changes.
 This should be called when the editor becomes active.
@@ -310,7 +310,7 @@ This should be called when the editor becomes active.
 stop(): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:177](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L177)
+Defined in: [dom-observer/DOMObserver.ts:177](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L177)
 
 Stops observing DOM and selection changes.
 Any pending mutations are flushed asynchronously.
@@ -331,7 +331,7 @@ Any pending mutations are flushed asynchronously.
 stopped<T>(f): T;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:161](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L161)
+Defined in: [dom-observer/DOMObserver.ts:161](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L161)
 
 Runs the given function with the observer stopped, restarting it afterwards.
 Does nothing special when the observer isn't currently running.
@@ -366,7 +366,7 @@ The return value of `f`
 suppressSelectionUpdates(): void;
 ```
 
-Defined in: [dom-observer/DOMObserver.ts:229](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/view/src/dom-observer/DOMObserver.ts#L229)
+Defined in: [dom-observer/DOMObserver.ts:229](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/view/src/dom-observer/DOMObserver.ts#L229)
 
 Temporarily suppresses selection updates for 50ms.
 This is useful when programmatically changing the selection.

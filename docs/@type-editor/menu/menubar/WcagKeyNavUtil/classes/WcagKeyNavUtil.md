@@ -6,7 +6,7 @@
 
 # Class: WcagKeyNavUtil
 
-Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:2](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/WcagKeyNavUtil.ts#L2)
+Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:2](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/WcagKeyNavUtil.ts#L2)
 
 ## Constructors
 
@@ -20,7 +20,7 @@ new WcagKeyNavUtil(
 ): WcagKeyNavUtil;
 ```
 
-Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:25](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/WcagKeyNavUtil.ts#L25)
+Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:25](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/WcagKeyNavUtil.ts#L25)
 
 #### Parameters
 
@@ -38,7 +38,7 @@ Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:25](https://github.com/
 
 | Property                                                                            | Modifier                 | Type | Default value | Defined in                                                                                                                                                                        |
 | ----------------------------------------------------------------------------------- | ------------------------ | ---- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-synthetic_event_button_number"></a> `SYNTHETIC_EVENT_BUTTON_NUMBER` | `public static readonly` | `42` | `42`          | [packages/menu/src/menubar/WcagKeyNavUtil.ts:6](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/WcagKeyNavUtil.ts#L6) |
+| <a id="property-synthetic_event_button_number"></a> `SYNTHETIC_EVENT_BUTTON_NUMBER` | `public static readonly` | `42` | `42`          | [packages/menu/src/menubar/WcagKeyNavUtil.ts:6](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/WcagKeyNavUtil.ts#L6) |
 
 ## Methods
 
@@ -48,7 +48,7 @@ Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:25](https://github.com/
 activateFirstItem(): void;
 ```
 
-Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:137](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/WcagKeyNavUtil.ts#L137)
+Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:137](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/WcagKeyNavUtil.ts#L137)
 
 #### Returns
 
@@ -62,7 +62,7 @@ Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:137](https://github.com
 addArrowKeyNavigation(): void;
 ```
 
-Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:34](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/WcagKeyNavUtil.ts#L34)
+Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:34](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/WcagKeyNavUtil.ts#L34)
 
 #### Returns
 
@@ -76,7 +76,7 @@ Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:34](https://github.com/
 destroy(): void;
 ```
 
-Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:145](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/menu/src/menubar/WcagKeyNavUtil.ts#L145)
+Defined in: [packages/menu/src/menubar/WcagKeyNavUtil.ts:145](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/menu/src/menubar/WcagKeyNavUtil.ts#L145)
 
 Clean up event listeners to prevent memory leaks.
 Should be called when the navigation is no longer needed.

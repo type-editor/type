@@ -6,7 +6,7 @@
 
 # Class: NodeType
 
-Defined in: [decoration/NodeType.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L19)
+Defined in: [decoration/NodeType.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L19)
 
 Node decoration type that applies styling or attributes to an entire
 node in the document. Node decorations span exactly one node.
@@ -32,7 +32,7 @@ They wrap the entire node's DOM representation.
 new NodeType(attrs, spec?): NodeType;
 ```
 
-Defined in: [decoration/NodeType.ts:31](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L31)
+Defined in: [decoration/NodeType.ts:31](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L31)
 
 Creates a new node decoration type.
 
@@ -55,8 +55,8 @@ Creates a new node decoration type.
 
 | Property                                                                                | Modifier                    | Type                              | Default value | Description                                                              | Inherited from                                                                                                                                                                                                                          | Defined in                                                                                                                                                                                    |
 | --------------------------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-side"></a> `side`                                                       | `readonly`                  | `0`                               | `0`           | Node decorations have no side preference since they wrap an entire node. | -                                                                                                                                                                                                                                       | [decoration/NodeType.ts:46](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L46)                             |
-| <a id="property-empty_decoration_widget_options"></a> `EMPTY_DECORATION_WIDGET_OPTIONS` | `protected static readonly` | `Record`&lt;`string`, `never`&gt; | `{}`          | Empty options object used as default to avoid repeated allocations       | [`AbstractDecorationType`](../../AbstractDecorationType/classes/AbstractDecorationType.md).[`EMPTY_DECORATION_WIDGET_OPTIONS`](../../AbstractDecorationType/classes/AbstractDecorationType.md#property-empty_decoration_widget_options) | [decoration/AbstractDecorationType.ts:12](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/AbstractDecorationType.ts#L12) |
+| <a id="property-side"></a> `side`                                                       | `readonly`                  | `0`                               | `0`           | Node decorations have no side preference since they wrap an entire node. | -                                                                                                                                                                                                                                       | [decoration/NodeType.ts:46](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L46)                             |
+| <a id="property-empty_decoration_widget_options"></a> `EMPTY_DECORATION_WIDGET_OPTIONS` | `protected static readonly` | `Record`&lt;`string`, `never`&gt; | `{}`          | Empty options object used as default to avoid repeated allocations       | [`AbstractDecorationType`](../../AbstractDecorationType/classes/AbstractDecorationType.md).[`EMPTY_DECORATION_WIDGET_OPTIONS`](../../AbstractDecorationType/classes/AbstractDecorationType.md#property-empty_decoration_widget_options) | [decoration/AbstractDecorationType.ts:12](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/AbstractDecorationType.ts#L12) |
 
 ## Accessors
 
@@ -68,7 +68,7 @@ Creates a new node decoration type.
 get attrs(): DecorationAttrs;
 ```
 
-Defined in: [decoration/NodeType.ts:37](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L37)
+Defined in: [decoration/NodeType.ts:37](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L37)
 
 ##### Returns
 
@@ -84,7 +84,7 @@ Defined in: [decoration/NodeType.ts:37](https://github.com/type-editor/type/blob
 get spec(): NodeDecorationOptions;
 ```
 
-Defined in: [decoration/NodeType.ts:53](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L53)
+Defined in: [decoration/NodeType.ts:53](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L53)
 
 Get the specification object for this node decoration.
 
@@ -106,7 +106,7 @@ The node decoration options and configuration
 protected compareObjs(a, b): boolean;
 ```
 
-Defined in: [decoration/AbstractDecorationType.ts:22](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/AbstractDecorationType.ts#L22)
+Defined in: [decoration/AbstractDecorationType.ts:22](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/AbstractDecorationType.ts#L22)
 
 Deep comparison of two objects to check if they have the same properties
 and values. This is used to determine if two decoration specs are equal.
@@ -136,7 +136,7 @@ True if objects are equal, false otherwise
 destroy(): void;
 ```
 
-Defined in: [decoration/NodeType.ts:114](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L114)
+Defined in: [decoration/NodeType.ts:114](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L114)
 
 Clean up this decoration. Node decorations have no cleanup needed.
 
@@ -156,7 +156,7 @@ Clean up this decoration. Node decorations have no cleanup needed.
 eq(other): boolean;
 ```
 
-Defined in: [decoration/NodeType.ts:104](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L104)
+Defined in: [decoration/NodeType.ts:104](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L104)
 
 Check if this node type is equal to another decoration type.
 
@@ -189,7 +189,7 @@ map(
 ): PmDecoration;
 ```
 
-Defined in: [decoration/NodeType.ts:66](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L66)
+Defined in: [decoration/NodeType.ts:66](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L66)
 
 Map this decoration through a document change.
 
@@ -224,7 +224,7 @@ valid(
 ): boolean;
 ```
 
-Defined in: [decoration/NodeType.ts:91](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/decoration/src/decoration/NodeType.ts#L91)
+Defined in: [decoration/NodeType.ts:91](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/decoration/src/decoration/NodeType.ts#L91)
 
 Check if this node decoration is valid for the given node and span.
 A node decoration is valid only if it spans exactly one non-text node.

@@ -10,7 +10,7 @@
 function normalizeSelection(state, transaction, allowTableNodeSelection): PmTransaction;
 ```
 
-Defined in: [tables/src/cellselection/normalize-selection.ts:29](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/normalize-selection.ts#L29)
+Defined in: [tables/src/cellselection/normalize-selection.ts:29](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/normalize-selection.ts#L29)
 
 Normalizes table-related selections to ensure consistent behavior.
 

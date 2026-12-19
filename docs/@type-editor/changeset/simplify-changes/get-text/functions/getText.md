@@ -10,7 +10,7 @@
 function getText(fragment, start, end): string;
 ```
 
-Defined in: [simplify-changes/get-text.ts:16](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/changeset/src/simplify-changes/get-text.ts#L16)
+Defined in: [simplify-changes/get-text.ts:16](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/changeset/src/simplify-changes/get-text.ts#L16)
 
 Extracts text content from a document fragment range.
 

@@ -6,7 +6,7 @@
 
 # Interface: PmPlugin&lt;PluginState&gt;
 
-Defined in: [packages/editor-types/src/types/state/plugin/PmPlugin.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L11)
+Defined in: [packages/editor-types/src/types/state/plugin/PmPlugin.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L11)
 
 Plugins bundle functionality that can be added to an editor.
 They are part of the [editor state](#state.EditorState) and
@@ -22,9 +22,9 @@ may influence that state and the view that contains it.
 
 | Property                            | Modifier   | Type                                                                                                                       | Defined in                                                                                                                                                                                                    |
 | ----------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-key"></a> `key`     | `readonly` | `string`                                                                                                                   | [packages/editor-types/src/types/state/plugin/PmPlugin.ts:14](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L14) |
-| <a id="property-props"></a> `props` | `readonly` | [`EditorProps`](../../../../view/editor-view/EditorProps/interfaces/EditorProps.md)&lt;`PmPlugin`&lt;`PluginState`&gt;&gt; | [packages/editor-types/src/types/state/plugin/PmPlugin.ts:13](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L13) |
-| <a id="property-spec"></a> `spec`   | `readonly` | [`PluginSpec`](../../PluginSpec/interfaces/PluginSpec.md)&lt;`PluginState`&gt;                                             | [packages/editor-types/src/types/state/plugin/PmPlugin.ts:15](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L15) |
+| <a id="property-key"></a> `key`     | `readonly` | `string`                                                                                                                   | [packages/editor-types/src/types/state/plugin/PmPlugin.ts:14](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L14) |
+| <a id="property-props"></a> `props` | `readonly` | [`EditorProps`](../../../../view/editor-view/EditorProps/interfaces/EditorProps.md)&lt;`PmPlugin`&lt;`PluginState`&gt;&gt; | [packages/editor-types/src/types/state/plugin/PmPlugin.ts:13](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L13) |
+| <a id="property-spec"></a> `spec`   | `readonly` | [`PluginSpec`](../../PluginSpec/interfaces/PluginSpec.md)&lt;`PluginState`&gt;                                             | [packages/editor-types/src/types/state/plugin/PmPlugin.ts:15](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L15) |
 
 ## Methods
 
@@ -34,7 +34,7 @@ may influence that state and the view that contains it.
 getState(state): PluginState;
 ```
 
-Defined in: [packages/editor-types/src/types/state/plugin/PmPlugin.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L20)
+Defined in: [packages/editor-types/src/types/state/plugin/PmPlugin.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/state/plugin/PmPlugin.ts#L20)
 
 Extract the plugin's state field from an editor state.
 

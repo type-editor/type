@@ -6,13 +6,13 @@
 
 # Interface: DOMSelectionRange
 
-Defined in: [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:1](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L1)
+Defined in: [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:1](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L1)
 
 ## Properties
 
 | Property                                          | Type     | Defined in                                                                                                                                                                                                            |
 | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-anchornode"></a> `anchorNode`     | `Node`   | [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:3](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L3) |
-| <a id="property-anchoroffset"></a> `anchorOffset` | `number` | [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:3](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L3) |
-| <a id="property-focusnode"></a> `focusNode`       | `Node`   | [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:2](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L2) |
-| <a id="property-focusoffset"></a> `focusOffset`   | `number` | [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:2](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L2) |
+| <a id="property-anchornode"></a> `anchorNode`     | `Node`   | [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:3](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L3) |
+| <a id="property-anchoroffset"></a> `anchorOffset` | `number` | [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:3](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L3) |
+| <a id="property-focusnode"></a> `focusNode`       | `Node`   | [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:2](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L2) |
+| <a id="property-focusoffset"></a> `focusOffset`   | `number` | [packages/editor-types/src/types/view/dom/DOMSelectionRange.ts:2](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/editor-types/src/types/view/dom/DOMSelectionRange.ts#L2) |

@@ -16,7 +16,7 @@ type DOMOutputSpec =
     | DOMOutputSpecArray;
 ```
 
-Defined in: [packages/model/src/types/dom-parser/DOMOutputSpec.ts:23](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/types/dom-parser/DOMOutputSpec.ts#L23)
+Defined in: [packages/model/src/types/dom-parser/DOMOutputSpec.ts:23](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/types/dom-parser/DOMOutputSpec.ts#L23)
 
 A description of a DOM structure. Can be either a DOM element, a
 `{dom, contentDOM}` object, or an array.

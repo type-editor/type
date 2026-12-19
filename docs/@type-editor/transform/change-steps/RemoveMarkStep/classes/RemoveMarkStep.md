@@ -6,7 +6,7 @@
 
 # Class: RemoveMarkStep
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:23](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L23)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:23](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L23)
 
 A step that removes a mark from all inline content between two positions.
 
@@ -37,7 +37,7 @@ new RemoveMarkStep(
 ): RemoveMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:35](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L35)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:35](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L35)
 
 Create a mark-removing step.
 
@@ -67,7 +67,7 @@ Create a mark-removing step.
 get from(): number;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:42](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L42)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:42](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L42)
 
 ##### Returns
 
@@ -79,7 +79,7 @@ Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:42](https://g
 set from(from): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:46](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L46)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:46](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L46)
 
 ##### Parameters
 
@@ -101,7 +101,7 @@ Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:46](https://g
 get mark(): Mark;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:60](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L60)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:60](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L60)
 
 ##### Returns
 
@@ -113,7 +113,7 @@ Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:60](https://g
 set mark(mark): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:64](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L64)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:64](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L64)
 
 ##### Parameters
 
@@ -135,7 +135,7 @@ Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:64](https://g
 get to(): number;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:50](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L50)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:50](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L50)
 
 ##### Returns
 
@@ -147,7 +147,7 @@ Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:50](https://g
 set to(to): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:54](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L54)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:54](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L54)
 
 ##### Parameters
 
@@ -167,7 +167,7 @@ Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:54](https://g
 apply(doc): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:104](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L104)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:104](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L104)
 
 Apply this step to a document, removing the mark from all inline content in the range.
 
@@ -198,7 +198,7 @@ A StepResult indicating success (with the modified document) or failure (with er
 getMap(): StepMap;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L86)
+Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L86)
 
 Get the step map that represents the changes made by this step,
 and which can be used to transform between positions in the old
@@ -222,7 +222,7 @@ A StepMap describing the position changes, or StepMap.empty if no changes.
 invert(doc): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:125](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L125)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:125](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L125)
 
 Create an inverted version of this step that adds the mark back.
 
@@ -253,7 +253,7 @@ An AddMarkStep that undoes this step by adding the mark back.
 map(mapping): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:145](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L145)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:145](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L145)
 
 Map this step through a mappable object, adjusting positions.
 
@@ -289,7 +289,7 @@ protected mapFragment(
 ): Fragment;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L144)
+Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L144)
 
 Recursively map over inline nodes in a fragment, applying a callback function.
 
@@ -323,7 +323,7 @@ A new fragment with transformed nodes, preserving the structure.
 merge(other): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:165](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L165)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:165](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L165)
 
 Try to merge this step with another step for optimization.
 
@@ -355,7 +355,7 @@ A merged RemoveMarkStep covering the combined range if compatible, or null if th
 toJSON(): StepJSON;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:184](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L184)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:184](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L184)
 
 Serialize this step to JSON for storage or transmission.
 
@@ -379,7 +379,7 @@ The JSON representation of this step including stepType, mark, from, and to prop
 static fromJSON(schema, json): RemoveMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:79](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/RemoveMarkStep.ts#L79)
+Defined in: [packages/transform/src/change-steps/RemoveMarkStep.ts:79](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/RemoveMarkStep.ts#L79)
 
 Deserialize a RemoveMarkStep from its JSON representation.
 
@@ -415,7 +415,7 @@ When the JSON is invalid, positions are negative, from \> to, or mark is missing
 static registerStep(jsonId, stepClass): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/change-steps/Step.ts#L61)
+Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/change-steps/Step.ts#L61)
 
 To be able to serialize steps to JSON, each step needs a string
 ID to attach to its JSON representation. Use this method to

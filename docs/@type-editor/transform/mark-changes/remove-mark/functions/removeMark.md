@@ -10,7 +10,7 @@
 function removeMark(transform, from, to, mark?): void;
 ```
 
-Defined in: [packages/transform/src/mark-changes/remove-mark.ts:41](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/transform/src/mark-changes/remove-mark.ts#L41)
+Defined in: [packages/transform/src/mark-changes/remove-mark.ts:41](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/transform/src/mark-changes/remove-mark.ts#L41)
 
 Remove marks from inline nodes between two positions.
 

@@ -10,7 +10,7 @@
 function compareDeep<T>(value1, value2): boolean;
 ```
 
-Defined in: [packages/model/src/elements/util/compare-deep.ts:36](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/model/src/elements/util/compare-deep.ts#L36)
+Defined in: [packages/model/src/elements/util/compare-deep.ts:36](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/model/src/elements/util/compare-deep.ts#L36)
 
 Performs a deep equality comparison between two values.
 

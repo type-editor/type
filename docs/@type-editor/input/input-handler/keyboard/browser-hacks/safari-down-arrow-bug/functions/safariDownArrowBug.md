@@ -10,7 +10,7 @@
 function safariDownArrowBug(view): boolean;
 ```
 
-Defined in: [input-handler/keyboard/browser-hacks/safari-down-arrow-bug.ts:16](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/keyboard/browser-hacks/safari-down-arrow-bug.ts#L16)
+Defined in: [input-handler/keyboard/browser-hacks/safari-down-arrow-bug.ts:16](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/keyboard/browser-hacks/safari-down-arrow-bug.ts#L16)
 
 Workaround for Safari down arrow bug.
 

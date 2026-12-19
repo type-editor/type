@@ -6,7 +6,7 @@
 
 # Class: Item
 
-Defined in: [state/Branch.ts:24](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L24)
+Defined in: [state/Branch.ts:24](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L24)
 
 Represents a single item in the history branch.
 
@@ -26,7 +26,7 @@ new Item(
 ): Item;
 ```
 
-Defined in: [state/Branch.ts:41](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L41)
+Defined in: [state/Branch.ts:41](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L41)
 
 Creates a new history item.
 
@@ -53,7 +53,7 @@ Creates a new history item.
 get map(): PmStepMap;
 ```
 
-Defined in: [state/Branch.ts:54](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L54)
+Defined in: [state/Branch.ts:54](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L54)
 
 Gets the position map for this item.
 
@@ -71,7 +71,7 @@ Gets the position map for this item.
 get mirrorOffset(): number;
 ```
 
-Defined in: [state/Branch.ts:75](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L75)
+Defined in: [state/Branch.ts:75](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L75)
 
 Gets the mirror offset for this item, if any.
 
@@ -89,7 +89,7 @@ Gets the mirror offset for this item, if any.
 get selection(): SelectionBookmark;
 ```
 
-Defined in: [state/Branch.ts:68](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L68)
+Defined in: [state/Branch.ts:68](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L68)
 
 Gets the selection bookmark for this item, if any.
 
@@ -107,7 +107,7 @@ Gets the selection bookmark for this item, if any.
 get step(): PmStep;
 ```
 
-Defined in: [state/Branch.ts:61](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L61)
+Defined in: [state/Branch.ts:61](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L61)
 
 Gets the step (change) for this item, if any.
 
@@ -123,7 +123,7 @@ Gets the step (change) for this item, if any.
 merge(other): Item;
 ```
 
-Defined in: [state/Branch.ts:88](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/history/src/state/Branch.ts#L88)
+Defined in: [state/Branch.ts:88](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/history/src/state/Branch.ts#L88)
 
 Attempts to merge this item with another item.
 

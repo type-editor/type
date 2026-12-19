@@ -10,7 +10,7 @@
 function findDirection(view, pos): 'rtl' | 'ltr';
 ```
 
-Defined in: [input-handler/keyboard/util/find-direction.ts:16](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/keyboard/util/find-direction.ts#L16)
+Defined in: [input-handler/keyboard/util/find-direction.ts:16](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/keyboard/util/find-direction.ts#L16)
 
 Determines the text direction (LTR or RTL) at a specific position in the document.
 

@@ -10,7 +10,7 @@
 function captureKeyDown(view, event): boolean;
 ```
 
-Defined in: [input-handler/keyboard/key-down-handler.ts:118](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/keyboard/key-down-handler.ts#L118)
+Defined in: [input-handler/keyboard/key-down-handler.ts:118](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/keyboard/key-down-handler.ts#L118)
 
 Captures and handles key down events in the editor, intercepting certain key combinations
 to provide custom behavior for navigation, deletion, and selection operations.

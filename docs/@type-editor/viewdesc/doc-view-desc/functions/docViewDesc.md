@@ -10,7 +10,7 @@
 function docViewDesc(doc, outerDeco, innerDeco, dom, view): NodeViewDesc;
 ```
 
-Defined in: [viewdesc/src/view-desc/doc-view-desc.ts:19](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/viewdesc/src/view-desc/doc-view-desc.ts#L19)
+Defined in: [viewdesc/src/view-desc/doc-view-desc.ts:19](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/viewdesc/src/view-desc/doc-view-desc.ts#L19)
 
 Create a view desc for the top-level document node, to be exported
 and used by the view class.

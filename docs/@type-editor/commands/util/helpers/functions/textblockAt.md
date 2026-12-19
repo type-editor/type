@@ -10,7 +10,7 @@
 function textblockAt(node, side, only?): boolean;
 ```
 
-Defined in: [util/helpers.ts:181](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/commands/src/util/helpers.ts#L181)
+Defined in: [util/helpers.ts:181](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/commands/src/util/helpers.ts#L181)
 
 Checks if a node contains a textblock at its start or end.
 

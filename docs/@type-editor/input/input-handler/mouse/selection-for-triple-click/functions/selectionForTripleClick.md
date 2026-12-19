@@ -10,7 +10,7 @@
 function selectionForTripleClick(doc, inside, selectNodes): PmSelection;
 ```
 
-Defined in: [input-handler/mouse/selection-for-triple-click.ts:14](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/input/src/input-handler/mouse/selection-for-triple-click.ts#L14)
+Defined in: [input-handler/mouse/selection-for-triple-click.ts:14](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/input/src/input-handler/mouse/selection-for-triple-click.ts#L14)
 
 Computes the selection for a triple click: the content of the nearest
 textblock, or (when `selectNodes` is true) the nearest selectable node.

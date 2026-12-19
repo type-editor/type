@@ -6,7 +6,7 @@
 
 # Class: CellBookmark
 
-Defined in: [tables/src/cellselection/CellBookmark.ts:17](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellBookmark.ts#L17)
+Defined in: [tables/src/cellselection/CellBookmark.ts:17](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellBookmark.ts#L17)
 
 A bookmark for a CellSelection that can survive document changes.
 
@@ -26,7 +26,7 @@ to recreate the original CellSelection or fall back to a nearby selection.
 new CellBookmark(anchor, head): CellBookmark;
 ```
 
-Defined in: [tables/src/cellselection/CellBookmark.ts:30](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellBookmark.ts#L30)
+Defined in: [tables/src/cellselection/CellBookmark.ts:30](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellBookmark.ts#L30)
 
 Creates a new CellBookmark.
 
@@ -49,7 +49,7 @@ Creates a new CellBookmark.
 map(mapping): CellBookmark;
 ```
 
-Defined in: [tables/src/cellselection/CellBookmark.ts:41](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellBookmark.ts#L41)
+Defined in: [tables/src/cellselection/CellBookmark.ts:41](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellBookmark.ts#L41)
 
 Maps this bookmark through a document transformation.
 
@@ -75,7 +75,7 @@ resolve(doc):
   | Selection_2;
 ```
 
-Defined in: [tables/src/cellselection/CellBookmark.ts:54](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/cellselection/CellBookmark.ts#L54)
+Defined in: [tables/src/cellselection/CellBookmark.ts:54](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/cellselection/CellBookmark.ts#L54)
 
 Resolves this bookmark to a selection in the given document.
 

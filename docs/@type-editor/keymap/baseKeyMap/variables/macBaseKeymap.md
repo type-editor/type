@@ -10,7 +10,7 @@
 const macBaseKeymap: Record<string, Command>;
 ```
 
-Defined in: [baseKeyMap.ts:122](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/keymap/src/baseKeyMap.ts#L122)
+Defined in: [baseKeyMap.ts:122](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/keymap/src/baseKeyMap.ts#L122)
 
 A copy of `pcBaseKeymap` that also binds **Ctrl-h** like Backspace,
 **Ctrl-d** like Delete, **Alt-Backspace** like Ctrl-Backspace, and

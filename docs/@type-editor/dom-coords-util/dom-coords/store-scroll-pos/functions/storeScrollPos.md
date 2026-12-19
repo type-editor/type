@@ -10,7 +10,7 @@
 function storeScrollPos(view): StoredScrollPos;
 ```
 
-Defined in: [dom-coords/store-scroll-pos.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/dom-coords-util/src/dom-coords/store-scroll-pos.ts#L20)
+Defined in: [dom-coords/store-scroll-pos.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/dom-coords-util/src/dom-coords/store-scroll-pos.ts#L20)
 
 Store the scroll position of the editor's parent nodes, along with
 the top position of an element near the top of the editor, which

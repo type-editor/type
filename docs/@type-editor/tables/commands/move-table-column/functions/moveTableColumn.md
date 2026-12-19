@@ -10,7 +10,7 @@
 function moveTableColumn(options): Command;
 ```
 
-Defined in: [tables/src/commands/move-table-column.ts:14](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/tables/src/commands/move-table-column.ts#L14)
+Defined in: [tables/src/commands/move-table-column.ts:14](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/tables/src/commands/move-table-column.ts#L14)
 
 Creates a command that moves a table column from one index to another.
 

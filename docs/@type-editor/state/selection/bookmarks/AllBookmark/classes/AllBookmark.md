@@ -6,7 +6,7 @@
 
 # Class: AllBookmark
 
-Defined in: [state/src/selection/bookmarks/AllBookmark.ts:11](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/selection/bookmarks/AllBookmark.ts#L11)
+Defined in: [state/src/selection/bookmarks/AllBookmark.ts:11](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/selection/bookmarks/AllBookmark.ts#L11)
 
 Bookmark implementation for all-selections.
 Since all-selections always span the entire document, this bookmark
@@ -36,7 +36,7 @@ new AllBookmark(): AllBookmark;
 map(): this;
 ```
 
-Defined in: [state/src/selection/bookmarks/AllBookmark.ts:20](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/selection/bookmarks/AllBookmark.ts#L20)
+Defined in: [state/src/selection/bookmarks/AllBookmark.ts:20](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/selection/bookmarks/AllBookmark.ts#L20)
 
 Map this bookmark through document changes.
 All-selections are not affected by document changes, so this
@@ -60,7 +60,7 @@ This same bookmark instance
 resolve(doc): PmSelection;
 ```
 
-Defined in: [state/src/selection/bookmarks/AllBookmark.ts:30](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/state/src/selection/bookmarks/AllBookmark.ts#L30)
+Defined in: [state/src/selection/bookmarks/AllBookmark.ts:30](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/state/src/selection/bookmarks/AllBookmark.ts#L30)
 
 Resolve this bookmark to an all-selection.
 

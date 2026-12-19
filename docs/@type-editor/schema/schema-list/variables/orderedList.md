@@ -10,7 +10,7 @@
 const orderedList: NodeSpec;
 ```
 
-Defined in: [schema-list.ts:10](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/schema/src/schema-list.ts#L10)
+Defined in: [schema-list.ts:10](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/schema/src/schema-list.ts#L10)
 
 An ordered list [node spec](#model.NodeSpec). Has a single
 attribute, `order`, which determines the number at which the list

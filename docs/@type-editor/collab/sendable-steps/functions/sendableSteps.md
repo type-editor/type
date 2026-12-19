@@ -10,7 +10,7 @@
 function sendableSteps(state): SendableSteps;
 ```
 
-Defined in: [sendable-steps.ts:23](https://github.com/type-editor/type/blob/391ee84fef06ff13f03a2ed021069ef16c0fee2d/packages/collab/src/sendable-steps.ts#L23)
+Defined in: [sendable-steps.ts:23](https://github.com/type-editor/type/blob/8f3189c4d43b426ea05185705fb7629920a3c73f/packages/collab/src/sendable-steps.ts#L23)
 
 Provides data describing the editor's unconfirmed steps, which need
 to be sent to the central authority. Returns null when there is

@@ -790,29 +790,17 @@ export class Node implements PmElement {
     public toJSON(): NodeJSON {
         const nodeJson: NodeJSON = {type: this.nodeType.name};
 
-        // Only include attributes if they exist and are non-empty
+        // Only include attributes if there is at least one (null values are kept, as in ProseMirror)
         if (this._attrs && Object.keys(this._attrs).length > 0) {
-            const attrsWithoutNullValues: Record<string, any> = {};
-            let count = 0;
-
-            for (const attrName in this._attrs) {
-                if (this._attrs[attrName] !== null) {
-                    count++;
-                    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                    attrsWithoutNullValues[attrName] = this._attrs[attrName];
-                }
-            }
+            const attrs: Record<string, any> = {...this._attrs};
 
             if(this.nodeType.spec.topNode) {
                 // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                attrsWithoutNullValues.preVersion = attrsWithoutNullValues.version ?? 0;
-                attrsWithoutNullValues.version = Date.now();
-                count++;
+                attrs.preVersion = attrs.version ?? 0;
+                attrs.version = Date.now();
             }
 
-            if(count) {
-                nodeJson.attrs = attrsWithoutNullValues;
-            }
+            nodeJson.attrs = attrs;
         }
 
         // Only include content if non-empty

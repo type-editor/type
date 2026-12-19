@@ -74,8 +74,9 @@ export interface Mappable {
      * @param pos - The position to map.
      * @param assoc - Association direction: -1 for left, 1 for right (default: 1).
      * @returns A MapResult with mapped position and deletion information.
+     * Only the public ProseMirror members are required of implementers; `delInfo` and `recover` are internal there.
      */
-    mapResult(pos: number, assoc?: number): MapResult;
+    mapResult(pos: number, assoc?: number): Pick<MapResult, 'pos' | 'deleted' | 'deletedBefore' | 'deletedAfter' | 'deletedAcross'>;
 }
 
 // ============================================================================

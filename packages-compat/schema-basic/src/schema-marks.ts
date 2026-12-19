@@ -1,4 +1,4 @@
-import type {DOMOutputSpec, MarkSpec,} from '@type-editor/model';
+import type {DOMOutputSpec, MarkSpec,} from '@type-editor-compat/model';
 
 const emDOM: DOMOutputSpec = ['em', 0],
     strongDOM: DOMOutputSpec = ['strong', 0],

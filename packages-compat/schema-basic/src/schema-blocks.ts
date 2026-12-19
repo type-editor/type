@@ -1,4 +1,4 @@
-import type {DOMOutputSpec, NodeSpec,} from '@type-editor/model';
+import type {DOMOutputSpec, NodeSpec,} from '@type-editor-compat/model';
 
 const pDOM: DOMOutputSpec = ['p', 0];
 const blockquoteDOM: DOMOutputSpec = ['blockquote', 0];

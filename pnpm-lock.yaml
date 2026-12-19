@@ -804,6 +804,9 @@ importers:
 
   packages-compat/schema-basic:
     dependencies:
+      '@type-editor-compat/model':
+        specifier: workspace:^
+        version: link:../model
       '@type-editor/model':
         specifier: workspace:^
         version: link:../../packages/model

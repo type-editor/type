@@ -21,7 +21,7 @@ export function doPaste(view: PmEditorView,
                         preferPlain: boolean,
                         event: ClipboardEvent): boolean {
     const slice: Slice = parseFromClipboard(view, text, html, preferPlain, view.state.selection.$from);
-    if (view.someProp('handlePaste', callbackFunc => callbackFunc(view, event, slice || Slice.empty))) {
+    if (view.someProp('handlePaste', callbackFunc => callbackFunc(view, event, slice || Slice.empty, preferPlain))) {
         return true;
     }
 

@@ -467,12 +467,21 @@ export class EditorState implements PmEditorState {
      * @returns A new editor state with the reconfigured plugins
      */
     public reconfigure(config: { plugins?: ReadonlyArray<PmPlugin>; }): EditorState {
+        const newConfig: EditorStateConfiguration = EditorState.createConfig(this.schema, config.plugins);
+        const fieldData = new Map<string, unknown>();
+
+        for (const field of newConfig.fields) {
+            if (this.fieldData.has(field.name)) {
+                fieldData.set(field.name, this.fieldData.get(field.name));
+            }
+        }
+
         const editorStateDto: EditorStateDto = {
             ...this.cloneState(),
-            fieldData: new Map<string, unknown>()
+            fieldData
         };
 
-        return new EditorState(EditorState.createConfig(this.schema, config.plugins), editorStateDto);
+        return new EditorState(newConfig, editorStateDto);
     }
 
     /**
@@ -683,6 +692,10 @@ export class EditorState implements PmEditorState {
         };
 
         for (const field of this.config.fields) {
+            // Fields carried over by reconfigure() keep their existing value
+            if (this.fieldData.has(field.name)) {
+                continue;
+            }
             const value = field.init(editorStateConfig, this) as PmNode | PmSelection | ReadonlyArray<Mark> | number | null;
             this.setFieldValue(value, field.name);
         }

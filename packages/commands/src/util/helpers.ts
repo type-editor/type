@@ -188,7 +188,7 @@ export function textblockAt(node: PmNode, side: 'start' | 'end', only = false): 
         }
 
         // If we're checking for "only" path and there are multiple children, fail
-        if (only && current.childCount !== 1) {
+        if (current.type.spec.isolating || only && current.childCount !== 1) {
             return false;
         }
 

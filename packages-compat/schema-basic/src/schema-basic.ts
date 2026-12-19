@@ -1,4 +1,4 @@
-import {Schema} from '@type-editor/model';
+import {Schema} from '@type-editor-compat/model';
 
 import {nodes} from './schema-blocks';
 import {marks} from './schema-marks';

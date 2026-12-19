@@ -19,7 +19,6 @@ import type {
     DecorationSpec,
     DOMEventMap,
     EditorStateDto,
-    Mappable,
     PmDecoration,
     SelectionJSON,
     StateJSON,
@@ -55,6 +54,7 @@ import type {
     Slice,
 } from '@type-editor-compat/model';
 import type {
+    Mappable,
     Mapping as BaseMapping,
     Step as BaseStep,
     StepResult as BaseStepResult,
@@ -254,9 +254,9 @@ export interface Selection extends Omit<BaseSelection, 'map' | 'replace' | 'repl
      * document-independent representation that can be mapped through
      * changes and resolved back to a selection.
      *
-     * @returns A bookmark that can recreate this selection, or null if bookmarking is not supported
+     * @returns A bookmark that can recreate this selection
      */
-    getBookmark(): SelectionBookmark | null;
+    getBookmark(): SelectionBookmark;
 
     /**
      * Convert this selection to a JSON representation that can be serialized
@@ -576,7 +576,7 @@ export interface EditorProps<P = any> {
     handleDoubleClick?: (this: P, view: EditorView, pos: number, event: MouseEvent) => boolean | void;
     handleTripleClickOn?: (this: P, view: EditorView, pos: number, node: PmNode, nodePos: number, event: MouseEvent, direct: boolean) => boolean | void;
     handleTripleClick?: (this: P, view: EditorView, pos: number, event: MouseEvent) => boolean | void;
-    handlePaste?: (this: P, view: EditorView, event: ClipboardEvent, slice: Slice) => boolean | void;
+    handlePaste?: (this: P, view: EditorView, event: ClipboardEvent, slice: Slice, forcedPlain: boolean) => boolean | void;
     handleDrop?: (this: P, view: EditorView, event: DragEvent, slice: Slice, moved: boolean) => boolean | void;
     handleScrollToSelection?: (this: P, view: EditorView) => boolean | void;
     dragCopies?: (event: DragEvent) => boolean;

@@ -97,7 +97,7 @@ export interface EditorProps<P = any> {
      * pasted content parsed by the editor, but you can directly access
      * the event to get at the raw content.
      */
-    handlePaste?: (this: P, view: PmEditorView, event: ClipboardEvent, slice: Slice) => boolean;
+    handlePaste?: (this: P, view: PmEditorView, event: ClipboardEvent, slice: Slice, forcedPlain: boolean) => boolean;
 
     /**
      * Called when something is dropped on the editor. `moved` will be

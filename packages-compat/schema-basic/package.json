@@ -16,7 +16,8 @@
         }
     },
     "dependencies": {
-        "@type-editor/model": "workspace:^"
+        "@type-editor/model": "workspace:^",
+        "@type-editor-compat/model": "workspace:^"
     },
     "scripts": {
         "build": "vite build",

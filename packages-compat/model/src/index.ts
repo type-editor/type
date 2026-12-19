@@ -7,7 +7,6 @@
 
 import type {
     DiffPosition,
-    DOMOutputSpec,
     Mark,
     MarkJSON,
     NodeJSON,
@@ -41,6 +40,19 @@ export {
 } from '@type-editor/model';
 
 // Note: Node, PmNode, ResolvedPos, Fragment, Slice, NodeType, ContentMatch, NodeRange, Schema are exported below with patched return types.
+
+// ---------------------------------------------------------------------------
+// DOMOutputSpec
+// ProseMirror-compatible definition. @type-editor/model's DOMOutputSpec is
+// narrower (Element instead of Node) than the element type of its own array
+// variant, so literals like ['div', {}, spec] and nested specs do not type-check.
+// ---------------------------------------------------------------------------
+
+export type DOMOutputSpec =
+    | string
+    | globalThis.Node
+    | { dom: globalThis.Node; contentDOM?: HTMLElement }
+    | readonly [string, ...any[]];
 
 // ---------------------------------------------------------------------------
 // Fragment

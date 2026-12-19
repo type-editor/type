@@ -126,10 +126,8 @@ export class TextSelection extends Selection implements PmSelection {
      * @private
      */
     private validateTextSelection($pos: ResolvedPos): void {
-        if (!$pos.parent.inlineContent &&
-            typeof process !== 'undefined' &&
-            process.env?.NODE_ENV !== 'production') {
-            console.warn(
+        if (!$pos.parent.inlineContent) {
+            console.debug(
                 `TextSelection endpoint not pointing into a node with inline content (${$pos.parent.type.name})`
             );
         }

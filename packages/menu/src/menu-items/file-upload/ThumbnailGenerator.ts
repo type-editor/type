@@ -199,7 +199,7 @@ export class ThumbnailGenerator {
         try {
             return await this.renderPdfPageToThumbnail(pdf);
         } finally {
-            await pdf.destroy();
+            await pdf.cleanup();
         }
     }
 
@@ -214,7 +214,7 @@ export class ThumbnailGenerator {
         try {
             return await file.arrayBuffer();
         } catch (error) {
-            throw new Error(`Error reading file: ${(error as Error).message}`);
+            throw new Error(`Error reading file: ${(error as Error).message}`, { cause: error });
         }
     }
 
@@ -230,7 +230,7 @@ export class ThumbnailGenerator {
             const loadingTask: PDFDocumentLoadingTask = getPdfDocument({ data: arrayBuffer });
             return await loadingTask.promise;
         } catch (error) {
-            throw new Error(`Failed to load PDF document: ${(error as Error).message}`);
+            throw new Error(`Failed to load PDF document: ${(error as Error).message}`, { cause: error });
         }
     }
 

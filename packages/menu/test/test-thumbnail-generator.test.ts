@@ -221,7 +221,7 @@ describe("ThumbnailGenerator", () => {
             };
             const mockPdf = {
                 getPage: vi.fn().mockResolvedValue(mockPage),
-                destroy: vi.fn().mockResolvedValue(undefined)
+                cleanup: vi.fn().mockResolvedValue(undefined)
             };
             (getDocument as any).mockReturnValue({
                 promise: Promise.resolve(mockPdf)

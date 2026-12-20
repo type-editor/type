@@ -1,0 +1,1 @@
+import{t as e}from"./initial-content-DSGe9OHG.js";import"./create-editor-BX8h2DQD.js";document.getElementById(`readonly-content`).innerHTML=e;

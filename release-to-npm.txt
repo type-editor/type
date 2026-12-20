@@ -1,0 +1,7 @@
+- Run pnpm build:prod
+- Login to npm in the browser
+- Create a new access token with the appropriate permissions for publishing packages (Bypass two-factor authentication (2FA), Read and write (publish and stage), Organizations Read and write @type-editor and @type-editor-compat)
+- Add the access token to ~/.npmrc as //registry.npmjs.org/:_authToken=<auth_token>
+- Run npm publish to publish the package to npm.
+- After publishing, verify that the packages have been successfully published by checking the npm registry or running npm view @type-editor/editor-types dist-tags.latest
+- Delete the access token from your npm account to ensure security.

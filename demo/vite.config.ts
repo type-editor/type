@@ -1,10 +1,32 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
-import { readdir, rename, rm, stat } from 'fs/promises';
+import { readdir, readFile, rename, rm, stat } from 'fs/promises';
+import { createRequire } from 'module';
 import { extname, resolve } from 'path';
 import {defineConfig, type Plugin} from 'vite';
-// import { viteStaticCopy } from 'vite-plugin-static-copy';
+
+// The PDF.js worker is loaded at runtime from /worker/pdf.worker.min.mjs (see file-upload-item.ts).
+function pdfWorker(): Plugin {
+    const route = '/worker/pdf.worker.min.mjs';
+    const workerPath = () => createRequire(resolve(__dirname, '../packages/menu/package.json')).resolve('pdfjs-dist/build/pdf.worker.min.mjs');
+    return {
+        name: 'pdfjs-worker',
+        configureServer(server) {
+            server.middlewares.use(route, async (_req, res) => {
+                res.setHeader('Content-Type', 'text/javascript');
+                res.end(await readFile(workerPath()));
+            });
+        },
+        generateBundle: async function () {
+            this.emitFile({
+                type: 'asset',
+                fileName: 'worker/pdf.worker.min.mjs',
+                source: await readFile(workerPath()),
+            });
+        },
+    };
+}
 
 function renameOutputHtml(from: string, to: string): Plugin {
     return {
@@ -37,7 +59,7 @@ function cleanWebsite(): Plugin {
                         if (s.isFile()) { await rm(full, { force: true }); }
                     })
             );
-            const dirs = ['plain', 'react', 'svelte', 'vue'];
+            const dirs = ['plain', 'react', 'svelte', 'vue', 'worker'];
             for (const dir of dirs) {
                 await rm(resolve(outDir, dir), { recursive: true, force: true });
             }
@@ -53,14 +75,7 @@ export default ({mode}) => {
             'process.env': {},
         },
         plugins: [
-            // viteStaticCopy({
-            //     targets: [
-            //         {
-            //             src: './node_modules/pdfjs-dist/build/pdf.worker.min.mjs',
-            //             dest: mode === 'development' ? './worker' : './public/worker',
-            //         },
-            //     ],
-            // }),
+            pdfWorker(),
             vue(),
             svelte(),
             react(),
@@ -85,9 +100,6 @@ export default ({mode}) => {
                     {
                         format: 'es',
                     }
-                ],
-                external: [
-                    'pdfjs-dist',
                 ]
             },
         },

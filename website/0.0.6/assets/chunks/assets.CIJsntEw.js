@@ -1,1 +1,0 @@
-var e=`/0.0.6/assets/type-logo-small.Bm64kr4H.svg`;export{e as t};

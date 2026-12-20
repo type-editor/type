@@ -1,1 +1,0 @@
-import{t as e}from"./initial-content-De2VBx-G.js";import"./create-editor-CkeZHrR2.js";document.getElementById(`readonly-content`).innerHTML=e;

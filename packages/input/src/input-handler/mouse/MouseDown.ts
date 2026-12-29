@@ -111,8 +111,9 @@ export class MouseDown implements PmMouseDown {
 
         this.upHandler = this.up.bind(this);
         this.moveHandler = this.move.bind(this);
-        view.root.addEventListener('mouseup', this.upHandler);
-        view.root.addEventListener('mousemove', this.moveHandler);
+        const doc = view.dom.ownerDocument;
+        doc.addEventListener('mouseup', this.upHandler);
+        doc.addEventListener('mousemove', this.moveHandler);
 
         if (!this._mightDrag) {
             this.select(this.startPos);
@@ -129,8 +130,9 @@ export class MouseDown implements PmMouseDown {
      * restoring DOM attributes that were modified for dragging.
      */
     public done(): void {
-        this.view.root.removeEventListener('mouseup', this.upHandler);
-        this.view.root.removeEventListener('mousemove', this.moveHandler);
+        const doc = this.view.dom.ownerDocument;
+        doc.removeEventListener('mouseup', this.upHandler);
+        doc.removeEventListener('mousemove', this.moveHandler);
 
         if (this.view.input.mouseDown === this) {
             this.view.input.mouseDown = null;

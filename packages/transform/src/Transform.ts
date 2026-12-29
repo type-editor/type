@@ -57,7 +57,6 @@ export class TransformError extends Error {
  * that they can be chained.
  */
 export class Transform implements TransformDocument {
-
     /** The steps in this transform. */
     private readonly _steps: Array<PmStep> = [];
     /** The documents before each of the steps. */
@@ -151,12 +150,13 @@ export class Transform implements TransformDocument {
      * Return a single range, in post-transform document positions,
      * that covers all content changed by this transform. Returns null
      * if no replacements are made. Note that this will ignore changes
-     * that add/remove marks without replacing the underlying content.
+     * that add/remove marks or change attributes without replacing the
+     * underlying content.
      */
     public changedRange(): { from: number; to: number } {
         let from = 1e9;
         let to = -1e9;
-        
+
         for (let mapIndex = 0; mapIndex < this.mapping.maps.length; mapIndex++) {
             const map: PmStepMap = this.mapping.maps[mapIndex];
 
@@ -165,12 +165,14 @@ export class Transform implements TransformDocument {
                 to = map.map(to, -1);
             }
 
-            map.forEach((_oldStart: number, _oldEnd: number, newStart: number, newEnd: number): void => {
-                from = Math.min(from, newStart);
-                to = Math.max(to, newEnd);
-            });
+            map.forEach(
+                (_oldStart: number, _oldEnd: number, newStart: number, newEnd: number): void => {
+                    from = Math.min(from, newStart);
+                    to = Math.max(to, newEnd);
+                }
+            );
         }
-        return from === 1e9 ? null : {from, to};
+        return from === 1e9 ? null : { from, to };
     }
 
     /**
@@ -195,9 +197,7 @@ export class Transform implements TransformDocument {
      * @param slice - The slice to insert. Defaults to an empty slice.
      * @returns This transform instance for chaining.
      */
-    public replace(from: number,
-                   to = from,
-                   slice = Slice.empty): this {
+    public replace(from: number, to = from, slice = Slice.empty): this {
         const step: Step = replaceStep(this._doc, from, to, slice);
         if (step) {
             this.step(step);
@@ -213,9 +213,11 @@ export class Transform implements TransformDocument {
      * @param content - The content to insert (fragment, node, or array of nodes).
      * @returns This transform instance for chaining.
      */
-    public replaceWith(from: number,
-                       to: number,
-                       content: Fragment | PmNode | ReadonlyArray<PmNode>): this {
+    public replaceWith(
+        from: number,
+        to: number,
+        content: Fragment | PmNode | ReadonlyArray<PmNode>
+    ): this {
         return this.replace(from, to, new Slice(Fragment.from(content), 0, 0));
     }
 
@@ -235,8 +237,7 @@ export class Transform implements TransformDocument {
      * @param content - The content to insert (fragment, node, or array of nodes).
      * @returns This transform instance for chaining.
      */
-    public insert(pos: number,
-                  content: Fragment | PmNode | ReadonlyArray<PmNode>): this {
+    public insert(pos: number, content: Fragment | PmNode | ReadonlyArray<PmNode>): this {
         return this.replaceWith(pos, pos, content);
     }
 
@@ -333,8 +334,10 @@ export class Transform implements TransformDocument {
      * @param wrappers - The wrapper nodes to apply, with outermost first.
      * @returns This transform instance for chaining.
      */
-    public wrap(range: NodeRange,
-                wrappers: ReadonlyArray<{ type: NodeType, attrs?: Attrs | null; }>): this {
+    public wrap(
+        range: NodeRange,
+        wrappers: ReadonlyArray<{ type: NodeType; attrs?: Attrs | null }>
+    ): this {
         wrap(this, range, wrappers);
         return this;
     }
@@ -348,10 +351,12 @@ export class Transform implements TransformDocument {
      * @param attrs - The attributes to set, or a function that computes attributes from the old node. Defaults to null.
      * @returns This transform instance for chaining.
      */
-    public setBlockType(from: number,
-                        to = from,
-                        type: NodeType,
-                        attrs: Attrs | null | ((oldNode: PmNode) => Attrs) = null): this {
+    public setBlockType(
+        from: number,
+        to = from,
+        type: NodeType,
+        attrs: Attrs | null | ((oldNode: PmNode) => Attrs) = null
+    ): this {
         setBlockType(this, from, to, type, attrs);
         return this;
     }
@@ -365,10 +370,12 @@ export class Transform implements TransformDocument {
      * @param marks - The new marks to apply to the node.
      * @returns This transform instance for chaining.
      */
-    public setNodeMarkup(pos: number,
-                         type?: NodeType | null,
-                         attrs: Attrs | null = null,
-                         marks?: ReadonlyArray<Mark>): this {
+    public setNodeMarkup(
+        pos: number,
+        type?: NodeType | null,
+        attrs: Attrs | null = null,
+        marks?: ReadonlyArray<Mark>
+    ): this {
         setNodeMarkup(this, pos, type, attrs, marks);
         return this;
     }
@@ -435,12 +442,12 @@ export class Transform implements TransformDocument {
         } else {
             let set: ReadonlyArray<Mark> = node.marks;
             const steps: Array<Step> = [];
-            let found: Mark | undefined = (mark).isInSet(set);
+            let found: Mark | undefined = mark.isInSet(set);
 
             while (found) {
                 steps.push(new RemoveNodeMarkStep(position, found));
                 set = found.removeFromSet(set);
-                found = (mark).isInSet(set);
+                found = mark.isInSet(set);
             }
             for (let i = steps.length - 1; i >= 0; i--) {
                 this.step(steps[i]);
@@ -460,9 +467,11 @@ export class Transform implements TransformDocument {
      * @param typesAfter - Optional array of node types and attributes to use for the split nodes.
      * @returns This transform instance for chaining.
      */
-    public split(pos: number,
-                 depth = 1,
-                 typesAfter?: Array<null | { type: NodeType, attrs?: Attrs | null; }>): this {
+    public split(
+        pos: number,
+        depth = 1,
+        typesAfter?: Array<null | { type: NodeType; attrs?: Attrs | null }>
+    ): this {
         split(this, pos, depth, typesAfter);
         return this;
     }
@@ -489,9 +498,7 @@ export class Transform implements TransformDocument {
      * @param mark - The mark, mark type, or null to remove all marks.
      * @returns This transform instance for chaining.
      */
-    public removeMark(from: number,
-                      to: number,
-                      mark?: Mark | MarkType | null): this {
+    public removeMark(from: number, to: number, mark?: Mark | MarkType | null): this {
         removeMark(this, from, to, mark);
         return this;
     }

@@ -146,6 +146,31 @@ describe("joinBackward", () => {
   it("doesn't join surrounding nodes of different @types", () =>
     apply(doc(ul(li(p("a"))), p("<a>"), ol(li(p("b")))), joinBackward,
       doc(ul(li(p("a")), li(p("<a>"))), ol(li(p("b"))))));
+
+    it('can delete an empty textblock before an isolating node', () => {
+        let s = new Schema({
+            nodes: schema.spec.nodes.update('box', {
+                content: 'block+',
+                group: 'block',
+                isolating: true,
+                selectable: false,
+            }),
+        });
+        let doc = s.node('doc', null, [
+            s.node('box', null, [s.node('paragraph', null, [s.text('...')])]),
+            s.node('paragraph'),
+        ]);
+        let state = EditorState.create({ doc, selection: SelectionFactory.createTextSelection(doc, 8) });
+        joinBackward(state, (tr) => (state = state.apply(tr)));
+        ist(
+            state.doc,
+            s.node('doc', null, [
+                s.node('box', null, [s.node('paragraph', null, [s.text('...')])]),
+            ]),
+            eq
+        );
+        ist(state.selection.from, 5);
+    });
 });
 
 describe("joinTextblockBackward", () => {
@@ -250,6 +275,31 @@ describe("joinForward", () => {
   it("does nothing when it can't join", () =>
     apply(doc(p("foo<a>"), ul(li(p("bar"), ul(li(p("baz")))))), joinForward,
       null));
+
+    it('can delete an empty textblock after an isolating node', () => {
+        let s = new Schema({
+            nodes: schema.spec.nodes.update('box', {
+                content: 'block+',
+                group: 'block',
+                isolating: true,
+                selectable: false,
+            }),
+        });
+        let doc = s.node('doc', null, [
+            s.node('paragraph'),
+            s.node('box', null, [s.node('paragraph', null, [s.text('...')])]),
+        ]);
+        let state = EditorState.create({ doc, selection: SelectionFactory.createTextSelection(doc, 1) });
+        joinForward(state, (tr) => (state = state.apply(tr)));
+        ist(
+            state.doc,
+            s.node('doc', null, [
+                s.node('box', null, [s.node('paragraph', null, [s.text('...')])]),
+            ]),
+            eq
+        );
+        ist(state.selection.from, 2);
+    });
 });
 
 describe("joinTextblockForward", () => {
@@ -397,6 +447,10 @@ describe("splitBlock", () => {
 
   it("can handle selection deletion dropping wrapper nodes", () =>
     apply(doc(ul(li(p(), pre("<a>0")), li(p("<b>")))), splitBlock, doc(ul(li(p()), li(p(), p())))));
+
+    it("doesn't crash when deleting the selection creates a top-level selection", () => {
+        apply(doc(hr(), ul(li(p('<a>a')), li(p('b<b>')))), splitBlock, null);
+    });
 
   const hSchema: Schema = new Schema({
     nodes: schema.spec.nodes.update("heading", {

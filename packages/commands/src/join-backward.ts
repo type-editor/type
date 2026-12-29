@@ -1,10 +1,10 @@
 import { isUndefinedOrNull } from '@type-editor/commons';
 import type { Command, DispatchFunction, PmEditorState, PmEditorView, PmTransaction } from '@type-editor/editor-types';
 import { type NodeRange, type PmNode, type ResolvedPos, Slice } from '@type-editor/model';
-import { Selection, SelectionFactory } from '@type-editor/state';
+import { Selection } from '@type-editor/state';
 import { liftTarget, ReplaceStep, replaceStep, type Step } from '@type-editor/transform';
 
-import { atBlockStart, deleteBarrier, findCutBefore, textblockAt } from './util/helpers';
+import { atBlockStart, deleteBarrier, findCutBefore } from './util/helpers';
 
 /**
  * Joins or merges the current block with the one before it when the cursor is at the start
@@ -116,7 +116,9 @@ function deleteEmptyBlock(state: PmEditorState,
         return false;
     }
 
-    if (!textblockAt(before, 'end') && !Selection.isNodeSelectable(before)) {
+    // The selection found before the cut must lie within the node directly before it
+    const selBefore: Selection = Selection.findFrom($cut, -1);
+    if (!selBefore || selBefore.from < $cut.pos - before.nodeSize) {
         return false;
     }
 
@@ -131,17 +133,7 @@ function deleteEmptyBlock(state: PmEditorState,
             if (dispatch) {
                 const transaction: PmTransaction = state.transaction.step(delStep);
 
-                // Position cursor appropriately after deletion
-                if (textblockAt(before, 'end')) {
-                    // Move cursor to the end of the text block before
-                    const mappedPos: number = transaction.mapping.map($cut.pos, -1);
-                    transaction.setSelection(Selection.findFrom(transaction.doc.resolve(mappedPos), -1));
-                } else {
-                    // Select the node before
-                    transaction.setSelection(
-                        SelectionFactory.createNodeSelection(transaction.doc, $cut.pos - before.nodeSize)
-                    );
-                }
+                transaction.setSelection(selBefore.map(transaction.doc, transaction.mapping));
 
                 dispatch(transaction.scrollIntoView());
             }

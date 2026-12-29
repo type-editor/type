@@ -12,5 +12,6 @@ import {KEY_ARROW_RIGHT} from '../../key-codes';
  */
 export function isRightArrowKey(key: string, inputState: PmInputState): boolean {
     // Ctrl + f = KEY_ARROW_RIGHT (Mac)
-    return key === KEY_ARROW_RIGHT || (browser.mac && key === 'f' && inputState.ctlKey);
+    // Leave the native behavior for Cmd-(Shift-)Arrow on macOS (line start/end selection), even next to an atom node
+    return (key === KEY_ARROW_RIGHT && !inputState.metaKey) || (browser.mac && key === 'f' && inputState.ctlKey);
 }

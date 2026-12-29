@@ -1,9 +1,9 @@
 import type { Command, DispatchFunction, PmEditorState, PmEditorView, PmTransaction } from '@type-editor/editor-types';
 import { type PmNode, type ResolvedPos, Slice } from '@type-editor/model';
-import { Selection, SelectionFactory } from '@type-editor/state';
+import { Selection } from '@type-editor/state';
 import { ReplaceStep, replaceStep } from '@type-editor/transform';
 
-import { atBlockEnd, deleteBarrier, findCutAfter, textblockAt } from './util/helpers';
+import { atBlockEnd, deleteBarrier, findCutAfter } from './util/helpers';
 
 
 /**
@@ -95,7 +95,9 @@ function deleteEmptyBlockForward(state: PmEditorState,
         return false;
     }
 
-    if (!textblockAt(after, 'start') && !Selection.isNodeSelectable(after)) {
+    // The selection found after the cut must lie within the node directly after it
+    const selAfter: Selection = Selection.findFrom($cut, 1);
+    if (!selAfter || selAfter.to > $cut.pos + after.nodeSize) {
         return false;
     }
 
@@ -115,14 +117,7 @@ function deleteEmptyBlockForward(state: PmEditorState,
         const transaction: PmTransaction = state.transaction.step(delStep);
 
         // Position cursor appropriately after deletion
-        const mappedPos: number = transaction.mapping.map($cut.pos);
-        if (textblockAt(after, 'start')) {
-            // Move cursor to the start of the text block after
-            transaction.setSelection(Selection.findFrom(transaction.doc.resolve(mappedPos), 1));
-        } else {
-            // Select the node after
-            transaction.setSelection(SelectionFactory.createNodeSelection(transaction.doc, mappedPos));
-        }
+        transaction.setSelection(selAfter.map(transaction.doc, transaction.mapping));
 
         dispatch(transaction.scrollIntoView());
     }

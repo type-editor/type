@@ -106,15 +106,15 @@ export class AttrStep extends Step {
     }
 
     /**
-     * Get the step map for this step.
+     * Get a map of the range touched by this step.
      *
-     * Attribute changes don't affect document positions or structure,
-     * so this returns an empty map indicating no position mapping is needed.
+     * Attribute changes don't affect document positions, so {@link getMap}
+     * is empty, but the changed node is reported here.
      *
-     * @returns An empty StepMap indicating no position changes occurred.
+     * @returns A StepMap covering the changed node.
      */
-    getMap(): StepMap {
-        return StepMap.empty;
+    touchedMap(): StepMap {
+        return new StepMap([this.pos, 1, 1]);
     }
 
     /**

@@ -102,9 +102,10 @@ export interface EditorProps<P = any> {
     /**
      * Called when something is dropped on the editor. `moved` will be
      * true if this drop moves from the current selection (which should
-     * thus be deleted).
+     * thus be deleted), or a node selection if a specific node is
+     * being dragged.
      */
-    handleDrop?: (this: P, view: PmEditorView, event: DragEvent, slice: Slice, moved: boolean, data: Map<string, any>) => boolean;
+    handleDrop?: (this: P, view: PmEditorView, event: DragEvent, slice: Slice, moved: boolean | PmSelection, data: Map<string, any>) => boolean;
 
     /**
      * Called when drop operation successfully completed.
@@ -175,8 +176,11 @@ export interface EditorProps<P = any> {
      * in `<p>` tags, and call
      * [`clipboardParser`](#view.EditorProps.clipboardParser) on it.
      * The `plain` flag will be true when the text is pasted as plain text.
+     *
+     * When the parser returns `null`, lower-precedence parsers, or the
+     * default behavior, gets a chance to parse the input.
      */
-    clipboardTextParser?: (this: P, text: string, $context: ResolvedPos, plain: boolean, view: PmEditorView) => Slice;
+    clipboardTextParser?: (this: P, text: string, $context: ResolvedPos, plain: boolean, view: PmEditorView) => Slice | null;
 
     /**
      * Can be used to transform pasted or dragged-and-dropped content

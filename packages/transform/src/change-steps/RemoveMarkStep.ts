@@ -3,6 +3,7 @@ import {type Fragment, type Mark, type PmNode, type ResolvedPos, type Schema, Sl
 
 import {type MarkRangeStep, MarkSetStep} from './MarkSetStep';
 import {pushMarkStep} from './MarkStepFactory';
+import {StepMap} from '../change-map/StepMap';
 import {Step} from './Step';
 import {StepResult} from './StepResult';
 
@@ -112,6 +113,11 @@ export class RemoveMarkStep extends Step {
 
         const slice: Slice = new Slice(fragment, oldSlice.openStart, oldSlice.openEnd);
         return StepResult.fromReplace(doc, this._from, this._to, slice);
+    }
+
+    touchedMap(): StepMap {
+        const size: number = this.to - this.from;
+        return new StepMap([this.from, size, size]);
     }
 
     /**

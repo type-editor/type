@@ -238,7 +238,7 @@ function isolateHorizontal(transaction: PmTransaction,
             });
 
             transaction.insert(
-                transaction.mapping.slice(mapFrom).map(map.positionAt(top, cellLeft, table)),
+                transaction.mapping.slice(mapFrom).map(map.positionAt(top, cellLeft, table) + start),
                 cell.type.createAndFill({
                     ...cell.attrs,
                     rowspan: cellTop + (cell.attrs.rowspan as number) - top

@@ -49,7 +49,7 @@ const LARGE_DISTANCE = 2e8;
 export function posAtCoords(view: PmEditorView, coords: Coords): { pos: number; inside: number; affinity: Affinity } | null {
     const doc: Document = view.dom.ownerDocument;
     // Try to get caret position from browser API (caretRangeFromPoint or caretPositionFromPoint)
-    const caret: { node: Node; offset: number } = caretFromPoint(doc, coords.left, coords.top);
+    const caret: { node: Node; offset: number } = caretFromPoint(doc, view.root, coords.left, coords.top);
     let node: Node | undefined = caret ? caret.node : undefined;
     let offset: number = caret ? caret.offset : 0;
 
@@ -73,7 +73,7 @@ export function posAtCoords(view: PmEditorView, coords: Coords): { pos: number; 
     }
 
     // Safari's caretRangeFromPoint returns nonsense when on a draggable element
-    if (browser.safari) {
+    if (browser.safari && browser.safari_version < 17) {
         for (let ancestor: Node | null = element; node && ancestor; ancestor = parentNode(ancestor)) {
             if ((ancestor as HTMLElement).draggable) {
                 node = undefined;
@@ -377,13 +377,13 @@ function findOffsetInNode(node: HTMLElement, coords: Coords): NodeOffset {
     // Iterate through all child nodes to find the one closest to the coordinates
     let child: ChildNode = node.firstChild;
     for (let childIndex = 0; child; child = child.nextSibling, childIndex++) {
-        const rects: DOMRectList | null = getChildRects(child);
+        const rects: ArrayLike<DOMRect> | null = getChildRects(child);
         if (!rects) {
             continue;
         }
 
         for (let i = 0; i < rects.length; i++) {
-            const rect: DOMRect = rects.item(i);
+            const rect: DOMRect = rects[i];
 
             // Check if this rect is on the same row (vertically overlapping)
             if (rect.top <= rowBottom && rect.bottom >= rowTop) {
@@ -554,17 +554,43 @@ function findOffsetInText(node: Text, coords: Coords): NodeOffset {
  * @param child - The child node to get rectangles for
  * @returns The list of client rectangles, or null if node type is not supported
  */
-function getChildRects(child: ChildNode): DOMRectList | null {
+function getChildRects(child: ChildNode): ArrayLike<DOMRect> | null {
     if (child.nodeType === ELEMENT_NODE) {
         if ((child as HTMLElement).contentEditable === 'false') {
             return null;
         }
-        return (child as HTMLElement).getClientRects();
+        const rects = (child as HTMLElement).getClientRects();
+        // display: contents elements return no rectangles
+        if (!rects.length && getComputedStyle(child as HTMLElement).display === 'contents') {
+            return collectRectsFromChildren(child as HTMLElement);
+        }
+        return rects;
     }
     if (child.nodeType === TEXT_NODE) {
         return textRange(child as Text).getClientRects();
     }
     return null;
+}
+
+function collectRectsFromChildren(element: Element): DOMRect[] {
+    const rects: DOMRect[] = [];
+    for (let ch: ChildNode | null = element.firstChild; ch; ch = ch.nextSibling) {
+        let found: ArrayLike<DOMRect> | undefined;
+        if (ch.nodeType === ELEMENT_NODE) {
+            found = (ch as HTMLElement).getClientRects();
+            if (!found.length) {
+                found = collectRectsFromChildren(ch as HTMLElement);
+            }
+        } else if (ch.nodeType === TEXT_NODE) {
+            found = textRange(ch as Text).getClientRects();
+        }
+        if (found) {
+            for (let i = 0; i < found.length; i++) {
+                rects.push(found[i]);
+            }
+        }
+    }
+    return rects;
 }
 
 /**

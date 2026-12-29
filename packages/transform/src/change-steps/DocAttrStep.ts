@@ -2,7 +2,6 @@ import type {AttrValue, Mappable} from '@type-editor/editor-types';
 import type {AttrsObject, Schema} from '@type-editor/model';
 import {type PmNode, ValidationError} from '@type-editor/model';
 
-import {StepMap} from '../change-map/StepMap';
 import type {AttrStepJson} from '../types/json/AttrStepJson';
 import {Step} from './Step';
 import {StepResult} from './StepResult';
@@ -88,18 +87,6 @@ export class DocAttrStep extends Step {
             return StepResult.fail(e.message);
         }
         return StepResult.ok(updated);
-    }
-
-    /**
-     * Get the step map for this step.
-     *
-     * Document attribute changes don't affect document positions or structure,
-     * so this returns an empty map indicating no position mapping is needed.
-     *
-     * @returns An empty StepMap indicating no position changes occurred.
-     */
-    getMap(): StepMap {
-        return StepMap.empty;
     }
 
     /**

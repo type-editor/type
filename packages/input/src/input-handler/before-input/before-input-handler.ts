@@ -40,7 +40,7 @@ export function beforeInputHandler(view: PmEditorView, event: InputEvent): boole
             // If no command handled it, do a simple character deletion
             const { $cursor } = view.state.selection;
             if ($cursor && $cursor.pos > 0) {
-                view.dispatch(view.state.transaction.delete($cursor.pos - 1, $cursor.pos).scrollIntoView());
+                view.dispatch(view.state.transaction.delete($cursor.pos - 1, $cursor.pos).scrollIntoView().setMeta('uiEvent', 'input'));
             }
         }, ANDROID_BACKSPACE_RETRY_DELAY);
     }

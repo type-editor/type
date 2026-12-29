@@ -88,6 +88,19 @@ export abstract class Step implements PmStep {
     }
 
     /**
+     * Get a map that describes which ranges of the document this step
+     * affects. This includes non-destructively affected ranges (such as
+     * those with mark or attribute changes), which are not included by
+     * {@link getMap}. Maps returned by this method should not be used for
+     * position mapping, only for inspecting affected regions.
+     *
+     * @returns A StepMap describing the touched ranges.
+     */
+    public touchedMap(): StepMap {
+        return this.getMap();
+    }
+
+    /**
      * Create an inverted version of this step. Needs the document as it
      * was before the step as argument.
      *

@@ -443,7 +443,7 @@ describe("DOM utility edge cases and null safety", () => {
 
   describe("caretFromPoint - null safety", () => {
     it("returns undefined for invalid coordinates", () => {
-      const result = caretFromPoint(document, -9999, -9999);
+      const result = caretFromPoint(document, document, -9999, -9999);
       ist(result, undefined);
     });
 
@@ -452,7 +452,7 @@ describe("DOM utility edge cases and null safety", () => {
       const pElement = view.dom.querySelector('p')!;
       const rect = pElement.getBoundingClientRect();
 
-      const result = caretFromPoint(document, rect.left + 10, rect.top + 5);
+      const result = caretFromPoint(document, document, rect.left + 10, rect.top + 5);
       // Should return a valid position or undefined
       ist(typeof result === 'object' || result === undefined);
     });
@@ -462,7 +462,7 @@ describe("DOM utility edge cases and null safety", () => {
       const pElement = view.dom.querySelector('p')!;
       const rect = pElement.getBoundingClientRect();
 
-      const result = caretFromPoint(document, rect.left + 5, rect.top + 5);
+      const result = caretFromPoint(document, document, rect.left + 5, rect.top + 5);
       if (result) {
         ist(result.offset >= 0);
         ist(result.offset <= nodeSize(result.node));
@@ -470,7 +470,7 @@ describe("DOM utility edge cases and null safety", () => {
     });
 
     it("handles coordinates outside document", () => {
-      const result = caretFromPoint(document, 999999, 999999);
+      const result = caretFromPoint(document, document, 999999, 999999);
       // Should not crash, may return undefined
       ist(typeof result === 'object' || result === undefined);
     });

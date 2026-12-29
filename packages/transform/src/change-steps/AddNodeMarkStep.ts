@@ -2,6 +2,7 @@ import type {Mappable, MapResult, StepJSON} from '@type-editor/editor-types';
 import {Fragment, type Mark, type PmNode, type Schema, Slice} from '@type-editor/model';
 
 import {MarkStepFactory} from './MarkStepFactory';
+import {StepMap} from '../change-map/StepMap';
 import {Step} from './Step';
 import {StepResult} from './StepResult';
 
@@ -83,6 +84,10 @@ export class AddNodeMarkStep extends Step {
         const fragment: Fragment = Fragment.from(updated);
         const slice: Slice = new Slice(fragment, 0, updated.isLeaf ? 0 : 1);
         return StepResult.fromReplace(doc, this.pos, this.pos + 1, slice);
+    }
+
+    touchedMap(): StepMap {
+        return new StepMap([this.pos, 1, 1]);
     }
 
     /**

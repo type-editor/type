@@ -1209,7 +1209,7 @@ export class ViewDesc extends AbstractViewDesc implements PmViewDesc {
 
         force = this.checkFirefoxUneditableQuirk(force, headDOM, domSelectionRange);
 
-        if (!this.shouldUpdateSelection(force, kludgeResult.brKludge, anchorDOM, headDOM, domSelectionRange)) {
+        if (!this.shouldUpdateSelection(view, force, kludgeResult.brKludge, anchorDOM, headDOM, domSelectionRange, anchor, head)) {
             return;
         }
 
@@ -1328,20 +1328,34 @@ export class ViewDesc extends AbstractViewDesc implements PmViewDesc {
     /**
      * Checks if the DOM selection needs to be updated.
      *
+     * @param view - The editor view
      * @param force - Whether to force the update
      * @param brKludge - Whether BR kludge is active
      * @param anchorDOM - Anchor DOM position
      * @param headDOM - Head DOM position
      * @param domSelectionRange - Current DOM selection range
+     * @param anchor - Document anchor position
+     * @param head - Document head position
      * @returns True if selection should be updated
      */
-    private shouldUpdateSelection(force: boolean,
+    private shouldUpdateSelection(view: PmEditorView,
+                                  force: boolean,
                                   brKludge: boolean,
                                   anchorDOM: { node: Node, offset: number },
                                   headDOM: { node: Node, offset: number },
-                                  domSelectionRange: DOMSelectionRange): boolean {
+                                  domSelectionRange: DOMSelectionRange,
+                                  anchor: number,
+                                  head: number): boolean {
         if (force || (brKludge && browser.safari)) {
             return true;
+        }
+
+        // In uneditable views, compare document positions to avoid interrupting
+        // drag selections that start between atomic elements (Chrome).
+        if (!view.editable) {
+            return !(domSelectionRange.focusNode
+                && view.posAtDOM(domSelectionRange.focusNode, domSelectionRange.focusOffset) === head
+                && view.posAtDOM(domSelectionRange.anchorNode, domSelectionRange.anchorOffset) === anchor);
         }
 
         return !(

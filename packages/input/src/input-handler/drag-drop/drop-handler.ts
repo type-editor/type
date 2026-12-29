@@ -52,7 +52,7 @@ function handleDrop(view: PmEditorView, event: DragEvent, dragging: PmDragging |
 
     const callbackData = new Map<string, any>();
     const move: boolean = dragging && dragMoves(view, event);
-    if (view.someProp('handleDrop', callbackFunc => callbackFunc(view, event, slice || Slice.empty, move, callbackData))) {
+    if (view.someProp('handleDrop', callbackFunc => callbackFunc(view, event, slice || Slice.empty, move && (dragging.nodeSelection || true), callbackData))) {
         event.preventDefault();
         return true;
     }

@@ -1,4 +1,4 @@
-import type { PmEditorView } from '@type-editor/editor-types';
+import type { PmEditorView, PmSelection } from '@type-editor/editor-types';
 import type { PmNode, ResolvedPos, Schema, Slice } from '@type-editor/model';
 import { Plugin as PmPlugin, PluginKey } from '@type-editor/state';
 
@@ -18,7 +18,7 @@ export function createHandleDropPlugin(editorView: PmEditorView): PmPlugin {
             handleDrop: (view: PmEditorView,
                          _event: DragEvent,
                          slice: Slice,
-                         moved: boolean,
+                         moved: boolean | PmSelection,
                          // eslint-disable-next-line @typescript-eslint/no-explicit-any
                         data: Map<string, any>): boolean => {
 

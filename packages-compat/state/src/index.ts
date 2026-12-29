@@ -585,7 +585,7 @@ export interface EditorProps<P = any> {
     transformPastedHTML?: (this: P, html: string, view: EditorView) => string;
     clipboardParser?: DOMParser;
     transformPastedText?: (this: P, text: string, plain: boolean, view: EditorView) => string;
-    clipboardTextParser?: (this: P, text: string, $context: ResolvedPos, plain: boolean, view: EditorView) => Slice;
+    clipboardTextParser?: (this: P, text: string, $context: ResolvedPos, plain: boolean, view: EditorView) => Slice | null;
     transformPasted?: (this: P, slice: Slice, view: EditorView, plain: boolean) => Slice;
     transformCopied?: (this: P, slice: Slice, view: EditorView) => Slice;
     nodeViews?: Record<string, NodeViewConstructor>;

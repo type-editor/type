@@ -939,6 +939,29 @@ describe("Transform", () => {
             ist(new Transform(doc).replace(2, 3, new Slice(iso, 2, 2)).doc,
                 s.node("doc", null, [s.node("paragraph", null, [s.text("otwoe")])]), eq);
         });
+
+        it("doesn't split isolating nodes to fit content", () => {
+            let s: Schema = new Schema({
+                nodes: schema.spec.nodes.append({
+                    iso: {
+                        group: "block",
+                        content: "paragraph+",
+                        isolating: true
+                    }
+                })
+            });
+            let doc = s.node("doc", null, [s.node("iso", null, [s.node("paragraph", null, [s.text("abc")])])]);
+            let content = s.node("doc", null, [
+                s.node("paragraph", null, [s.text("x")]),
+                s.node("horizontal_rule"),
+                s.node("paragraph", null, [s.text("y")])
+            ]).slice(1, 6);
+            ist(new Transform(doc).replace(3, 4, content).doc,
+                s.node("doc", null, [s.node("iso", null, [
+                    s.node("paragraph", null, [s.text("ax")]),
+                    s.node("paragraph", null, [s.text("yc")])
+                ])]), eq);
+        });
     });
 
     describe("replaceRange", () => {

@@ -3,6 +3,7 @@ import type {PmNode, Schema} from '@type-editor/model';
 
 import type {AddMarkStep} from './AddMarkStep';
 import type {RemoveMarkStep} from './RemoveMarkStep';
+import {StepMap} from '../change-map/StepMap';
 import {Step} from './Step';
 import {StepResult} from './StepResult';
 
@@ -41,6 +42,10 @@ export class MarkSetStep extends Step {
             current = result.doc;
         }
         return new StepResult(current, null);
+    }
+
+    public touchedMap(): StepMap {
+        return this.steps.reduce((map: StepMap, step: MarkRangeStep): StepMap => map.compose(step.touchedMap()), StepMap.empty);
     }
 
     public invert(doc: PmNode): Step {

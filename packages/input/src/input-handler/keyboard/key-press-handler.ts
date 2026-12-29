@@ -27,7 +27,7 @@ export function keyPressHandler(view: PmEditorView, event: KeyboardEvent): boole
     // provide a custom text input hook
     if (!(selection.isTextSelection()) || !selection.$from.sameParent(selection.$to)) {
         const text: string = String.fromCharCode(event.charCode);
-        const defaultTransaction = () => view.state.transaction.insertText(text).scrollIntoView();
+        const defaultTransaction = () => view.state.transaction.insertText(text).scrollIntoView().setMeta('uiEvent', 'input');
 
         // Delegate to handleTextInput hook, falling back to default insertion
         if (!/[\r\n]/.test(text) && !view.someProp('handleTextInput', callbackFunc => callbackFunc(view, selection.$from.pos, selection.$to.pos, text, defaultTransaction))) {

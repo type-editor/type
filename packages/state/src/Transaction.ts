@@ -33,7 +33,7 @@ enum UpdateType {
  * input, a `'composition'` property holding an ID identifying the
  * composition that caused it to transactions caused by composed DOM
  * input, and a `'uiEvent'` property of that may be `'paste'`,
- * `'cut'`, or `'drop'`.
+ * `'cut'`, or `'drop'`, `"input"` (for transactions caused by DOM input).
  */
 export class Transaction extends Transform implements PmTransaction {
 

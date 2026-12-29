@@ -91,7 +91,8 @@ function applyInputRules(view: PmEditorView,
     const selection = state.selection;
 
     // Get text before cursor, limited to MAX_MATCH characters
-    const textBefore: string = $from.parent.textBetween(
+    // Block parents have no inline text; avoid matching content of preceding nodes
+    const textBefore: string = !$from.parent.inlineContent ? '' : $from.parent.textBetween(
         Math.max(0, $from.parentOffset - MAX_MATCH),
         $from.parentOffset,
         null,

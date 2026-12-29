@@ -143,7 +143,7 @@ export function readDOMChange(view: PmEditorView,
             if (parse.sel) {
                 const selection: PmSelection = resolveSelection(view, view.state.doc, parse.sel);
                 if (selection && !selection.eq(view.state.selection)) {
-                    const transaction: PmTransaction = view.state.transaction.setSelection(selection);
+                    const transaction: PmTransaction = view.state.transaction.setSelection(selection).setMeta('uiEvent', 'input');
                     if (compositionID) {
                         transaction.setMeta('composition', compositionID);
                     }
@@ -322,5 +322,6 @@ function createTransactionForDOMChange(view: PmEditorView,
     if (compositionID) {
         transaction.setMeta('composition', compositionID);
     }
+    transaction.setMeta('uiEvent', 'input');
     return transaction.scrollIntoView();
 }

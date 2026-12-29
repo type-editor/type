@@ -203,8 +203,9 @@ class Fitter {
                     return directFit;
                 }
 
-                // Don't continue looking further up if the parent node would fit here
-                if (parent && match.matchType(parent.type)) {
+                // Don't continue looking further up if the parent node would fit
+                // here or this is an isolating node
+                if (parent && match.matchType(parent.type) || type.spec.isolating) {
                     break;
                 }
             }
@@ -227,15 +228,16 @@ class Fitter {
             }
 
             for (let frontierDepth = this.depth; frontierDepth >= 0; frontierDepth--) {
-                const {match} = this.frontier[frontierDepth];
+                const {type, match} = this.frontier[frontierDepth];
 
                 const wrap: ReadonlyArray<NodeType> = match.findWrapping(firstChild.type);
                 if (wrap) {
                     return {sliceDepth, frontierDepth, parent, wrap};
                 }
 
-                // Don't continue looking further up if the parent node would fit here
-                if (parent && match.matchType(parent.type)) {
+                // Don't continue looking further up if the parent node would fit
+                // here or this is an isolating node
+                if (parent && match.matchType(parent.type) || type.spec.isolating) {
                     break;
                 }
             }

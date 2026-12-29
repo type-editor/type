@@ -51,7 +51,7 @@ export function parseFromClipboard(view: PmEditorView,
         }
 
         // Allow a custom plaintext-to-slice parser
-        const parsed: Slice = view.someProp('clipboardTextParser', f => f(text, $context, plainText, view));
+        const parsed: Slice | null | undefined = view.someProp('clipboardTextParser', f => f(text, $context, plainText, view));
         if (parsed) {
             slice = parsed;
         } else {

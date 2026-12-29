@@ -5,6 +5,8 @@ import {doc, eq, p, schema} from '@type-editor/test-builder';
 import {AddMarkStep} from "@src/change-steps/AddMarkStep";
 import {RemoveMarkStep} from "@src/change-steps/RemoveMarkStep";
 import {ReplaceStep} from "@src/change-steps/ReplaceStep";
+import { StepMap } from '@src/change-map/StepMap';
+import { AttrStep } from '@src/change-steps/AttrStep';
 
 const testDoc = doc(p("foobar"));
 
@@ -71,5 +73,37 @@ describe("Step", () => {
         it("merges removing overlapping styles", yes(1, 3, "-em", 2, 4, "-em"));
 
         it("doesn't merge removing separate styles", no(1, 2, "-em", 3, 4, "-em"));
+
+        describe('touchedMap', () => {
+            it('reports changed ranges for add-mark steps', () => {
+                let seen: string[] = [],
+                    step = new AddMarkStep(10, 20, schema.mark('strong'));
+                step.touchedMap().forEach((fA, tA, fB, tB) => {
+                    seen.push(`${fA}-${tA}/${fB}-${tB}`);
+                });
+                ist(seen.join(), '10-20/10-20');
+                ist(step.getMap(), StepMap.empty);
+            });
+
+            it('reports changed ranges for remove-mark steps', () => {
+                let seen: string[] = [],
+                    step = new RemoveMarkStep(10, 20, schema.mark('strong'));
+                step.touchedMap().forEach((fA, tA, fB, tB) => {
+                    seen.push(`${fA}-${tA}/${fB}-${tB}`);
+                });
+                ist(seen.join(), '10-20/10-20');
+                ist(step.getMap(), StepMap.empty);
+            });
+
+            it('reports changed ranges for attribute steps', () => {
+                let seen: string[] = [],
+                    step = new AttrStep(5, 'foo', 'bar');
+                step.touchedMap().forEach((fA, tA, fB, tB) => {
+                    seen.push(`${fA}-${tA}/${fB}-${tB}`);
+                });
+                ist(seen.join(), '5-6/5-6');
+                ist(step.getMap(), StepMap.empty);
+            });
+        });
     });
 });

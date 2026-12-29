@@ -10,7 +10,7 @@
 function handleMouseLeave(view): void;
 ```
 
-Defined in: [tables/src/columnresizing/column-resizing/handle-mouse-leave.ts:14](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/columnresizing/column-resizing/handle-mouse-leave.ts#L14)
+Defined in: [tables/src/columnresizing/column-resizing/handle-mouse-leave.ts:14](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/columnresizing/column-resizing/handle-mouse-leave.ts#L14)
 
 Handles mouse leave events to clear the active resize handle when the mouse
 exits the editor area.

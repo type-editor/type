@@ -11,7 +11,8 @@ function renderGrouped(
     view,
     content,
     showLabel?,
-    isLegacy?
+    isLegacy?,
+    hideIfItemsDisabled?
 ): {
     dom: DocumentFragment;
     menuItems: HTMLElement[];
@@ -19,7 +20,7 @@ function renderGrouped(
 };
 ```
 
-Defined in: [packages/menu/src/menubar/render-grouped.ts:21](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menubar/render-grouped.ts#L21)
+Defined in: [packages/menu/src/menubar/render-grouped.ts:22](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menubar/render-grouped.ts#L22)
 
 Render the given, possibly nested, array of menu elements into a
 document fragment, placing separators between them (and ensuring no
@@ -28,12 +29,13 @@ be empty).
 
 ## Parameters
 
-| Parameter    | Type                                                                                          | Default value | Description                                                                 |
-| ------------ | --------------------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------- |
-| `view`       | `PmEditorView`                                                                                | `undefined`   | The editor view instance                                                    |
-| `content`    | readonly (readonly [`MenuElement`](../../../types/MenuElement/interfaces/MenuElement.md)[])[] | `undefined`   | A nested array of menu element groups to render                             |
-| `showLabel?` | `boolean`                                                                                     | `false`       | Whether to show labels for menu items (if applicable, e.g. in DropdownMenu) |
-| `isLegacy?`  | `boolean`                                                                                     | `false`       | Backward compatibility mode                                                 |
+| Parameter              | Type                                                                                          | Default value | Description                                                                                              |
+| ---------------------- | --------------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------- |
+| `view`                 | `PmEditorView`                                                                                | `undefined`   | The editor view instance                                                                                 |
+| `content`              | readonly (readonly [`MenuElement`](../../../types/MenuElement/interfaces/MenuElement.md)[])[] | `undefined`   | A nested array of menu element groups to render                                                          |
+| `showLabel?`           | `boolean`                                                                                     | `false`       | Whether to show labels for menu items (if applicable, e.g. in DropdownMenu)                              |
+| `isLegacy?`            | `boolean`                                                                                     | `false`       | Backward compatibility mode                                                                              |
+| `hideIfItemsDisabled?` | readonly `boolean`[]                                                                          | `[]`          | Per group (same index as `content`): hide the group (non-legacy only) while any of its items is disabled |
 
 ## Returns
 
@@ -47,8 +49,8 @@ be empty).
 
 An object containing the document fragment and an update function
 
-| Name        | Type                   | Default value | Defined in                                                                                                                                                                            |
-| ----------- | ---------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dom`       | `DocumentFragment`     | `result`      | [packages/menu/src/menubar/render-grouped.ts:117](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menubar/render-grouped.ts#L117) |
-| `menuItems` | `HTMLElement`[]        | -             | [packages/menu/src/menubar/render-grouped.ts:119](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menubar/render-grouped.ts#L119) |
-| `update()`  | (`state`) => `boolean` | -             | [packages/menu/src/menubar/render-grouped.ts:118](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menubar/render-grouped.ts#L118) |
+| Name        | Type                   | Defined in                                                                                                                                                                          |
+| ----------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dom`       | `DocumentFragment`     | [packages/menu/src/menubar/render-grouped.ts:26](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menubar/render-grouped.ts#L26) |
+| `menuItems` | `HTMLElement`[]        | [packages/menu/src/menubar/render-grouped.ts:26](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menubar/render-grouped.ts#L26) |
+| `update()`  | (`state`) => `boolean` | [packages/menu/src/menubar/render-grouped.ts:26](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menubar/render-grouped.ts#L26) |

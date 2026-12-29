@@ -171,5 +171,17 @@ MIT
 
 </td>
 </tr>
+<tr>
+<td>
+
+[schema-commands](schema-commands/README.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
 </tbody>
 </table>

@@ -10,7 +10,7 @@
 function coveredDepths($from, $to): number[];
 ```
 
-Defined in: [packages/transform/src/replace/util.ts:11](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/replace/util.ts#L11)
+Defined in: [packages/transform/src/replace/util.ts:11](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/replace/util.ts#L11)
 
 Returns an array of all depths for which $from - $to spans the
 whole content of the nodes at that depth.

@@ -10,7 +10,7 @@
 function getWordAt(doc, pos): PmSelection;
 ```
 
-Defined in: [input-handler/mouse/get-word-at.ts:29](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/input-handler/mouse/get-word-at.ts#L29)
+Defined in: [input-handler/mouse/get-word-at.ts:29](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/input-handler/mouse/get-word-at.ts#L29)
 
 Finds the word around the given position in an inline-content node and
 returns a text selection covering it. When the position isn't inside a

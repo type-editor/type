@@ -6,7 +6,7 @@
 
 # Interface: DomIcon
 
-Defined in: [packages/menu/src/types/Icon.ts:28](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/types/Icon.ts#L28)
+Defined in: [packages/menu/src/types/Icon.ts:28](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/types/Icon.ts#L28)
 
 Represents a DOM node-based icon.
 
@@ -14,4 +14,4 @@ Represents a DOM node-based icon.
 
 | Property                        | Type   | Description                                | Defined in                                                                                                                                                  |
 | ------------------------------- | ------ | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-dom"></a> `dom` | `Node` | DOM node to be cloned and used as the icon | [packages/menu/src/types/Icon.ts:30](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/types/Icon.ts#L30) |
+| <a id="property-dom"></a> `dom` | `Node` | DOM node to be cloned and used as the icon | [packages/menu/src/types/Icon.ts:30](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/types/Icon.ts#L30) |

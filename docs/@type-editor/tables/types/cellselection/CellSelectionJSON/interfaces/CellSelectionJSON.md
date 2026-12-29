@@ -6,7 +6,7 @@
 
 # Interface: CellSelectionJSON
 
-Defined in: [tables/src/types/cellselection/CellSelectionJSON.ts:6](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/types/cellselection/CellSelectionJSON.ts#L6)
+Defined in: [tables/src/types/cellselection/CellSelectionJSON.ts:6](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/types/cellselection/CellSelectionJSON.ts#L6)
 
 JSON representation of a CellSelection for serialization.
 
@@ -16,6 +16,6 @@ CellSelectionJSON
 
 | Property                              | Type     | Description                                             | Defined in                                                                                                                                                                                                   |
 | ------------------------------------- | -------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <a id="property-anchor"></a> `anchor` | `number` | The document position of the anchor cell.               | [tables/src/types/cellselection/CellSelectionJSON.ts:10](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/types/cellselection/CellSelectionJSON.ts#L10) |
-| <a id="property-head"></a> `head`     | `number` | The document position of the head cell.                 | [tables/src/types/cellselection/CellSelectionJSON.ts:12](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/types/cellselection/CellSelectionJSON.ts#L12) |
-| <a id="property-type"></a> `type`     | `string` | The type identifier for this selection (always 'cell'). | [tables/src/types/cellselection/CellSelectionJSON.ts:8](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/types/cellselection/CellSelectionJSON.ts#L8)   |
+| <a id="property-anchor"></a> `anchor` | `number` | The document position of the anchor cell.               | [tables/src/types/cellselection/CellSelectionJSON.ts:10](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/types/cellselection/CellSelectionJSON.ts#L10) |
+| <a id="property-head"></a> `head`     | `number` | The document position of the head cell.                 | [tables/src/types/cellselection/CellSelectionJSON.ts:12](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/types/cellselection/CellSelectionJSON.ts#L12) |
+| <a id="property-type"></a> `type`     | `string` | The type identifier for this selection (always 'cell'). | [tables/src/types/cellselection/CellSelectionJSON.ts:8](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/types/cellselection/CellSelectionJSON.ts#L8)   |

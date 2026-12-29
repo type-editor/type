@@ -10,7 +10,7 @@
 function setBlockType(nodeType, attrs?): Command;
 ```
 
-Defined in: [set-block-type.ts:52](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/set-block-type.ts#L52)
+Defined in: [set-block-type.ts:52](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/set-block-type.ts#L52)
 
 Creates a command that converts selected textblocks to a given node type.
 

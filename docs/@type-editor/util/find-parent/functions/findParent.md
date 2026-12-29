@@ -10,7 +10,7 @@
 function findParent(selection, predicate): FindParentResult;
 ```
 
-Defined in: [find-parent.ts:24](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/util/src/find-parent.ts#L24)
+Defined in: [find-parent.ts:24](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/util/src/find-parent.ts#L24)
 
 Finds the nearest ancestor node in the document tree that satisfies the given predicate.
 

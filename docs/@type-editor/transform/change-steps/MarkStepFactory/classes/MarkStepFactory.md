@@ -6,7 +6,7 @@
 
 # Class: MarkStepFactory
 
-Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:34](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/MarkStepFactory.ts#L34)
+Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:34](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/MarkStepFactory.ts#L34)
 
 ## Constructors
 
@@ -32,7 +32,7 @@ static createAddMarkStep(
 ): AddMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:36](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/MarkStepFactory.ts#L36)
+Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:36](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/MarkStepFactory.ts#L36)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:36](https://
 static createAddNodeMarkStep(pos, mark): AddNodeMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:44](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/MarkStepFactory.ts#L44)
+Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:44](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/MarkStepFactory.ts#L44)
 
 #### Parameters
 
@@ -79,7 +79,7 @@ static createRemoveMarkStep(
 ): RemoveMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:40](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/MarkStepFactory.ts#L40)
+Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:40](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/MarkStepFactory.ts#L40)
 
 #### Parameters
 
@@ -101,7 +101,7 @@ Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:40](https://
 static createRemoveNodeMarkStep(pos, mark): RemoveNodeMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:48](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/MarkStepFactory.ts#L48)
+Defined in: [packages/transform/src/change-steps/MarkStepFactory.ts:48](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/MarkStepFactory.ts#L48)
 
 #### Parameters
 

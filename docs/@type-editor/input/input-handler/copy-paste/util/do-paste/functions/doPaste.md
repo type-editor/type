@@ -10,7 +10,7 @@
 function doPaste(view, text, html, preferPlain, event): boolean;
 ```
 
-Defined in: [input-handler/copy-paste/util/do-paste.ts:18](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/input-handler/copy-paste/util/do-paste.ts#L18)
+Defined in: [input-handler/copy-paste/util/do-paste.ts:18](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/input-handler/copy-paste/util/do-paste.ts#L18)
 
 Processes pasted content, parsing it and inserting it into the editor.
 Delegates to handlePaste prop if available, otherwise inserts the content.

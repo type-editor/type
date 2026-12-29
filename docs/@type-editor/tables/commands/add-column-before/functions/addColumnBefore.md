@@ -10,7 +10,7 @@
 function addColumnBefore(state, dispatch?): boolean;
 ```
 
-Defined in: [tables/src/commands/add-column-before.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/commands/add-column-before.ts#L17)
+Defined in: [tables/src/commands/add-column-before.ts:16](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/commands/add-column-before.ts#L16)
 
 Command to add a column before the column with the selection.
 

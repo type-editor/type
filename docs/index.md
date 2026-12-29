@@ -209,6 +209,18 @@ This is a refactored version of the ProseMirror's 'markdown' module. Original: h
 <tr>
 <td>
 
+[@type-editor/mention](@type-editor/mention/README.md)
+
+</td>
+<td>
+
+Mention plugin: shows a popup with user names after a trigger character (default '@') and inserts a non-editable mention node.
+
+</td>
+</tr>
+<tr>
+<td>
+
 [@type-editor/menu](@type-editor/menu/README.md)
 
 </td>

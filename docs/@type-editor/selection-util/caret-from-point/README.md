@@ -36,7 +36,7 @@ might return invalid offsets (e.g., text offsets into \<input\> nodes).
 **Example**
 
 ```typescript
-const position = caretFromPoint(document, event.clientX, event.clientY);
+const position = caretFromPoint(document, document, event.clientX, event.clientY);
 if (position) {
     console.log('Caret is at:', position.node, position.offset);
 }

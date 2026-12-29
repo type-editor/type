@@ -6,7 +6,7 @@
 
 # Class: Rebaseable
 
-Defined in: [Rebaseable.ts:9](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/collab/src/Rebaseable.ts#L9)
+Defined in: [Rebaseable.ts:9](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/collab/src/Rebaseable.ts#L9)
 
 Represents a step that can be rebased (undone and redone after applying other steps).
 Stores the original step, its inverse, and the transform that originated it.
@@ -23,7 +23,7 @@ new Rebaseable(
 ): Rebaseable;
 ```
 
-Defined in: [Rebaseable.ts:16](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/collab/src/Rebaseable.ts#L16)
+Defined in: [Rebaseable.ts:16](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/collab/src/Rebaseable.ts#L16)
 
 Creates a new Rebaseable instance.
 
@@ -43,6 +43,6 @@ Creates a new Rebaseable instance.
 
 | Property                                  | Modifier   | Type        | Description                                       | Defined in                                                                                                                                  |
 | ----------------------------------------- | ---------- | ----------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-inverted"></a> `inverted` | `readonly` | `PmStep`    | The inverse of the step, used for undoing.        | [Rebaseable.ts:18](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/collab/src/Rebaseable.ts#L18) |
-| <a id="property-origin"></a> `origin`     | `readonly` | `Transform` | The transform that originally produced this step. | [Rebaseable.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/collab/src/Rebaseable.ts#L19) |
-| <a id="property-step"></a> `step`         | `readonly` | `PmStep`    | The original step to be applied.                  | [Rebaseable.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/collab/src/Rebaseable.ts#L17) |
+| <a id="property-inverted"></a> `inverted` | `readonly` | `PmStep`    | The inverse of the step, used for undoing.        | [Rebaseable.ts:18](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/collab/src/Rebaseable.ts#L18) |
+| <a id="property-origin"></a> `origin`     | `readonly` | `Transform` | The transform that originally produced this step. | [Rebaseable.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/collab/src/Rebaseable.ts#L19) |
+| <a id="property-step"></a> `step`         | `readonly` | `PmStep`    | The original step to be applied.                  | [Rebaseable.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/collab/src/Rebaseable.ts#L17) |

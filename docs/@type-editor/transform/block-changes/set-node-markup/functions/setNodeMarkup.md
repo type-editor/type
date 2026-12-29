@@ -10,7 +10,7 @@
 function setNodeMarkup(transform, pos, type, attrs, marks): void;
 ```
 
-Defined in: [packages/transform/src/block-changes/set-node-markup.ts:16](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/block-changes/set-node-markup.ts#L16)
+Defined in: [packages/transform/src/block-changes/set-node-markup.ts:16](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/block-changes/set-node-markup.ts#L16)
 
 Change the type, attributes, and/or marks of the node at a given position.
 When `type` isn't given, the existing node type is preserved.

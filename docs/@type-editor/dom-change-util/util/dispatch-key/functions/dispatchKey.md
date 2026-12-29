@@ -10,7 +10,7 @@
 function dispatchKey(view, key): boolean;
 ```
 
-Defined in: [util/dispatch-key.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/util/dispatch-key.ts#L15)
+Defined in: [util/dispatch-key.ts:15](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/util/dispatch-key.ts#L15)
 
 Dispatches a synthetic key event to the `handleKeyDown` props. Each physical
 key press is dispatched at most once, and nothing is dispatched while a

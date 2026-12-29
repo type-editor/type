@@ -10,7 +10,7 @@
 function sinkListItem(itemType): Command;
 ```
 
-Defined in: [list-commands/sink-list-item.ts:24](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/schema/src/list-commands/sink-list-item.ts#L24)
+Defined in: [list-commands/sink-list-item.ts:24](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/schema/src/list-commands/sink-list-item.ts#L24)
 
 Creates a command to sink (indent) the list item around the selection down
 into an inner nested list.

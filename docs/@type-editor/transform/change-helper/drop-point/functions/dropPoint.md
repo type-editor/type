@@ -10,7 +10,7 @@
 function dropPoint(doc, pos, slice): number;
 ```
 
-Defined in: [packages/transform/src/change-helper/drop-point.ts:13](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-helper/drop-point.ts#L13)
+Defined in: [packages/transform/src/change-helper/drop-point.ts:13](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-helper/drop-point.ts#L13)
 
 Finds a position at or around the given position where the given
 slice can be inserted. Will look at parent nodes' nearest boundary

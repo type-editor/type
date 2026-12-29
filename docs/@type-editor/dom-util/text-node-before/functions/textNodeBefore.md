@@ -10,7 +10,7 @@
 function textNodeBefore(node, offset): Text;
 ```
 
-Defined in: [text-node-before.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-util/src/dom/text-node-before.ts#L23)
+Defined in: [text-node-before.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-util/src/dom/text-node-before.ts#L23)
 
 Finds the text node before a given position in the DOM tree.
 

@@ -10,7 +10,7 @@
 function focusPreventScroll(dom): void;
 ```
 
-Defined in: [dom-coords/focus-prevent-scroll.ts:16](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-coords-util/src/dom-coords/focus-prevent-scroll.ts#L16)
+Defined in: [dom-coords/focus-prevent-scroll.ts:16](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-coords-util/src/dom-coords/focus-prevent-scroll.ts#L16)
 
 Feature-detects support for .focus(\{preventScroll: true\}), and uses
 a fallback kludge when not supported. This prevents the browser from

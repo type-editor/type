@@ -10,7 +10,7 @@
 function setAttribute(attributeName, attribute, ...applyToParent): Command;
 ```
 
-Defined in: [set-attribute.ts:28](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/set-attribute.ts#L28)
+Defined in: [set-attribute.ts:28](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/set-attribute.ts#L28)
 
 Creates a command that sets an attribute on nodes within the current selection.
 

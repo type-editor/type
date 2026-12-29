@@ -10,7 +10,7 @@
 function insertHardBreak(schema): Command;
 ```
 
-Defined in: [insert-hard-break.ts:13](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/insert-hard-break.ts#L13)
+Defined in: [insert-hard-break.ts:13](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/insert-hard-break.ts#L13)
 
 Creates a command that inserts a hard break (line break) at the current selection.
 

@@ -6,7 +6,7 @@
 
 # Abstract Class: PluginBase
 
-Defined in: [state/src/plugin/PluginBase.ts:2](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/PluginBase.ts#L2)
+Defined in: [state/src/plugin/PluginBase.ts:2](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/PluginBase.ts#L2)
 
 ## Extended by
 
@@ -33,7 +33,7 @@ new PluginBase(): PluginBase;
 protected createKey(name): string;
 ```
 
-Defined in: [state/src/plugin/PluginBase.ts:10](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/PluginBase.ts#L10)
+Defined in: [state/src/plugin/PluginBase.ts:10](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/PluginBase.ts#L10)
 
 Creates a unique key by appending a counter to the given name.
 Each call with the same name increments the counter.

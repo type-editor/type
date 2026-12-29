@@ -10,7 +10,7 @@
 function pastedCells(slice): Area;
 ```
 
-Defined in: [tables/src/copypaste/pasted-cells.ts:38](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/copypaste/pasted-cells.ts#L38)
+Defined in: [tables/src/copypaste/pasted-cells.ts:38](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/copypaste/pasted-cells.ts#L38)
 
 Extracts a rectangular area of cells from a slice.
 

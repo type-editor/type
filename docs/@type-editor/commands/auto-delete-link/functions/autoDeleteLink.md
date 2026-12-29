@@ -7,10 +7,10 @@
 # Function: autoDeleteLink()
 
 ```ts
-function autoDeleteLink(keyType, linkMarkType?, fileLinkType?): Command;
+function autoDeleteLink(keyType, explicitLinkMarkType?, explicitFileLinkType?): Command;
 ```
 
-Defined in: [auto-delete-link.ts:36](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/auto-delete-link.ts#L36)
+Defined in: [auto-delete-link.ts:35](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/auto-delete-link.ts#L35)
 
 Creates a command that removes link marks from the current selection or cursor position.
 
@@ -20,11 +20,11 @@ If there's an active selection, it removes the link mark from the entire selecte
 
 ## Parameters
 
-| Parameter       | Type                 | Default value       | Description                                                                        |
-| --------------- | -------------------- | ------------------- | ---------------------------------------------------------------------------------- |
-| `keyType`       | `AutoLinkTriggerKey` | `undefined`         | -                                                                                  |
-| `linkMarkType?` | `MarkType`           | `schema.marks.link` | The mark type to remove. Defaults to the link mark from the schema.                |
-| `fileLinkType?` | `NodeType`           | `schema.nodes.file` | The node type for file links to remove. Defaults to the file node from the schema. |
+| Parameter               | Type                 |
+| ----------------------- | -------------------- |
+| `keyType`               | `AutoLinkTriggerKey` |
+| `explicitLinkMarkType?` | `MarkType`           |
+| `explicitFileLinkType?` | `NodeType`           |
 
 ## Returns
 

@@ -6,7 +6,7 @@
 
 # Class: Plugin&lt;PluginState&gt;
 
-Defined in: [state/src/plugin/Plugin.ts:14](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/Plugin.ts#L14)
+Defined in: [state/src/plugin/Plugin.ts:14](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/Plugin.ts#L14)
 
 Plugins bundle functionality that can be added to an editor.
 They are part of the [editor state](#state.EditorState) and
@@ -34,7 +34,7 @@ may influence that state and the view that contains it.
 new Plugin<PluginState>(spec): Plugin<PluginState>;
 ```
 
-Defined in: [state/src/plugin/Plugin.ts:24](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/Plugin.ts#L24)
+Defined in: [state/src/plugin/Plugin.ts:24](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/Plugin.ts#L24)
 
 Create a plugin.
 
@@ -62,7 +62,7 @@ Create a plugin.
 get key(): string;
 ```
 
-Defined in: [state/src/plugin/Plugin.ts:40](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/Plugin.ts#L40)
+Defined in: [state/src/plugin/Plugin.ts:40](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/Plugin.ts#L40)
 
 ##### Returns
 
@@ -82,7 +82,7 @@ Defined in: [state/src/plugin/Plugin.ts:40](https://github.com/type-editor/type/
 get props(): EditorProps<Plugin<PluginState>>;
 ```
 
-Defined in: [state/src/plugin/Plugin.ts:36](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/Plugin.ts#L36)
+Defined in: [state/src/plugin/Plugin.ts:36](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/Plugin.ts#L36)
 
 The [props](#view.EditorProps) exported by this plugin.
 
@@ -104,7 +104,7 @@ The [props](#view.EditorProps) exported by this plugin.
 get spec(): PluginSpec<PluginState>;
 ```
 
-Defined in: [state/src/plugin/Plugin.ts:44](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/Plugin.ts#L44)
+Defined in: [state/src/plugin/Plugin.ts:44](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/Plugin.ts#L44)
 
 ##### Returns
 
@@ -122,7 +122,7 @@ Defined in: [state/src/plugin/Plugin.ts:44](https://github.com/type-editor/type/
 protected createKey(name): string;
 ```
 
-Defined in: [state/src/plugin/PluginBase.ts:10](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/PluginBase.ts#L10)
+Defined in: [state/src/plugin/PluginBase.ts:10](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/PluginBase.ts#L10)
 
 Creates a unique key by appending a counter to the given name.
 Each call with the same name increments the counter.
@@ -149,7 +149,7 @@ Each call with the same name increments the counter.
 getState(state): PluginState;
 ```
 
-Defined in: [state/src/plugin/Plugin.ts:51](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/plugin/Plugin.ts#L51)
+Defined in: [state/src/plugin/Plugin.ts:51](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/plugin/Plugin.ts#L51)
 
 Extract the plugin's state field from an editor state.
 

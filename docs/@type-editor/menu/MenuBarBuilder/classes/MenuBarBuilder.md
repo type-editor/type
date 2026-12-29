@@ -6,7 +6,7 @@
 
 # Class: MenuBarBuilder
 
-Defined in: [packages/menu/src/MenuBarBuilder.ts:33](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/MenuBarBuilder.ts#L33)
+Defined in: [packages/menu/src/MenuBarBuilder.ts:34](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/MenuBarBuilder.ts#L34)
 
 Builder for constructing a ProseMirror menu bar plugin.
 
@@ -31,7 +31,7 @@ const plugin = new MenuBarBuilder()
 new MenuBarBuilder(isLegacy?, floating?): MenuBarBuilder;
 ```
 
-Defined in: [packages/menu/src/MenuBarBuilder.ts:47](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/MenuBarBuilder.ts#L47)
+Defined in: [packages/menu/src/MenuBarBuilder.ts:48](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/MenuBarBuilder.ts#L48)
 
 Creates a new `MenuBarBuilder`.
 
@@ -54,7 +54,7 @@ Creates a new `MenuBarBuilder`.
 addDropDown(options?, ...menuElements): MenuBarBuilder;
 ```
 
-Defined in: [packages/menu/src/MenuBarBuilder.ts:136](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/MenuBarBuilder.ts#L136)
+Defined in: [packages/menu/src/MenuBarBuilder.ts:138](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/MenuBarBuilder.ts#L138)
 
 Adds a dropdown menu group to the menu bar.
 
@@ -64,13 +64,40 @@ a new `Dropdown` (or `DropdownLegacy` when the builder is in legacy mode).
 
 #### Parameters
 
-| Parameter            | Type                                                                   | Description                                                                                                                  |
-| -------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `options?`           | \{ `label?`: `string`; `showLabel?`: `boolean`; `title?`: `string`; \} | Optional display options for the dropdown trigger (e.g. `label` or `title`).                                                 |
-| `options.label?`     | `string`                                                               | -                                                                                                                            |
-| `options.showLabel?` | `boolean`                                                              | -                                                                                                                            |
-| `options.title?`     | `string`                                                               | -                                                                                                                            |
-| ...`menuElements?`   | [`MenuElementInput`](../type-aliases/MenuElementInput.md)[]            | One or more menu elements (or arrays thereof) to include in the dropdown. `null` / `undefined` entries are silently ignored. |
+| Parameter            | Type                                                                                                                                         | Description                                                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `options?`           | \{ `icon?`: [`IconSpec`](../../types/IconSpec/type-aliases/IconSpec.md); `label?`: `string`; `showLabel?`: `boolean`; `title?`: `string`; \} | Optional display options for the dropdown trigger (e.g. `label` or `title`).                                                 |
+| `options.icon?`      | [`IconSpec`](../../types/IconSpec/type-aliases/IconSpec.md)                                                                                  | -                                                                                                                            |
+| `options.label?`     | `string`                                                                                                                                     | -                                                                                                                            |
+| `options.showLabel?` | `boolean`                                                                                                                                    | -                                                                                                                            |
+| `options.title?`     | `string`                                                                                                                                     | -                                                                                                                            |
+| ...`menuElements?`   | [`MenuElementInput`](../type-aliases/MenuElementInput.md)[]                                                                                  | One or more menu elements (or arrays thereof) to include in the dropdown. `null` / `undefined` entries are silently ignored. |
+
+#### Returns
+
+`MenuBarBuilder`
+
+This builder instance for method chaining.
+
+---
+
+### addHidingMenuGroup()
+
+```ts
+addHidingMenuGroup(options, ...menuElements): MenuBarBuilder;
+```
+
+Defined in: [packages/menu/src/MenuBarBuilder.ts:214](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/MenuBarBuilder.ts#L214)
+
+Adds a flat group of menu elements with group-specific options.
+
+#### Parameters
+
+| Parameter                      | Type                                                                                                                                                                                                                                                                                                 | Description                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `options`                      | \{ `hideIfItemsDisabled?`: `boolean`; \}                                                                                                                                                                                                                                                             | `hideIfItemsDisabled`: hide the whole group while any of its items is disabled. |
+| `options.hideIfItemsDisabled?` | `boolean`                                                                                                                                                                                                                                                                                            | -                                                                               |
+| ...`menuElements`              | ( \| [`Dropdown`](../../menubar/dropdown/Dropdown/classes/Dropdown.md) \| [`DropdownLegacy`](../../menubar/dropdown/DropdownLegacy/classes/DropdownLegacy.md) \| [`MenuItem`](../../menubar/MenuItem/classes/MenuItem.md) \| [`MenuElement`](../../types/MenuElement/interfaces/MenuElement.md)[])[] | The elements to include in this group.                                          |
 
 #### Returns
 
@@ -86,7 +113,7 @@ This builder instance for method chaining.
 addMenuGroup(...menuElements): MenuBarBuilder;
 ```
 
-Defined in: [packages/menu/src/MenuBarBuilder.ts:180](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/MenuBarBuilder.ts#L180)
+Defined in: [packages/menu/src/MenuBarBuilder.ts:198](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/MenuBarBuilder.ts#L198)
 
 Adds a flat group of menu elements to the menu bar.
 
@@ -114,17 +141,19 @@ This builder instance for method chaining.
 addStaticDropDown(options?, ...menuElements): MenuBarBuilder;
 ```
 
-Defined in: [packages/menu/src/MenuBarBuilder.ts:142](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/MenuBarBuilder.ts#L142)
+Defined in: [packages/menu/src/MenuBarBuilder.ts:145](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/MenuBarBuilder.ts#L145)
 
 #### Parameters
 
-| Parameter            | Type                                                                   |
-| -------------------- | ---------------------------------------------------------------------- |
-| `options?`           | \{ `label?`: `string`; `showLabel?`: `boolean`; `title?`: `string`; \} |
-| `options.label?`     | `string`                                                               |
-| `options.showLabel?` | `boolean`                                                              |
-| `options.title?`     | `string`                                                               |
-| ...`menuElements?`   | [`MenuElementInput`](../type-aliases/MenuElementInput.md)[]            |
+| Parameter                      | Type                                                                                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `options?`                     | \{ `hideIfItemsDisabled?`: `boolean`; `icon?`: [`IconSpec`](../../types/IconSpec/type-aliases/IconSpec.md); `label?`: `string`; `showLabel?`: `boolean`; `title?`: `string`; \} |
+| `options.hideIfItemsDisabled?` | `boolean`                                                                                                                                                                       |
+| `options.icon?`                | [`IconSpec`](../../types/IconSpec/type-aliases/IconSpec.md)                                                                                                                     |
+| `options.label?`               | `string`                                                                                                                                                                        |
+| `options.showLabel?`           | `boolean`                                                                                                                                                                       |
+| `options.title?`               | `string`                                                                                                                                                                        |
+| ...`menuElements?`             | [`MenuElementInput`](../type-aliases/MenuElementInput.md)[]                                                                                                                     |
 
 #### Returns
 
@@ -138,7 +167,7 @@ Defined in: [packages/menu/src/MenuBarBuilder.ts:142](https://github.com/type-ed
 build(): PmPlugin;
 ```
 
-Defined in: [packages/menu/src/MenuBarBuilder.ts:113](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/MenuBarBuilder.ts#L113)
+Defined in: [packages/menu/src/MenuBarBuilder.ts:114](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/MenuBarBuilder.ts#L114)
 
 Builds and returns the configured menu bar `Plugin`.
 
@@ -156,7 +185,7 @@ A ProseMirror `Plugin` that renders the menu bar.
 static createMenuItem(spec, useSelect?): MenuItem;
 ```
 
-Defined in: [packages/menu/src/MenuBarBuilder.ts:70](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/MenuBarBuilder.ts#L70)
+Defined in: [packages/menu/src/MenuBarBuilder.ts:71](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/MenuBarBuilder.ts#L71)
 
 Creates a `MenuItem` from the given spec.
 

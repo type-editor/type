@@ -10,7 +10,7 @@
 const lift: Command;
 ```
 
-Defined in: [lift.ts:43](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/lift.ts#L43)
+Defined in: [lift.ts:43](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/lift.ts#L43)
 
 Lifts the selected block out of its parent node.
 

@@ -6,7 +6,7 @@
 
 # Interface: JSONToSelectionDeserializer
 
-Defined in: [state/src/selection/Selection.ts:29](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/selection/Selection.ts#L29)
+Defined in: [state/src/selection/Selection.ts:29](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/selection/Selection.ts#L29)
 
 ## Constructors
 
@@ -16,7 +16,7 @@ Defined in: [state/src/selection/Selection.ts:29](https://github.com/type-editor
 new JSONToSelectionDeserializer(...args): any;
 ```
 
-Defined in: [state/src/selection/Selection.ts:31](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/selection/Selection.ts#L31)
+Defined in: [state/src/selection/Selection.ts:31](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/selection/Selection.ts#L31)
 
 #### Parameters
 
@@ -36,7 +36,7 @@ Defined in: [state/src/selection/Selection.ts:31](https://github.com/type-editor
 fromJSON(doc, json?): PmSelection;
 ```
 
-Defined in: [state/src/selection/Selection.ts:32](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/selection/Selection.ts#L32)
+Defined in: [state/src/selection/Selection.ts:32](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/selection/Selection.ts#L32)
 
 #### Parameters
 

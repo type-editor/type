@@ -10,7 +10,7 @@
 function fitsTrivially($from, $to, slice): boolean;
 ```
 
-Defined in: [packages/transform/src/replace/util.ts:89](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/replace/util.ts#L89)
+Defined in: [packages/transform/src/replace/util.ts:89](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/replace/util.ts#L89)
 
 Check if a slice fits trivially at the given position without needing complex fitting logic.
 

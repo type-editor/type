@@ -6,7 +6,7 @@
 
 # Class: TransformError
 
-Defined in: [packages/transform/src/Transform.ts:39](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L39)
+Defined in: [packages/transform/src/Transform.ts:39](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L39)
 
 Error thrown when a transformation step fails.
 
@@ -22,7 +22,7 @@ Error thrown when a transformation step fails.
 new TransformError(message): TransformError;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:45](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L45)
+Defined in: [packages/transform/src/Transform.ts:45](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L45)
 
 Creates a new TransformError.
 

@@ -10,7 +10,7 @@
 function leaveComposition(view, sync?): void;
 ```
 
-Defined in: [input-handler/util/leave-composition.ts:14](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/input-handler/util/leave-composition.ts#L14)
+Defined in: [input-handler/util/leave-composition.ts:14](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/input-handler/util/leave-composition.ts#L14)
 
 Marks the current composition as ended and processes or schedules the
 handling of any pending DOM changes.

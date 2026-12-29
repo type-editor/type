@@ -10,7 +10,7 @@
 function createHandleDropPlugin(editorView): Plugin_2;
 ```
 
-Defined in: [packages/menu/src/menu-items/image-item-plugins/create-handle-drop-plugin.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/image-item-plugins/create-handle-drop-plugin.ts#L15)
+Defined in: [packages/menu/src/menu-items/image-item-plugins/create-handle-drop-plugin.ts:14](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/image-item-plugins/create-handle-drop-plugin.ts#L14)
 
 Creates a plugin to handle the start of drop operations for images,
 tracking metadata needed for subsequent processing.

@@ -10,7 +10,7 @@
 function selectionBetween(view, $anchor, $head, bias?): PmSelection;
 ```
 
-Defined in: [selection-between.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/selection-util/src/selection/selection-between.ts#L19)
+Defined in: [selection-between.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/selection-util/src/selection/selection-between.ts#L19)
 
 Creates a selection between two resolved positions.
 

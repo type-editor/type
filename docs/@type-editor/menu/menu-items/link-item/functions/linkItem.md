@@ -7,10 +7,10 @@
 # Function: linkItem()
 
 ```ts
-function linkItem(title?, linkMarkType?, codeBlockNodeType?): MenuItem;
+function linkItem(title?, explicitLinkMarkType?, codeBlockNodeType?): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/link-item.ts:64](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/link-item.ts#L64)
+Defined in: [packages/menu/src/menu-items/link-item.ts:64](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/link-item.ts#L64)
 
 Creates a menu item for adding, editing, or removing links in the editor.
 
@@ -23,11 +23,11 @@ This function returns a MenuItem that opens a dialog allowing users to:
 
 ## Parameters
 
-| Parameter            | Type       | Default value             | Description                                                                                    |
-| -------------------- | ---------- | ------------------------- | ---------------------------------------------------------------------------------------------- |
-| `title?`             | `string`   | `'Link'`                  | The display title for the menu item (default: 'Link')                                          |
-| `linkMarkType?`      | `MarkType` | `schema.marks.link`       | The mark type used for links (default: schema.marks.link)                                      |
-| `codeBlockNodeType?` | `NodeType` | `schema.nodes.code_block` | used to identify code blocks where link editing is disabled (default: schema.nodes.code_block) |
+| Parameter               | Type       | Default value | Description                                                                                    |
+| ----------------------- | ---------- | ------------- | ---------------------------------------------------------------------------------------------- |
+| `title?`                | `string`   | `'Link'`      | The display title for the menu item (default: 'Link')                                          |
+| `explicitLinkMarkType?` | `MarkType` | `undefined`   | -                                                                                              |
+| `codeBlockNodeType?`    | `NodeType` | `undefined`   | used to identify code blocks where link editing is disabled (default: schema.nodes.code_block) |
 
 ## Returns
 

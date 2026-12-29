@@ -48,3 +48,9 @@ const menuItem = fileUploadItem('Attach File');
 </tr>
 </tbody>
 </table>
+
+## References
+
+### createFileAttrs
+
+Re-exports [createFileAttrs](../file-upload/insert-files/functions/createFileAttrs.md)

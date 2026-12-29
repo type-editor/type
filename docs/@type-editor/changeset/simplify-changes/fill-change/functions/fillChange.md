@@ -10,7 +10,7 @@
 function fillChange(changes, fromB, toB): Change;
 ```
 
-Defined in: [simplify-changes/fill-change.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/changeset/src/simplify-changes/fill-change.ts#L17)
+Defined in: [simplify-changes/fill-change.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/changeset/src/simplify-changes/fill-change.ts#L17)
 
 Creates a merged change that spans from fromB to toB, filling gaps between changes.
 

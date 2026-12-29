@@ -10,7 +10,7 @@
 function scrollStack(dom): ScrollPos[];
 ```
 
-Defined in: [dom-coords/util/scroll-stack.ts:12](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-coords-util/src/dom-coords/util/scroll-stack.ts#L12)
+Defined in: [dom-coords/util/scroll-stack.ts:12](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-coords-util/src/dom-coords/util/scroll-stack.ts#L12)
 
 Build a stack of scroll positions for all ancestors of the given DOM node.
 

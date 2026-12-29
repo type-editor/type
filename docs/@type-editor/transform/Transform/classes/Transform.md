@@ -6,7 +6,7 @@
 
 # Class: Transform
 
-Defined in: [packages/transform/src/Transform.ts:59](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L59)
+Defined in: [packages/transform/src/Transform.ts:59](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L59)
 
 Abstraction to build up and track an array of
 [steps](#transform.Step) representing a document transformation.
@@ -26,7 +26,7 @@ that they can be chained.
 new Transform(doc): Transform;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:75](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L75)
+Defined in: [packages/transform/src/Transform.ts:74](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L74)
 
 Creates a new Transform instance.
 
@@ -44,7 +44,7 @@ Creates a new Transform instance.
 
 | Property                          | Modifier    | Type     | Description           | Defined in                                                                                                                                                          |
 | --------------------------------- | ----------- | -------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-_doc"></a> `_doc` | `protected` | `Node_2` | The current document. | [packages/transform/src/Transform.ts:69](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L69) |
+| <a id="property-_doc"></a> `_doc` | `protected` | `Node_2` | The current document. | [packages/transform/src/Transform.ts:68](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L68) |
 
 ## Accessors
 
@@ -56,7 +56,7 @@ Creates a new Transform instance.
 get before(): Node_2;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:110](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L110)
+Defined in: [packages/transform/src/Transform.ts:109](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L109)
 
 The starting document.
 
@@ -78,7 +78,7 @@ The starting document.
 get doc(): Node_2;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:82](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L82)
+Defined in: [packages/transform/src/Transform.ts:81](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L81)
 
 The current document (the result of applying all steps).
 
@@ -100,7 +100,7 @@ The current document (the result of applying all steps).
 get docChanged(): boolean;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:117](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L117)
+Defined in: [packages/transform/src/Transform.ts:116](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L116)
 
 True when the document has been changed (when there are any steps).
 
@@ -122,7 +122,7 @@ True when the document has been changed (when there are any steps).
 get docs(): readonly Node_2[];
 ```
 
-Defined in: [packages/transform/src/Transform.ts:96](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L96)
+Defined in: [packages/transform/src/Transform.ts:95](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L95)
 
 The documents before each of the steps.
 
@@ -144,7 +144,7 @@ readonly `Node_2`[]
 get mapping(): Mapping;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:103](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L103)
+Defined in: [packages/transform/src/Transform.ts:102](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L102)
 
 A mapping with the maps for each of the steps in this transform.
 
@@ -166,7 +166,7 @@ A mapping with the maps for each of the steps in this transform.
 get steps(): readonly Step[];
 ```
 
-Defined in: [packages/transform/src/Transform.ts:89](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L89)
+Defined in: [packages/transform/src/Transform.ts:88](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L88)
 
 The steps in this transform.
 
@@ -190,7 +190,7 @@ addMark(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:477](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L477)
+Defined in: [packages/transform/src/Transform.ts:486](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L486)
 
 Add the given mark to the inline content between `from` and `to`.
 
@@ -220,7 +220,7 @@ This transform instance for chaining.
 addNodeMark(position, mark): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:408](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L408)
+Defined in: [packages/transform/src/Transform.ts:415](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L415)
 
 Add a mark to the node at position `pos`.
 
@@ -253,7 +253,7 @@ When there is no node at the given position.
 addStep(step, doc): void;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:182](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L182)
+Defined in: [packages/transform/src/Transform.ts:184](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L184)
 
 Add a step to the transform without applying it (assumes it has already been applied).
 Updates the internal state to track the step and its resulting document.
@@ -284,12 +284,13 @@ changedRange(): {
 };
 ```
 
-Defined in: [packages/transform/src/Transform.ts:156](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L156)
+Defined in: [packages/transform/src/Transform.ts:156](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L156)
 
 Return a single range, in post-transform document positions,
 that covers all content changed by this transform. Returns null
 if no replacements are made. Note that this will ignore changes
-that add/remove marks without replacing the underlying content.
+that add/remove marks or change attributes without replacing the
+underlying content.
 
 #### Returns
 
@@ -302,8 +303,8 @@ that add/remove marks without replacing the underlying content.
 
 | Name   | Type     | Defined in                                                                                                                                                            |
 | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `from` | `number` | [packages/transform/src/Transform.ts:156](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L156) |
-| `to`   | `number` | [packages/transform/src/Transform.ts:156](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L156) |
+| `from` | `number` | [packages/transform/src/Transform.ts:156](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L156) |
+| `to`   | `number` | [packages/transform/src/Transform.ts:156](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L156) |
 
 ---
 
@@ -317,7 +318,7 @@ clearIncompatible(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:509](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L509)
+Defined in: [packages/transform/src/Transform.ts:516](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L516)
 
 Removes all marks and nodes from the content of the node at
 `position` that don't match the given new parent node type. Accepts
@@ -350,7 +351,7 @@ This transform instance for chaining.
 delete(from, to): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:228](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L228)
+Defined in: [packages/transform/src/Transform.ts:230](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L230)
 
 Delete the content between the given positions.
 
@@ -379,7 +380,7 @@ This transform instance for chaining.
 deleteRange(from, to): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:296](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L296)
+Defined in: [packages/transform/src/Transform.ts:297](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L297)
 
 Delete the given range, expanding it to cover fully covered
 parent nodes until a valid replace is found.
@@ -409,7 +410,7 @@ This transform instance for chaining.
 insert(pos, content): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:238](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L238)
+Defined in: [packages/transform/src/Transform.ts:240](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L240)
 
 Insert the given content at the given position.
 
@@ -438,7 +439,7 @@ This transform instance for chaining.
 join(pos, depth?): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:323](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L323)
+Defined in: [packages/transform/src/Transform.ts:324](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L324)
 
 Join the blocks around the given position. If depth is 2, their
 last and first siblings are also joined, and so on.
@@ -468,7 +469,7 @@ This transform instance for chaining.
 lift(range, target): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:311](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L311)
+Defined in: [packages/transform/src/Transform.ts:312](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L312)
 
 Split the content in the given range off from its parent, if there
 is sibling content before or after it, and move it up the tree to
@@ -501,7 +502,7 @@ This transform instance for chaining.
 maybeStep(step): StepResult;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:142](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L142)
+Defined in: [packages/transform/src/Transform.ts:141](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L141)
 
 Try to apply a step in this transformation, ignoring it if it
 fails. Returns the step result.
@@ -534,7 +535,7 @@ removeMark(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:492](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L492)
+Defined in: [packages/transform/src/Transform.ts:501](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L501)
 
 Remove marks from inline nodes between `from` and `to`. When
 `mark` is a single mark, remove precisely that mark. When it is
@@ -567,7 +568,7 @@ This transform instance for chaining.
 removeNodeMark(position, mark): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:425](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L425)
+Defined in: [packages/transform/src/Transform.ts:432](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L432)
 
 Remove a mark (or all marks of the given type) from the node at
 position `pos`.
@@ -605,7 +606,7 @@ replace(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:198](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L198)
+Defined in: [packages/transform/src/Transform.ts:200](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L200)
 
 Replace the part of the document between `from` and `to` with the
 given `slice`. No-op replacements (empty slice over empty range) are
@@ -641,7 +642,7 @@ replaceRange(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:266](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L266)
+Defined in: [packages/transform/src/Transform.ts:267](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L267)
 
 Replace a range of the document with a given slice, using
 `from`, `to`, and the slice's
@@ -691,7 +692,7 @@ replaceRangeWith(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:284](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L284)
+Defined in: [packages/transform/src/Transform.ts:285](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L285)
 
 Replace the given range with a node, but use `from` and `to` as
 hints, rather than precise positions. When from and to are the same
@@ -731,7 +732,7 @@ replaceWith(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:216](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L216)
+Defined in: [packages/transform/src/Transform.ts:216](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L216)
 
 Replace the given range with the given content, which may be a
 fragment, node, or array of nodes.
@@ -767,7 +768,7 @@ setBlockType(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:351](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L351)
+Defined in: [packages/transform/src/Transform.ts:354](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L354)
 
 Set the type of all textblocks (partly) between `from` and `to` to
 the given node type with the given attributes.
@@ -799,7 +800,7 @@ This transform instance for chaining.
 setDocAttribute(attr, value): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:396](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L396)
+Defined in: [packages/transform/src/Transform.ts:403](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L403)
 
 Set a single attribute on the document to a new value.
 
@@ -832,7 +833,7 @@ setNodeAttribute(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:385](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L385)
+Defined in: [packages/transform/src/Transform.ts:392](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L392)
 
 Set a single attribute on a given node to a new value.
 The `pos` addresses the document content. Use `setDocAttribute`
@@ -869,7 +870,7 @@ setNodeMarkup(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:368](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L368)
+Defined in: [packages/transform/src/Transform.ts:373](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L373)
 
 Change the type, attributes, and/or marks of the node at `pos`.
 When `type` isn't given, the existing node type is preserved.
@@ -905,7 +906,7 @@ split(
 ): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:463](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L463)
+Defined in: [packages/transform/src/Transform.ts:470](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L470)
 
 Split the node at the given position, and optionally, if `depth` is
 greater than one, any number of nodes above that. By default, the
@@ -939,7 +940,7 @@ This transform instance for chaining.
 step(step): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:128](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L128)
+Defined in: [packages/transform/src/Transform.ts:127](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L127)
 
 Apply a new step in this transform, saving the result. Throws an
 error when the step fails.
@@ -972,7 +973,7 @@ When the step fails to apply.
 wrap(range, wrappers): this;
 ```
 
-Defined in: [packages/transform/src/Transform.ts:336](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/Transform.ts#L336)
+Defined in: [packages/transform/src/Transform.ts:337](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/Transform.ts#L337)
 
 Wrap the given [range](#model.NodeRange) in the given set of wrappers.
 The wrappers are assumed to be valid in this position, and should

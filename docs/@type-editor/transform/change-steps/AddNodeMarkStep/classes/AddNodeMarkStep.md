@@ -6,7 +6,7 @@
 
 # Class: AddNodeMarkStep
 
-Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:22](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/AddNodeMarkStep.ts#L22)
+Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/AddNodeMarkStep.ts#L23)
 
 A step that adds a mark to a specific node (not its content, but the node itself).
 
@@ -33,7 +33,7 @@ const step = new AddNodeMarkStep(10, schema.marks.highlight.create());
 new AddNodeMarkStep(pos, mark): AddNodeMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:33](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/AddNodeMarkStep.ts#L33)
+Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:34](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/AddNodeMarkStep.ts#L34)
 
 Create a node mark step.
 
@@ -60,7 +60,7 @@ Create a node mark step.
 apply(doc): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:72](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/AddNodeMarkStep.ts#L72)
+Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:73](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/AddNodeMarkStep.ts#L73)
 
 Apply this step to a document, adding the mark to the node at the stored position.
 
@@ -91,7 +91,7 @@ A StepResult indicating success (with the modified document) or failure (with er
 getMap(): StepMap;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L86)
+Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L86)
 
 Get the step map that represents the changes made by this step,
 and which can be used to transform between positions in the old
@@ -115,7 +115,7 @@ A StepMap describing the position changes, or StepMap.empty if no changes.
 invert(doc): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:102](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/AddNodeMarkStep.ts#L102)
+Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:107](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/AddNodeMarkStep.ts#L107)
 
 Create an inverted version of this step for undo operations.
 
@@ -155,7 +155,7 @@ When there is no node at the stored position.
 map(mapping): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:135](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/AddNodeMarkStep.ts#L135)
+Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:140](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/AddNodeMarkStep.ts#L140)
 
 Map this step through a mappable object, adjusting the position.
 
@@ -190,7 +190,7 @@ protected mapFragment(
 ): Fragment;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L144)
+Defined in: [packages/transform/src/change-steps/Step.ts:157](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L157)
 
 Recursively map over inline nodes in a fragment, applying a callback function.
 
@@ -224,7 +224,7 @@ A new fragment with transformed nodes, preserving the structure.
 merge(_other): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:117](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L117)
+Defined in: [packages/transform/src/change-steps/Step.ts:130](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L130)
 
 Try to merge this step with another one, to be applied directly
 after it. Returns the merged step when possible, null if the
@@ -254,7 +254,7 @@ The merged step, or null if the steps can't be merged.
 toJSON(): StepJSON;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:147](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/AddNodeMarkStep.ts#L147)
+Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:152](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/AddNodeMarkStep.ts#L152)
 
 Serialize this step to JSON for storage or transmission.
 
@@ -272,13 +272,39 @@ The JSON representation of this step including stepType, pos, and mark propertie
 
 ---
 
+### touchedMap()
+
+```ts
+touchedMap(): StepMap;
+```
+
+Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:89](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/AddNodeMarkStep.ts#L89)
+
+Get a map that describes which ranges of the document this step
+affects. This includes non-destructively affected ranges (such as
+those with mark or attribute changes), which are not included by
+[getMap](../../Step/classes/Step.md#getmap). Maps returned by this method should not be used for
+position mapping, only for inspecting affected regions.
+
+#### Returns
+
+[`StepMap`](../../../change-map/StepMap/classes/StepMap.md)
+
+A StepMap describing the touched ranges.
+
+#### Overrides
+
+[`Step`](../../Step/classes/Step.md).[`touchedMap`](../../Step/classes/Step.md#touchedmap)
+
+---
+
 ### fromJSON()
 
 ```ts
 static fromJSON(schema, json): AddNodeMarkStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:50](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/AddNodeMarkStep.ts#L50)
+Defined in: [packages/transform/src/change-steps/AddNodeMarkStep.ts:51](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/AddNodeMarkStep.ts#L51)
 
 Deserialize an AddNodeMarkStep from its JSON representation.
 
@@ -314,7 +340,7 @@ When the JSON is invalid, position is negative, or mark is missing.
 static registerStep(jsonId, stepClass): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L61)
+Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L61)
 
 To be able to serialize steps to JSON, each step needs a string
 ID to attach to its JSON representation. Use this method to

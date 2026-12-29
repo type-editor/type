@@ -10,7 +10,7 @@
 function nextMatch(search, state, wrap, curFrom, curTo): SearchResult;
 ```
 
-Defined in: [commands/util/next-match.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/commands/util/next-match.ts#L19)
+Defined in: [commands/util/next-match.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/commands/util/next-match.ts#L19)
 
 Finds the next match after the current position, optionally wrapping around
 to the start of the search range.

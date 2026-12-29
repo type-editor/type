@@ -10,7 +10,7 @@
 function deepActiveElement(doc): Element;
 ```
 
-Defined in: [deep-active-element.ts:18](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-util/src/dom/deep-active-element.ts#L18)
+Defined in: [deep-active-element.ts:18](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-util/src/dom/deep-active-element.ts#L18)
 
 Gets the deeply nested active element, traversing through Shadow DOM boundaries.
 

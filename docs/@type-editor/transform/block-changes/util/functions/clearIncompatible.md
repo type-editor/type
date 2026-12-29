@@ -10,7 +10,7 @@
 function clearIncompatible(transform, position, parentType, match?, clearNewlines?): void;
 ```
 
-Defined in: [packages/transform/src/block-changes/util.ts:212](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/block-changes/util.ts#L212)
+Defined in: [packages/transform/src/block-changes/util.ts:212](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/block-changes/util.ts#L212)
 
 Remove nodes and marks that are incompatible with the given parent node type.
 

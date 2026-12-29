@@ -307,5 +307,17 @@ MIT
 
 </td>
 </tr>
+<tr>
+<td>
+
+[uneditable-inline](uneditable-inline/README.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
 </tbody>
 </table>

@@ -10,7 +10,7 @@
 function isSurrogateLow(ch): boolean;
 ```
 
-Defined in: [packages/model/src/diff/surrogate.ts:6](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/diff/surrogate.ts#L6)
+Defined in: [packages/model/src/diff/surrogate.ts:6](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/diff/surrogate.ts#L6)
 
 Checks whether a UTF-16 code unit is a low (trailing) surrogate.
 

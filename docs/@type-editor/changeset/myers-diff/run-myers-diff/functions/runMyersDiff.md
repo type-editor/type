@@ -17,7 +17,7 @@ function runMyersDiff<T>(
 ): Change<any>[];
 ```
 
-Defined in: [myers-diff/run-myers-diff.ts:40](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/changeset/src/myers-diff/run-myers-diff.ts#L40)
+Defined in: [myers-diff/run-myers-diff.ts:40](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/changeset/src/myers-diff/run-myers-diff.ts#L40)
 
 Run Myers' diff algorithm to find the optimal sequence of changes.
 

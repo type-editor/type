@@ -10,7 +10,7 @@
 const joinListItemBackward: Command;
 ```
 
-Defined in: [join-list-item-backward.ts:47](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/join-list-item-backward.ts#L47)
+Defined in: [join-list-item-backward.ts:47](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/join-list-item-backward.ts#L47)
 
 Handles backspace at the start of the first paragraph of a list item when the previous
 sibling list item also ends with a paragraph.

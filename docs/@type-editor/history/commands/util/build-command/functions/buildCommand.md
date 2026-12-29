@@ -10,7 +10,7 @@
 function buildCommand(redo, scroll): Command;
 ```
 
-Defined in: [commands/util/build-command.ts:24](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/history/src/commands/util/build-command.ts#L24)
+Defined in: [commands/util/build-command.ts:24](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/history/src/commands/util/build-command.ts#L24)
 
 Builds a command that performs undo or redo operations.
 

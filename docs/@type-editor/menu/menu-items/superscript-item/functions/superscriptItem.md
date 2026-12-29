@@ -10,16 +10,16 @@
 function superscriptItem(title?, markType?): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/superscript-item.ts:16](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/superscript-item.ts#L16)
+Defined in: [packages/menu/src/menu-items/superscript-item.ts:18](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/superscript-item.ts#L18)
 
 Menu item for the `superscript` command.
 
 ## Parameters
 
-| Parameter   | Type       | Default value              |
-| ----------- | ---------- | -------------------------- |
-| `title?`    | `string`   | `'Superscript'`            |
-| `markType?` | `MarkType` | `schema.marks.superscript` |
+| Parameter   | Type       | Default value   | Description                                                |
+| ----------- | ---------- | --------------- | ---------------------------------------------------------- |
+| `title?`    | `string`   | `'Superscript'` | -                                                          |
+| `markType?` | `MarkType` | `undefined`     | Defaults to the `superscript` mark of the editor's schema. |
 
 ## Returns
 

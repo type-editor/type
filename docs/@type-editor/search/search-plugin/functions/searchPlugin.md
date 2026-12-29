@@ -10,7 +10,7 @@
 function searchPlugin(options?): Plugin_2;
 ```
 
-Defined in: [search-plugin.ts:34](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/search-plugin.ts#L34)
+Defined in: [search-plugin.ts:34](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/search-plugin.ts#L34)
 
 Creates a search plugin that stores a current search query and searched range,
 and highlights matches of the query.

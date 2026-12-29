@@ -10,7 +10,7 @@
 function getMatchHighlights(state): DecorationSet;
 ```
 
-Defined in: [get-match-highlights.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/get-match-highlights.ts#L15)
+Defined in: [get-match-highlights.ts:15](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/get-match-highlights.ts#L15)
 
 Access the decoration set holding the currently highlighted search
 matches in the document.

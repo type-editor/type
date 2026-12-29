@@ -10,16 +10,16 @@
 function italicItem(title?, markType?): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/italic-item.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/italic-item.ts#L15)
+Defined in: [packages/menu/src/menu-items/italic-item.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/italic-item.ts#L17)
 
 Menu item for the `italic` command.
 
 ## Parameters
 
-| Parameter   | Type       | Default value     |
-| ----------- | ---------- | ----------------- |
-| `title?`    | `string`   | `'Italic'`        |
-| `markType?` | `MarkType` | `schema.marks.em` |
+| Parameter   | Type       | Default value | Description                                       |
+| ----------- | ---------- | ------------- | ------------------------------------------------- |
+| `title?`    | `string`   | `'Italic'`    | -                                                 |
+| `markType?` | `MarkType` | `undefined`   | Defaults to the `em` mark of the editor's schema. |
 
 ## Returns
 

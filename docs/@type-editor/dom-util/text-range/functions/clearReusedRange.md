@@ -10,7 +10,7 @@
 function clearReusedRange(): void;
 ```
 
-Defined in: [text-range.ts:43](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-util/src/dom/text-range.ts#L43)
+Defined in: [text-range.ts:43](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-util/src/dom/text-range.ts#L43)
 
 Clears the reused Range object.
 

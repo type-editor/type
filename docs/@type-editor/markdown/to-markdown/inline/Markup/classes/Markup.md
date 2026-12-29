@@ -6,7 +6,7 @@
 
 # Class: Markup
 
-Defined in: [to-markdown/inline/Markup.ts:5](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/markdown/src/to-markdown/inline/Markup.ts#L5)
+Defined in: [to-markdown/inline/Markup.ts:5](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/markdown/src/to-markdown/inline/Markup.ts#L5)
 
 A mark delimiter recorded in the inline text buffer while serializing
 inline content. Positions are offsets into the buffered text.
@@ -24,7 +24,7 @@ new Markup(
 ): Markup;
 ```
 
-Defined in: [to-markdown/inline/Markup.ts:6](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/markdown/src/to-markdown/inline/Markup.ts#L6)
+Defined in: [to-markdown/inline/Markup.ts:6](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/markdown/src/to-markdown/inline/Markup.ts#L6)
 
 #### Parameters
 
@@ -43,7 +43,7 @@ Defined in: [to-markdown/inline/Markup.ts:6](https://github.com/type-editor/type
 
 | Property                            | Modifier          | Type      | Defined in                                                                                                                                                                |
 | ----------------------------------- | ----------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a id="property-expel"></a> `expel` | `public readonly` | `boolean` | [to-markdown/inline/Markup.ts:9](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/markdown/src/to-markdown/inline/Markup.ts#L9) |
-| <a id="property-from"></a> `from`   | `public`          | `number`  | [to-markdown/inline/Markup.ts:6](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/markdown/src/to-markdown/inline/Markup.ts#L6) |
-| <a id="property-open"></a> `open`   | `public readonly` | `boolean` | [to-markdown/inline/Markup.ts:8](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/markdown/src/to-markdown/inline/Markup.ts#L8) |
-| <a id="property-to"></a> `to`       | `public`          | `number`  | [to-markdown/inline/Markup.ts:7](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/markdown/src/to-markdown/inline/Markup.ts#L7) |
+| <a id="property-expel"></a> `expel` | `public readonly` | `boolean` | [to-markdown/inline/Markup.ts:9](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/markdown/src/to-markdown/inline/Markup.ts#L9) |
+| <a id="property-from"></a> `from`   | `public`          | `number`  | [to-markdown/inline/Markup.ts:6](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/markdown/src/to-markdown/inline/Markup.ts#L6) |
+| <a id="property-open"></a> `open`   | `public readonly` | `boolean` | [to-markdown/inline/Markup.ts:8](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/markdown/src/to-markdown/inline/Markup.ts#L8) |
+| <a id="property-to"></a> `to`       | `public`          | `number`  | [to-markdown/inline/Markup.ts:7](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/markdown/src/to-markdown/inline/Markup.ts#L7) |

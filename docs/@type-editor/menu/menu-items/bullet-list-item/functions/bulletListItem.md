@@ -10,17 +10,17 @@
 function bulletListItem(title?, ulNodeType?, olNodeType?): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/bullet-list-item.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/bullet-list-item.ts#L15)
+Defined in: [packages/menu/src/menu-items/bullet-list-item.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/bullet-list-item.ts#L19)
 
 Menu item for the `bulletList` command.
 
 ## Parameters
 
-| Parameter     | Type       | Default value               |
-| ------------- | ---------- | --------------------------- |
-| `title?`      | `string`   | `'Bullet List'`             |
-| `ulNodeType?` | `NodeType` | `schema.nodes.bullet_list`  |
-| `olNodeType?` | `NodeType` | `schema.nodes.ordered_list` |
+| Parameter     | Type       | Default value   | Description                                                 |
+| ------------- | ---------- | --------------- | ----------------------------------------------------------- |
+| `title?`      | `string`   | `'Bullet List'` | -                                                           |
+| `ulNodeType?` | `NodeType` | `undefined`     | Defaults to the `bullet_list` node of the editor's schema.  |
+| `olNodeType?` | `NodeType` | `undefined`     | Defaults to the `ordered_list` node of the editor's schema. |
 
 ## Returns
 

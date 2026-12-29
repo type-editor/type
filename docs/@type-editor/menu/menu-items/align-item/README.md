@@ -26,6 +26,8 @@
 
 Menu item for the `align` command.
 
+Node types default to the matching nodes of the editor's schema.
+
 </td>
 </tr>
 </tbody>

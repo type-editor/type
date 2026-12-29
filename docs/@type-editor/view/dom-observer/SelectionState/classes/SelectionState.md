@@ -6,7 +6,7 @@
 
 # Class: SelectionState
 
-Defined in: [dom-observer/SelectionState.ts:8](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/view/src/dom-observer/SelectionState.ts#L8)
+Defined in: [dom-observer/SelectionState.ts:8](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/view/src/dom-observer/SelectionState.ts#L8)
 
 Represents the state of a DOM selection, tracking anchor and focus positions.
 This is used to detect selection changes efficiently.
@@ -37,7 +37,7 @@ new SelectionState(): SelectionState;
 get anchorNode(): Node;
 ```
 
-Defined in: [dom-observer/SelectionState.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/view/src/dom-observer/SelectionState.ts#L15)
+Defined in: [dom-observer/SelectionState.ts:15](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/view/src/dom-observer/SelectionState.ts#L15)
 
 ##### Returns
 
@@ -57,7 +57,7 @@ Defined in: [dom-observer/SelectionState.ts:15](https://github.com/type-editor/t
 get anchorOffset(): number;
 ```
 
-Defined in: [dom-observer/SelectionState.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/view/src/dom-observer/SelectionState.ts#L19)
+Defined in: [dom-observer/SelectionState.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/view/src/dom-observer/SelectionState.ts#L19)
 
 ##### Returns
 
@@ -77,7 +77,7 @@ Defined in: [dom-observer/SelectionState.ts:19](https://github.com/type-editor/t
 get focusNode(): Node;
 ```
 
-Defined in: [dom-observer/SelectionState.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/view/src/dom-observer/SelectionState.ts#L23)
+Defined in: [dom-observer/SelectionState.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/view/src/dom-observer/SelectionState.ts#L23)
 
 ##### Returns
 
@@ -95,7 +95,7 @@ Defined in: [dom-observer/SelectionState.ts:23](https://github.com/type-editor/t
 clear(): void;
 ```
 
-Defined in: [dom-observer/SelectionState.ts:41](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/view/src/dom-observer/SelectionState.ts#L41)
+Defined in: [dom-observer/SelectionState.ts:41](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/view/src/dom-observer/SelectionState.ts#L41)
 
 Clears the selection state by resetting all nodes to null.
 
@@ -115,7 +115,7 @@ Clears the selection state by resetting all nodes to null.
 eq(sel): boolean;
 ```
 
-Defined in: [dom-observer/SelectionState.ts:53](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/view/src/dom-observer/SelectionState.ts#L53)
+Defined in: [dom-observer/SelectionState.ts:53](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/view/src/dom-observer/SelectionState.ts#L53)
 
 Checks if the given selection range equals this selection state.
 
@@ -143,7 +143,7 @@ true if both selections are identical
 set(sel): void;
 ```
 
-Defined in: [dom-observer/SelectionState.ts:31](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/view/src/dom-observer/SelectionState.ts#L31)
+Defined in: [dom-observer/SelectionState.ts:31](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/view/src/dom-observer/SelectionState.ts#L31)
 
 Updates the selection state with new values.
 

@@ -10,7 +10,7 @@
 const v8InternHack: (s) => string;
 ```
 
-Defined in: [packages/model/src/elements/util/v8-intern-hack.ts:8](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/elements/util/v8-intern-hack.ts#L8)
+Defined in: [packages/model/src/elements/util/v8-intern-hack.ts:8](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/elements/util/v8-intern-hack.ts#L8)
 
 V8 can leak big strings if you take a slice from them and hang on to
 the slice (https://issues.chromium.org/issues/41480525). If it looks

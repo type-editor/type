@@ -17,7 +17,7 @@ function shouldSuppressSelectionDuringComposition(
 ): boolean;
 ```
 
-Defined in: [browser-hacks/should-suppress-selection-during-composition.ts:34](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/browser-hacks/should-suppress-selection-during-composition.ts#L34)
+Defined in: [browser-hacks/should-suppress-selection-during-composition.ts:34](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/browser-hacks/should-suppress-selection-during-composition.ts#L34)
 
 Checks if selection should be suppressed due to Chrome composition issues.
 

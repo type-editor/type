@@ -10,7 +10,7 @@
 function looksLikesEnterKeyiOS(view, inlineChange, addedNodes): boolean;
 ```
 
-Defined in: [browser-hacks/looks-likes-enter-key-ios.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/browser-hacks/looks-likes-enter-key-ios.ts#L23)
+Defined in: [browser-hacks/looks-likes-enter-key-ios.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/browser-hacks/looks-likes-enter-key-ios.ts#L23)
 
 Checks if the change looks like the effect of pressing the Enter key.
 

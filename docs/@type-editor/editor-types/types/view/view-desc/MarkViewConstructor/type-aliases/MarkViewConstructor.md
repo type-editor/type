@@ -10,7 +10,7 @@
 type MarkViewConstructor = (mark, view, inline) => MarkView;
 ```
 
-Defined in: [packages/editor-types/src/types/view/view-desc/MarkViewConstructor.ts:10](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/editor-types/src/types/view/view-desc/MarkViewConstructor.ts#L10)
+Defined in: [packages/editor-types/src/types/view/view-desc/MarkViewConstructor.ts:10](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/editor-types/src/types/view/view-desc/MarkViewConstructor.ts#L10)
 
 The function types [used](#view.EditorProps.markViews) to create
 mark views.

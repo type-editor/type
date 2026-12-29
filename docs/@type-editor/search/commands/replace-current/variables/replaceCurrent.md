@@ -10,7 +10,7 @@
 const replaceCurrent: Command;
 ```
 
-Defined in: [commands/replace-current.ts:10](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/commands/replace-current.ts#L10)
+Defined in: [commands/replace-current.ts:10](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/commands/replace-current.ts#L10)
 
 Replace the currently selected instance of the search query, if
 any. Don't move to the next match.

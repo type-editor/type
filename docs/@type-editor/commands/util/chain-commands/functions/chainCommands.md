@@ -10,7 +10,7 @@
 function chainCommands(...commands): Command;
 ```
 
-Defined in: [util/chain-commands.ts:32](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/util/chain-commands.ts#L32)
+Defined in: [util/chain-commands.ts:32](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/util/chain-commands.ts#L32)
 
 Combines multiple command functions into a single command that executes them sequentially
 until one succeeds.

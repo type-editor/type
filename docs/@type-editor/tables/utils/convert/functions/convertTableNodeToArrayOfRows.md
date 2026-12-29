@@ -10,7 +10,7 @@
 function convertTableNodeToArrayOfRows(tableNode): TableCellMatrix;
 ```
 
-Defined in: [tables/src/utils/convert.ts:43](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/utils/convert.ts#L43)
+Defined in: [tables/src/utils/convert.ts:43](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/utils/convert.ts#L43)
 
 Transforms a table node into a matrix of rows and columns, respecting merged cells.
 

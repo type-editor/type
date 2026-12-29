@@ -6,7 +6,7 @@
 
 # Abstract Class: Step
 
-Defined in: [packages/transform/src/change-steps/Step.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L23)
+Defined in: [packages/transform/src/change-steps/Step.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L23)
 
 A step object represents an atomic change. It generally applies
 only to the document it was created for, since the positions
@@ -53,7 +53,7 @@ new Step(): Step;
 abstract apply(doc): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:77](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L77)
+Defined in: [packages/transform/src/change-steps/Step.ts:77](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L77)
 
 Applies this step to the given document, returning a result
 object that either indicates failure, if the step can not be
@@ -84,7 +84,7 @@ A StepResult indicating success or failure.
 getMap(): StepMap;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L86)
+Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L86)
 
 Get the step map that represents the changes made by this step,
 and which can be used to transform between positions in the old
@@ -108,7 +108,7 @@ A StepMap describing the position changes, or StepMap.empty if no changes.
 abstract invert(doc): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:97](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L97)
+Defined in: [packages/transform/src/change-steps/Step.ts:110](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L110)
 
 Create an inverted version of this step. Needs the document as it
 was before the step as argument.
@@ -137,7 +137,7 @@ An inverted step that undoes this step.
 abstract map(mapping): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:107](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L107)
+Defined in: [packages/transform/src/change-steps/Step.ts:120](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L120)
 
 Map this step through a mappable thing, returning either a
 version of that step with its positions adjusted, or `null` if
@@ -171,7 +171,7 @@ protected mapFragment(
 ): Fragment;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L144)
+Defined in: [packages/transform/src/change-steps/Step.ts:157](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L157)
 
 Recursively map over inline nodes in a fragment, applying a callback function.
 
@@ -201,7 +201,7 @@ A new fragment with transformed nodes, preserving the structure.
 merge(_other): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:117](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L117)
+Defined in: [packages/transform/src/change-steps/Step.ts:130](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L130)
 
 Try to merge this step with another one, to be applied directly
 after it. Returns the merged step when possible, null if the
@@ -231,7 +231,7 @@ The merged step, or null if the steps can't be merged.
 abstract toJSON(): StepJSON;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:129](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L129)
+Defined in: [packages/transform/src/change-steps/Step.ts:142](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L142)
 
 Create a JSON-serializable representation of this step. When
 defining this for a custom subclass, make sure the result object
@@ -250,13 +250,35 @@ A JSON representation of this step.
 
 ---
 
+### touchedMap()
+
+```ts
+touchedMap(): StepMap;
+```
+
+Defined in: [packages/transform/src/change-steps/Step.ts:99](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L99)
+
+Get a map that describes which ranges of the document this step
+affects. This includes non-destructively affected ranges (such as
+those with mark or attribute changes), which are not included by
+[getMap](#getmap). Maps returned by this method should not be used for
+position mapping, only for inspecting affected regions.
+
+#### Returns
+
+[`StepMap`](../../../change-map/StepMap/classes/StepMap.md)
+
+A StepMap describing the touched ranges.
+
+---
+
 ### fromJSON()
 
 ```ts
 static fromJSON(schema, json): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:36](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L36)
+Defined in: [packages/transform/src/change-steps/Step.ts:36](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L36)
 
 Deserialize a step from its JSON representation. Will call
 through to the step class' own implementation of this method.
@@ -286,7 +308,7 @@ If the JSON is invalid or the step type is not registered.
 static registerStep(jsonId, stepClass): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L61)
+Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L61)
 
 To be able to serialize steps to JSON, each step needs a string
 ID to attach to its JSON representation. Use this method to

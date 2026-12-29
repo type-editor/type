@@ -10,7 +10,7 @@
 function hasBlockDesc(dom): boolean;
 ```
 
-Defined in: [has-block-desc.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-util/src/dom/has-block-desc.ts#L19)
+Defined in: [has-block-desc.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-util/src/dom/has-block-desc.ts#L19)
 
 Checks if a DOM node has a block-level ViewDesc associated with it.
 

@@ -10,7 +10,7 @@
 function unwrapSerializedDOM(dom, wrapperCount): HTMLElement;
 ```
 
-Defined in: [clipboard/parse/unwrap-serialized-dom.ts:11](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/clipboard/parse/unwrap-serialized-dom.ts#L11)
+Defined in: [clipboard/parse/unwrap-serialized-dom.ts:11](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/clipboard/parse/unwrap-serialized-dom.ts#L11)
 
 Unwrap serialized DOM by removing the specified number of wrapper layers.
 This reverses the wrapping applied during serialization.

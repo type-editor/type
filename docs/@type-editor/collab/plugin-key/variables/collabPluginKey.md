@@ -10,6 +10,6 @@
 const collabPluginKey: PluginKey<any>;
 ```
 
-Defined in: [plugin-key.ts:7](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/collab/src/plugin-key.ts#L7)
+Defined in: [plugin-key.ts:7](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/collab/src/plugin-key.ts#L7)
 
 Plugin key used to access the collaborative editing state from the editor.

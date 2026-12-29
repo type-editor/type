@@ -10,7 +10,7 @@
 function findDiffEnd(a, b, posA, posB): DiffPosition;
 ```
 
-Defined in: [packages/model/src/diff/find-diff-end.ts:77](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/diff/find-diff-end.ts#L77)
+Defined in: [packages/model/src/diff/find-diff-end.ts:77](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/diff/find-diff-end.ts#L77)
 
 Find the last position at which two fragments differ.
 

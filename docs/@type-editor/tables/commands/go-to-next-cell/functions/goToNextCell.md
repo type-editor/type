@@ -10,7 +10,7 @@
 function goToNextCell(direction): Command;
 ```
 
-Defined in: [tables/src/commands/go-to-next-cell.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/commands/go-to-next-cell.ts#L19)
+Defined in: [tables/src/commands/go-to-next-cell.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/commands/go-to-next-cell.ts#L19)
 
 Creates a command for selecting the next or previous cell in a table.
 

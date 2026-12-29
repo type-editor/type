@@ -10,7 +10,7 @@
 function moveRowInArrayOfRows<T>(rows, indexesOrigin, indexesTarget, directionOverride): T[];
 ```
 
-Defined in: [tables/src/utils/move-row-in-array-of-rows.ts:42](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/utils/move-row-in-array-of-rows.ts#L42)
+Defined in: [tables/src/utils/move-row-in-array-of-rows.ts:42](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/utils/move-row-in-array-of-rows.ts#L42)
 
 Moves one or more consecutive elements from the origin position to a target position
 within an array of rows. Supports both single and multi-row operations.

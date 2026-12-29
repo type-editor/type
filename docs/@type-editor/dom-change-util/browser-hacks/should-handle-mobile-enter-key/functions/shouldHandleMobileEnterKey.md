@@ -10,7 +10,7 @@
 function shouldHandleMobileEnterKey(view, addedNodes, change): boolean;
 ```
 
-Defined in: [browser-hacks/should-handle-mobile-enter-key.ts:40](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/browser-hacks/should-handle-mobile-enter-key.ts#L40)
+Defined in: [browser-hacks/should-handle-mobile-enter-key.ts:40](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/browser-hacks/should-handle-mobile-enter-key.ts#L40)
 
 Checks if a mobile Enter key should be handled instead of processing the DOM change.
 

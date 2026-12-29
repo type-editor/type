@@ -6,7 +6,7 @@
 
 # Class: DocAttrStep
 
-Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:24](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/DocAttrStep.ts#L24)
+Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/DocAttrStep.ts#L23)
 
 A document attribute step represents an update to an attribute
 of the document node itself (rather than a node within the document).
@@ -33,7 +33,7 @@ const step = new DocAttrStep('language', 'en-US');
 new DocAttrStep(attr, value): DocAttrStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:37](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/DocAttrStep.ts#L37)
+Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:36](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/DocAttrStep.ts#L36)
 
 Construct a document attribute step.
 
@@ -60,7 +60,7 @@ Construct a document attribute step.
 apply(doc): StepResult;
 ```
 
-Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:74](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/DocAttrStep.ts#L74)
+Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:73](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/DocAttrStep.ts#L73)
 
 Apply this step to a document, modifying an attribute of the document node itself.
 
@@ -92,20 +92,19 @@ A StepResult with the updated document (always succeeds for valid documents).
 getMap(): StepMap;
 ```
 
-Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:93](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/DocAttrStep.ts#L93)
+Defined in: [packages/transform/src/change-steps/Step.ts:86](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L86)
 
-Get the step map for this step.
-
-Document attribute changes don't affect document positions or structure,
-so this returns an empty map indicating no position mapping is needed.
+Get the step map that represents the changes made by this step,
+and which can be used to transform between positions in the old
+and the new document.
 
 #### Returns
 
 [`StepMap`](../../../change-map/StepMap/classes/StepMap.md)
 
-An empty StepMap indicating no position changes occurred.
+A StepMap describing the position changes, or StepMap.empty if no changes.
 
-#### Overrides
+#### Inherited from
 
 [`Step`](../../Step/classes/Step.md).[`getMap`](../../Step/classes/Step.md#getmap)
 
@@ -117,7 +116,7 @@ An empty StepMap indicating no position changes occurred.
 invert(doc): DocAttrStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:106](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/DocAttrStep.ts#L106)
+Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:101](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/DocAttrStep.ts#L101)
 
 Create an inverted version of this step that undoes the document attribute change.
 
@@ -148,7 +147,7 @@ A DocAttrStep that restores the original attribute value.
 map(_mapping): DocAttrStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:120](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/DocAttrStep.ts#L120)
+Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:115](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/DocAttrStep.ts#L115)
 
 Map this step through a mappable object.
 
@@ -184,7 +183,7 @@ protected mapFragment(
 ): Fragment;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:144](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L144)
+Defined in: [packages/transform/src/change-steps/Step.ts:157](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L157)
 
 Recursively map over inline nodes in a fragment, applying a callback function.
 
@@ -218,7 +217,7 @@ A new fragment with transformed nodes, preserving the structure.
 merge(_other): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:117](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L117)
+Defined in: [packages/transform/src/change-steps/Step.ts:130](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L130)
 
 Try to merge this step with another one, to be applied directly
 after it. Returns the merged step when possible, null if the
@@ -248,7 +247,7 @@ The merged step, or null if the steps can't be merged.
 toJSON(): AttrStepJson;
 ```
 
-Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:131](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/DocAttrStep.ts#L131)
+Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:126](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/DocAttrStep.ts#L126)
 
 Serialize this step to JSON for storage or transmission.
 
@@ -266,13 +265,39 @@ The JSON representation of this step including stepType, attr, and value.
 
 ---
 
+### touchedMap()
+
+```ts
+touchedMap(): StepMap;
+```
+
+Defined in: [packages/transform/src/change-steps/Step.ts:99](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L99)
+
+Get a map that describes which ranges of the document this step
+affects. This includes non-destructively affected ranges (such as
+those with mark or attribute changes), which are not included by
+[getMap](../../Step/classes/Step.md#getmap). Maps returned by this method should not be used for
+position mapping, only for inspecting affected regions.
+
+#### Returns
+
+[`StepMap`](../../../change-map/StepMap/classes/StepMap.md)
+
+A StepMap describing the touched ranges.
+
+#### Inherited from
+
+[`Step`](../../Step/classes/Step.md).[`touchedMap`](../../Step/classes/Step.md#touchedmap)
+
+---
+
 ### fromJSON()
 
 ```ts
 static fromJSON(_schema, json): DocAttrStep;
 ```
 
-Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:54](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/DocAttrStep.ts#L54)
+Defined in: [packages/transform/src/change-steps/DocAttrStep.ts:53](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/DocAttrStep.ts#L53)
 
 Deserialize a document attribute step from its JSON representation.
 
@@ -308,7 +333,7 @@ When the JSON is invalid or attribute name is empty.
 static registerStep(jsonId, stepClass): void;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L61)
+Defined in: [packages/transform/src/change-steps/Step.ts:61](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L61)
 
 To be able to serialize steps to JSON, each step needs a string
 ID to attach to its JSON representation. Use this method to

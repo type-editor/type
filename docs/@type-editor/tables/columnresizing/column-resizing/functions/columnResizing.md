@@ -7,10 +7,10 @@
 # Function: columnResizing()
 
 ```ts
-function columnResizing(columnResizingOptions?): Plugin_2;
+function columnResizing(columnResizingOptions?): PmPlugin;
 ```
 
-Defined in: [tables/src/columnresizing/column-resizing.ts:55](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/columnresizing/column-resizing.ts#L55)
+Defined in: [tables/src/columnresizing/column-resizing.ts:56](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/columnresizing/column-resizing.ts#L56)
 
 Creates a plugin that allows users to resize table columns by dragging the edges
 of column cells. The plugin provides visual feedback via decorations and updates
@@ -24,7 +24,7 @@ the column width attributes in the document.
 
 ## Returns
 
-`Plugin_2`
+`PmPlugin`
 
 A ProseMirror plugin that handles column resizing.
 

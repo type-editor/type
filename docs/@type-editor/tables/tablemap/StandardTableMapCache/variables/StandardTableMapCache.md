@@ -10,7 +10,7 @@
 const StandardTableMapCache: TableMapCache;
 ```
 
-Defined in: [tables/src/tablemap/StandardTableMapCache.ts:11](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/tablemap/StandardTableMapCache.ts#L11)
+Defined in: [tables/src/tablemap/StandardTableMapCache.ts:11](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/tablemap/StandardTableMapCache.ts#L11)
 
 The table map cache instance.
 Uses WeakMap when available, falls back to a fixed-size array cache.

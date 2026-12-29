@@ -10,7 +10,7 @@
 function selectionToDOM(view, force?): void;
 ```
 
-Defined in: [selection-to-dom.ts:34](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/selection-util/src/selection/selection-to-dom.ts#L34)
+Defined in: [selection-to-dom.ts:34](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/selection-util/src/selection/selection-to-dom.ts#L34)
 
 Synchronizes the ProseMirror selection to the DOM.
 

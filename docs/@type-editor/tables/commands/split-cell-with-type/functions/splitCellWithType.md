@@ -10,7 +10,7 @@
 function splitCellWithType(getCellType): Command;
 ```
 
-Defined in: [tables/src/commands/split-cell-with-type.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/commands/split-cell-with-type.ts#L23)
+Defined in: [tables/src/commands/split-cell-with-type.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/commands/split-cell-with-type.ts#L23)
 
 Splits a selected cell into smaller cells with custom cell type determination.
 

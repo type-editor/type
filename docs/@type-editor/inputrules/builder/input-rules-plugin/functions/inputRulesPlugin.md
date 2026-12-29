@@ -15,7 +15,7 @@ function inputRulesPlugin(config): PmPlugin<{
 }>;
 ```
 
-Defined in: [builder/input-rules-plugin.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/inputrules/src/builder/input-rules-plugin.ts#L17)
+Defined in: [builder/input-rules-plugin.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/inputrules/src/builder/input-rules-plugin.ts#L17)
 
 Create an input rules plugin. When enabled, it will cause text
 input that matches any of the given rules to trigger the rule's

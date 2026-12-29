@@ -10,7 +10,7 @@
 const markdownToPmNodesSchema: Record<string, ParseSpec>;
 ```
 
-Defined in: [from-markdown/schema/markdown-to-pm-nodes-schema.ts:11](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/markdown/src/from-markdown/schema/markdown-to-pm-nodes-schema.ts#L11)
+Defined in: [from-markdown/schema/markdown-to-pm-nodes-schema.ts:11](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/markdown/src/from-markdown/schema/markdown-to-pm-nodes-schema.ts#L11)
 
 Parse specification for unextended [CommonMark](http://commonmark.org/),
 without inline HTML, producing a document in the basic schema.

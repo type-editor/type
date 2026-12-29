@@ -10,7 +10,7 @@
 function endComposition(view, restarting?): boolean;
 ```
 
-Defined in: [input-handler/util/end-composition.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/input-handler/util/end-composition.ts#L15)
+Defined in: [input-handler/util/end-composition.ts:15](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/input-handler/util/end-composition.ts#L15)
 
 Ends the current composition, flushing any pending DOM changes and
 updating the editor state as necessary.

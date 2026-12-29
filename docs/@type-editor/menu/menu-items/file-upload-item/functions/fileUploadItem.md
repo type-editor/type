@@ -7,10 +7,10 @@
 # Function: fileUploadItem()
 
 ```ts
-function fileUploadItem(title?, fileType?, codeBlockNodeType?): MenuItem;
+function fileUploadItem(title?, explicitFileType?, codeBlockNodeType?): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/file-upload-item.ts:96](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/file-upload-item.ts#L96)
+Defined in: [packages/menu/src/menu-items/file-upload-item.ts:84](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/file-upload-item.ts#L84)
 
 Creates a menu item for uploading and managing file attachments in the editor.
 
@@ -26,11 +26,11 @@ or as text links. When text is selected, the file mark is applied to the selecti
 
 ## Parameters
 
-| Parameter            | Type       | Default value             | Description                                                                                                     |
-| -------------------- | ---------- | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `title?`             | `string`   | `'File Upload'`           | The display title for the menu item. Defaults to 'File Upload'.                                                 |
-| `fileType?`          | `MarkType` | `schema.marks.file`       | The mark type used for file attachments. Defaults to `schema.marks.file`.                                       |
-| `codeBlockNodeType?` | `NodeType` | `schema.nodes.code_block` | The node type for code blocks (used to disable the item in code blocks). Defaults to `schema.nodes.code_block`. |
+| Parameter            | Type       | Default value   | Description                                                                                                     |
+| -------------------- | ---------- | --------------- | --------------------------------------------------------------------------------------------------------------- |
+| `title?`             | `string`   | `'File Upload'` | The display title for the menu item. Defaults to 'File Upload'.                                                 |
+| `explicitFileType?`  | `MarkType` | `undefined`     | -                                                                                                               |
+| `codeBlockNodeType?` | `NodeType` | `undefined`     | The node type for code blocks (used to disable the item in code blocks). Defaults to `schema.nodes.code_block`. |
 
 ## Returns
 

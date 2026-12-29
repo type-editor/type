@@ -26,8 +26,9 @@
 
 Checks if there's a word boundary between two changes.
 
-A word boundary is detected when there's a transition from non-letter to letter
-or vice versa between the end of one change and the start of the next.
+A boundary exists if the text between the changes contains a non-letter,
+if either change touches a non-letter on its outer side, or (when segments
+are available) if the segmenter places a word break between them.
 
 </td>
 </tr>

@@ -7,10 +7,10 @@
 # Function: imageItem()
 
 ```ts
-function imageItem(title?, imgType?, figureType?, codeBlockNodeType?): MenuItem;
+function imageItem(title?, explicitImgType?, explicitFigureType?, codeBlockNodeType?): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/image-item.ts:92](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/image-item.ts#L92)
+Defined in: [packages/menu/src/menu-items/image-item.ts:92](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/image-item.ts#L92)
 
 Creates a menu item for inserting and editing images in the editor.
 
@@ -22,12 +22,12 @@ This menu item provides functionality to:
 
 ## Parameters
 
-| Parameter            | Type       | Default value             | Description                                                                                       |
-| -------------------- | ---------- | ------------------------- | ------------------------------------------------------------------------------------------------- |
-| `title?`             | `string`   | `'Image'`                 | Display title for the menu item (default: 'Image')                                                |
-| `imgType?`           | `NodeType` | `schema.nodes.image`      | Node type for images (default: schema.nodes.image)                                                |
-| `figureType?`        | `NodeType` | `schema.nodes.figure`     | Node type for figures with captions (default: schema.nodes.figure)                                |
-| `codeBlockNodeType?` | `NodeType` | `schema.nodes.code_block` | used to identify code blocks where image insertion is disabled (default: schema.nodes.code_block) |
+| Parameter             | Type       | Default value | Description                                                                                       |
+| --------------------- | ---------- | ------------- | ------------------------------------------------------------------------------------------------- |
+| `title?`              | `string`   | `'Image'`     | Display title for the menu item (default: 'Image')                                                |
+| `explicitImgType?`    | `NodeType` | `undefined`   | -                                                                                                 |
+| `explicitFigureType?` | `NodeType` | `undefined`   | -                                                                                                 |
+| `codeBlockNodeType?`  | `NodeType` | `undefined`   | used to identify code blocks where image insertion is disabled (default: schema.nodes.code_block) |
 
 ## Returns
 

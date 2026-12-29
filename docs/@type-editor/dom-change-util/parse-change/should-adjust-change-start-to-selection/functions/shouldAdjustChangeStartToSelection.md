@@ -10,7 +10,7 @@
 function shouldAdjustChangeStartToSelection(change, selection, parseFrom): boolean;
 ```
 
-Defined in: [parse-change/should-adjust-change-start-to-selection.ts:28](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/parse-change/should-adjust-change-start-to-selection.ts#L28)
+Defined in: [parse-change/should-adjust-change-start-to-selection.ts:28](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/parse-change/should-adjust-change-start-to-selection.ts#L28)
 
 Checks if change start should be adjusted to selection start.
 

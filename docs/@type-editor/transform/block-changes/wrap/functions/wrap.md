@@ -10,7 +10,7 @@
 function wrap(transform, range, wrappers): void;
 ```
 
-Defined in: [packages/transform/src/block-changes/wrap.ts:14](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/block-changes/wrap.ts#L14)
+Defined in: [packages/transform/src/block-changes/wrap.ts:14](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/block-changes/wrap.ts#L14)
 
 Wrap the content in a range with a series of wrapper nodes.
 The wrappers are applied from outermost to innermost.

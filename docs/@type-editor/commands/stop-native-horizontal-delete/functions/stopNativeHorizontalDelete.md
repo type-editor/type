@@ -10,7 +10,7 @@
 function stopNativeHorizontalDelete(view, direction): boolean;
 ```
 
-Defined in: [stop-native-horizontal-delete.ts:32](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/stop-native-horizontal-delete.ts#L32)
+Defined in: [stop-native-horizontal-delete.ts:33](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/stop-native-horizontal-delete.ts#L33)
 
 Prevents native browser delete behavior when deleting non-text nodes.
 

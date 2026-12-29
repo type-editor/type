@@ -6,7 +6,7 @@
 
 # Class: ContentParser
 
-Defined in: [packages/model/src/content-parser/ContentParser.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/content-parser/ContentParser.ts#L23)
+Defined in: [packages/model/src/content-parser/ContentParser.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/content-parser/ContentParser.ts#L23)
 
 Parser for ProseMirror content expressions.
 
@@ -40,7 +40,7 @@ new ContentParser(): ContentParser;
 parse(string, nodeTypes): ContentMatch;
 ```
 
-Defined in: [packages/model/src/content-parser/ContentParser.ts:52](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/content-parser/ContentParser.ts#L52)
+Defined in: [packages/model/src/content-parser/ContentParser.ts:52](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/content-parser/ContentParser.ts#L52)
 
 Parses a content expression string into a ContentMatch automaton.
 
@@ -69,7 +69,7 @@ If the content expression is invalid
 static parse(string, nodeTypes): ContentMatch;
 ```
 
-Defined in: [packages/model/src/content-parser/ContentParser.ts:39](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/content-parser/ContentParser.ts#L39)
+Defined in: [packages/model/src/content-parser/ContentParser.ts:39](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/content-parser/ContentParser.ts#L39)
 
 Parses a content expression string into a ContentMatch automaton.
 

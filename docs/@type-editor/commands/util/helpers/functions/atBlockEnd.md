@@ -10,7 +10,7 @@
 function atBlockEnd(state, view?): ResolvedPos;
 ```
 
-Defined in: [util/helpers.ts:66](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/util/helpers.ts#L66)
+Defined in: [util/helpers.ts:66](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/util/helpers.ts#L66)
 
 Checks if the cursor is at the end of a textblock.
 

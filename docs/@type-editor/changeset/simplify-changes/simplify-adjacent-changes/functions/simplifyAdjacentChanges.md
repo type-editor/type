@@ -10,7 +10,7 @@
 function simplifyAdjacentChanges(changes, from, to, doc, target): void;
 ```
 
-Defined in: [simplify-changes/simplify-adjacent-changes.ts:25](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/changeset/src/simplify-changes/simplify-adjacent-changes.ts#L25)
+Defined in: [simplify-changes/simplify-adjacent-changes.ts:26](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/changeset/src/simplify-changes/simplify-adjacent-changes.ts#L26)
 
 Processes a group of adjacent changes and adds simplified versions to the target array.
 

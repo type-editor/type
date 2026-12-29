@@ -10,7 +10,7 @@
 function wrapItem(nodeType, options): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/util/wrap-item.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/util/wrap-item.ts#L19)
+Defined in: [packages/menu/src/menu-items/util/wrap-item.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/util/wrap-item.ts#L19)
 
 Build a menu item for wrapping the selection in a given node type.
 Adds `run` and `select` properties to the ones present in

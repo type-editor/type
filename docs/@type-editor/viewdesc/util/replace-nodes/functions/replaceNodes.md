@@ -10,7 +10,7 @@
 function replaceNodes(nodes, from, to, view, replacement?): ViewDesc[];
 ```
 
-Defined in: [viewdesc/src/view-desc/util/replace-nodes.ts:22](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/viewdesc/src/view-desc/util/replace-nodes.ts#L22)
+Defined in: [viewdesc/src/view-desc/util/replace-nodes.ts:22](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/viewdesc/src/view-desc/util/replace-nodes.ts#L22)
 
 Replace range from-to in an array of view descs with replacement
 (may be undefined to just delete). This goes very much against the grain

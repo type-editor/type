@@ -6,7 +6,7 @@
 
 # Interface: StepImplementation
 
-Defined in: [packages/transform/src/change-steps/Step.ts:8](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L8)
+Defined in: [packages/transform/src/change-steps/Step.ts:8](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L8)
 
 ## Methods
 
@@ -16,7 +16,7 @@ Defined in: [packages/transform/src/change-steps/Step.ts:8](https://github.com/t
 fromJSON(schema, json): Step;
 ```
 
-Defined in: [packages/transform/src/change-steps/Step.ts:9](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-steps/Step.ts#L9)
+Defined in: [packages/transform/src/change-steps/Step.ts:9](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-steps/Step.ts#L9)
 
 #### Parameters
 

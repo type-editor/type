@@ -10,7 +10,7 @@
 const selectParentNode: Command;
 ```
 
-Defined in: [select-parent-node.ts:48](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/select-parent-node.ts#L48)
+Defined in: [select-parent-node.ts:48](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/select-parent-node.ts#L48)
 
 Selects the parent node that wraps the current selection.
 

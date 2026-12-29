@@ -10,7 +10,7 @@
 function setSearchState(transaction, query, range?): Transaction;
 ```
 
-Defined in: [set-search-state.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/set-search-state.ts#L17)
+Defined in: [set-search-state.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/set-search-state.ts#L17)
 
 Add metadata to a transaction that updates the active search query
 and searched range, when dispatched.

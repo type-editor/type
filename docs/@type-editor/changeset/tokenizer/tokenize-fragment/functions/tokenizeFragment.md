@@ -10,7 +10,7 @@
 function tokenizeFragment<T>(fragment, encoder, start, end, target): T[];
 ```
 
-Defined in: [tokenizer/tokenize-fragment.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/changeset/src/tokenizer/tokenize-fragment.ts#L19)
+Defined in: [tokenizer/tokenize-fragment.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/changeset/src/tokenizer/tokenize-fragment.ts#L19)
 
 Convert the given range of a fragment to tokens for diff comparison.
 Recursively processes the fragment tree, encoding text characters and node boundaries.

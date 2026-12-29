@@ -10,7 +10,7 @@
 function deleteRange(transform, from, to): TransformDocument;
 ```
 
-Defined in: [packages/transform/src/replace/delete-range.ts:14](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/replace/delete-range.ts#L14)
+Defined in: [packages/transform/src/replace/delete-range.ts:14](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/replace/delete-range.ts#L14)
 
 Delete a range from the document, expanding to cover appropriate node boundaries.
 

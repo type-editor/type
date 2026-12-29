@@ -10,7 +10,7 @@
 function coordsAtPos(view, pos, side): Rect;
 ```
 
-Defined in: [dom-coords/coords-at-pos.ts:21](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-coords-util/src/dom-coords/coords-at-pos.ts#L21)
+Defined in: [dom-coords/coords-at-pos.ts:21](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-coords-util/src/dom-coords/coords-at-pos.ts#L21)
 
 Given a position in the document model, get a bounding box of the
 character at that position, relative to the window.

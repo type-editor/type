@@ -10,7 +10,7 @@
 function shouldHandleAndroidEnterKey(view): boolean;
 ```
 
-Defined in: [browser-hacks/should-handle-android-enter-key.ts:29](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/browser-hacks/should-handle-android-enter-key.ts#L29)
+Defined in: [browser-hacks/should-handle-android-enter-key.ts:29](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/browser-hacks/should-handle-android-enter-key.ts#L29)
 
 Checks if an Android Chrome Enter key event should be handled.
 

@@ -10,7 +10,7 @@
 function addRow(transaction, tableRect, row): PmTransaction;
 ```
 
-Defined in: [tables/src/commands/add-row.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/commands/add-row.ts#L23)
+Defined in: [tables/src/commands/add-row.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/commands/add-row.ts#L23)
 
 Adds a row at the given position in a table.
 

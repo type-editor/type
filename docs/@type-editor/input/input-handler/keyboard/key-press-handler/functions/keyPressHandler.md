@@ -10,7 +10,7 @@
 function keyPressHandler(view, event): boolean;
 ```
 
-Defined in: [input-handler/keyboard/key-press-handler.ts:9](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/input-handler/keyboard/key-press-handler.ts#L9)
+Defined in: [input-handler/keyboard/key-press-handler.ts:9](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/input-handler/keyboard/key-press-handler.ts#L9)
 
 Handles keypress events for character input. Delegates to handleKeyPress
 prop or handleTextInput prop, falling back to default text insertion.

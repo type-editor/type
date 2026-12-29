@@ -7,10 +7,10 @@
 # Function: autoLink()
 
 ```ts
-function autoLink(keyType, linkMarkType?, codeNodeType?): Command;
+function autoLink(keyType, explicitLinkMarkType?, explicitCodeNodeType?): Command;
 ```
 
-Defined in: [auto-link.ts:56](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/auto-link.ts#L56)
+Defined in: [auto-link.ts:55](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/auto-link.ts#L55)
 
 Automatically converts URLs to clickable links when Enter or Space is pressed.
 
@@ -20,11 +20,11 @@ and implicit URLs (example.com).
 
 ## Parameters
 
-| Parameter       | Type                                                          | Default value             | Description                                                                                             |
-| --------------- | ------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `keyType`       | [`AutoLinkTriggerKey`](../type-aliases/AutoLinkTriggerKey.md) | `undefined`               | The key that triggers the auto-link behavior ('Enter' or 'Space')                                       |
-| `linkMarkType?` | `MarkType`                                                    | `schema.marks.link`       | The mark type to use for creating links (defaults to schema.marks.link)                                 |
-| `codeNodeType?` | `NodeType`                                                    | `schema.nodes.code_block` | The node type for code blocks to prevent auto-linking inside them (defaults to schema.nodes.code_block) |
+| Parameter               | Type                                                          | Description                                                       |
+| ----------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `keyType`               | [`AutoLinkTriggerKey`](../type-aliases/AutoLinkTriggerKey.md) | The key that triggers the auto-link behavior ('Enter' or 'Space') |
+| `explicitLinkMarkType?` | `MarkType`                                                    | -                                                                 |
+| `explicitCodeNodeType?` | `NodeType`                                                    | -                                                                 |
 
 ## Returns
 

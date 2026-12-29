@@ -19,6 +19,31 @@
 <tr>
 <td>
 
+[clickHandler](functions/clickHandler.md)
+
+</td>
+<td>
+
+Handles click events in uneditable editors, where native mouse selection
+is left alone but click handlers still run.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[getClickType](functions/getClickType.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
 [mouseDownHandler](functions/mouseDownHandler.md)
 
 </td>

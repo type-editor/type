@@ -10,7 +10,7 @@
 const CHROME_DELETE_TIME_THRESHOLD: 100 = 100;
 ```
 
-Defined in: [constants.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/constants.ts#L17)
+Defined in: [constants.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/constants.ts#L17)
 
 Time threshold (in milliseconds) for detecting Chrome delete operations.
 Chrome occasionally deletes and re-inserts content during composition.

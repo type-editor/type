@@ -6,7 +6,7 @@
 
 # Interface: TrustedTypesPolicy
 
-Defined in: [types/clipboard/TrustedTypesPolicy.ts:4](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L4)
+Defined in: [types/clipboard/TrustedTypesPolicy.ts:4](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L4)
 
 Interface for Trusted Types API
 
@@ -18,7 +18,7 @@ Interface for Trusted Types API
 createHTML(input): string;
 ```
 
-Defined in: [types/clipboard/TrustedTypesPolicy.ts:5](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L5)
+Defined in: [types/clipboard/TrustedTypesPolicy.ts:5](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/types/clipboard/TrustedTypesPolicy.ts#L5)
 
 #### Parameters
 

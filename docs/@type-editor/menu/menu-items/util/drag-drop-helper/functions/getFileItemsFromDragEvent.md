@@ -10,7 +10,7 @@
 function getFileItemsFromDragEvent(dragEvent): DataTransferItem[];
 ```
 
-Defined in: [packages/menu/src/menu-items/util/drag-drop-helper.ts:24](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/util/drag-drop-helper.ts#L24)
+Defined in: [packages/menu/src/menu-items/util/drag-drop-helper.ts:24](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/util/drag-drop-helper.ts#L24)
 
 Extracts file items from a drag event.
 

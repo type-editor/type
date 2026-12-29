@@ -10,7 +10,7 @@
 function handleBRNodeRule(dom): Omit<TagParseRule, 'tag'>;
 ```
 
-Defined in: [browser-hacks/handle-br-node-rule.ts:33](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/browser-hacks/handle-br-node-rule.ts#L33)
+Defined in: [browser-hacks/handle-br-node-rule.ts:33](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/browser-hacks/handle-br-node-rule.ts#L33)
 
 Handles parsing rules for BR nodes, working around Safari quirks.
 

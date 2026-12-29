@@ -10,7 +10,7 @@
 const joinBackward: Command;
 ```
 
-Defined in: [join-backward.ts:37](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/join-backward.ts#L37)
+Defined in: [join-backward.ts:37](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/join-backward.ts#L37)
 
 Joins or merges the current block with the one before it when the cursor is at the start
 of a textblock.

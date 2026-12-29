@@ -10,7 +10,7 @@
 type Attrs = Readonly<Record<string, any | null | undefined>>;
 ```
 
-Defined in: [packages/model/src/types/schema/Attrs.ts:6](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/types/schema/Attrs.ts#L6)
+Defined in: [packages/model/src/types/schema/Attrs.ts:6](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/types/schema/Attrs.ts#L6)
 
 An object holding the attributes of a node. This is a readonly version
 that ensures attributes cannot be modified after creation.

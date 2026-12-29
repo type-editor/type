@@ -6,7 +6,7 @@
 
 # Class: Transaction
 
-Defined in: [state/src/Transaction.ts:38](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L38)
+Defined in: [state/src/Transaction.ts:38](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L38)
 
 An editor state transaction, which can be applied to a state to
 create an updated state. Use
@@ -27,7 +27,7 @@ properties: it will attach a property `'pointer'` with the value
 input, a `'composition'` property holding an ID identifying the
 composition that caused it to transactions caused by composed DOM
 input, and a `'uiEvent'` property of that may be `'paste'`,
-`'cut'`, or `'drop'`.
+`'cut'`, or `'drop'`, `"input"` (for transactions caused by DOM input).
 
 ## Extends
 
@@ -45,7 +45,7 @@ input, and a `'uiEvent'` property of that may be `'paste'`,
 new Transaction(state): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:68](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L68)
+Defined in: [state/src/Transaction.ts:68](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L68)
 
 #### Parameters
 
@@ -65,7 +65,7 @@ Defined in: [state/src/Transaction.ts:68](https://github.com/type-editor/type/bl
 
 | Property                          | Modifier    | Type     | Inherited from   | Defined in                    |
 | --------------------------------- | ----------- | -------- | ---------------- | ----------------------------- |
-| <a id="property-_doc"></a> `_doc` | `protected` | `Node_2` | `Transform._doc` | transform/dist/index.d.ts:284 |
+| <a id="property-_doc"></a> `_doc` | `protected` | `Node_2` | `Transform._doc` | transform/dist/index.d.ts:289 |
 
 ## Accessors
 
@@ -77,7 +77,7 @@ Defined in: [state/src/Transaction.ts:68](https://github.com/type-editor/type/bl
 get before(): Node_2;
 ```
 
-Defined in: transform/dist/index.d.ts:290
+Defined in: transform/dist/index.d.ts:295
 
 ##### Returns
 
@@ -101,7 +101,7 @@ Defined in: transform/dist/index.d.ts:290
 get doc(): Node_2;
 ```
 
-Defined in: transform/dist/index.d.ts:286
+Defined in: transform/dist/index.d.ts:291
 
 ##### Returns
 
@@ -125,7 +125,7 @@ Defined in: transform/dist/index.d.ts:286
 get docChanged(): boolean;
 ```
 
-Defined in: transform/dist/index.d.ts:291
+Defined in: transform/dist/index.d.ts:296
 
 ##### Returns
 
@@ -149,7 +149,7 @@ Defined in: transform/dist/index.d.ts:291
 get docs(): readonly Node_2[];
 ```
 
-Defined in: transform/dist/index.d.ts:288
+Defined in: transform/dist/index.d.ts:293
 
 ##### Returns
 
@@ -173,7 +173,7 @@ readonly `Node_2`[]
 get isGeneric(): boolean;
 ```
 
-Defined in: [state/src/Transaction.ts:122](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L122)
+Defined in: [state/src/Transaction.ts:122](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L122)
 
 Returns true if this transaction doesn't contain any metadata,
 and can thus safely be extended.
@@ -196,7 +196,7 @@ and can thus safely be extended.
 get mapping(): Mapping;
 ```
 
-Defined in: transform/dist/index.d.ts:289
+Defined in: transform/dist/index.d.ts:294
 
 ##### Returns
 
@@ -220,7 +220,7 @@ Defined in: transform/dist/index.d.ts:289
 get scrolledIntoView(): boolean;
 ```
 
-Defined in: [state/src/Transaction.ts:129](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L129)
+Defined in: [state/src/Transaction.ts:129](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L129)
 
 True when this transaction has had `scrollIntoView` called on it.
 
@@ -242,7 +242,7 @@ True when this transaction has had `scrollIntoView` called on it.
 get selection(): Selection;
 ```
 
-Defined in: [state/src/Transaction.ts:96](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L96)
+Defined in: [state/src/Transaction.ts:96](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L96)
 
 The transaction's current selection. This defaults to the editor
 selection [mapped](#state.Selection.map) through the steps in the
@@ -267,7 +267,7 @@ transaction, but can be overwritten with
 get selectionSet(): boolean;
 ```
 
-Defined in: [state/src/Transaction.ts:107](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L107)
+Defined in: [state/src/Transaction.ts:107](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L107)
 
 Whether the selection was explicitly updated by this transaction.
 
@@ -289,7 +289,7 @@ Whether the selection was explicitly updated by this transaction.
 get steps(): readonly Step[];
 ```
 
-Defined in: transform/dist/index.d.ts:287
+Defined in: transform/dist/index.d.ts:292
 
 ##### Returns
 
@@ -313,7 +313,7 @@ readonly `Step`[]
 get storedMarks(): readonly Mark[];
 ```
 
-Defined in: [state/src/Transaction.ts:78](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L78)
+Defined in: [state/src/Transaction.ts:78](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L78)
 
 The stored marks set by this transaction, if any.
 
@@ -335,7 +335,7 @@ readonly `Mark`[]
 get storedMarksSet(): boolean;
 ```
 
-Defined in: [state/src/Transaction.ts:114](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L114)
+Defined in: [state/src/Transaction.ts:114](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L114)
 
 Whether the stored marks were explicitly set for this transaction.
 
@@ -357,7 +357,7 @@ Whether the stored marks were explicitly set for this transaction.
 get time(): number;
 ```
 
-Defined in: [state/src/Transaction.ts:86](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L86)
+Defined in: [state/src/Transaction.ts:86](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L86)
 
 The timestamp associated with this transaction, in the same
 format as `Date.now()`.
@@ -382,7 +382,7 @@ addMark(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:322
+Defined in: transform/dist/index.d.ts:327
 
 #### Parameters
 
@@ -412,7 +412,7 @@ Defined in: transform/dist/index.d.ts:322
 addNodeMark(position, mark): this;
 ```
 
-Defined in: transform/dist/index.d.ts:316
+Defined in: transform/dist/index.d.ts:321
 
 #### Parameters
 
@@ -441,7 +441,7 @@ Defined in: transform/dist/index.d.ts:316
 addStep(step, doc): void;
 ```
 
-Defined in: [state/src/Transaction.ts:184](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L184)
+Defined in: [state/src/Transaction.ts:184](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L184)
 
 #### Parameters
 
@@ -470,7 +470,7 @@ Defined in: [state/src/Transaction.ts:184](https://github.com/type-editor/type/b
 addStoredMark(mark): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:171](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L171)
+Defined in: [state/src/Transaction.ts:171](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L171)
 
 Add a mark to the set of stored marks.
 
@@ -499,7 +499,7 @@ changedRange(): {
 };
 ```
 
-Defined in: transform/dist/index.d.ts:294
+Defined in: transform/dist/index.d.ts:299
 
 #### Returns
 
@@ -512,8 +512,8 @@ Defined in: transform/dist/index.d.ts:294
 
 | Name   | Type     | Defined in                    |
 | ------ | -------- | ----------------------------- |
-| `from` | `number` | transform/dist/index.d.ts:295 |
-| `to`   | `number` | transform/dist/index.d.ts:296 |
+| `from` | `number` | transform/dist/index.d.ts:300 |
+| `to`   | `number` | transform/dist/index.d.ts:301 |
 
 #### Implementation of
 
@@ -535,7 +535,7 @@ clearIncompatible(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:324
+Defined in: transform/dist/index.d.ts:329
 
 #### Parameters
 
@@ -565,7 +565,7 @@ Defined in: transform/dist/index.d.ts:324
 delete(from, to): this;
 ```
 
-Defined in: transform/dist/index.d.ts:301
+Defined in: transform/dist/index.d.ts:306
 
 #### Parameters
 
@@ -594,7 +594,7 @@ Defined in: transform/dist/index.d.ts:301
 deleteRange(from, to): this;
 ```
 
-Defined in: transform/dist/index.d.ts:305
+Defined in: transform/dist/index.d.ts:310
 
 #### Parameters
 
@@ -623,7 +623,7 @@ Defined in: transform/dist/index.d.ts:305
 deleteSelection(): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:236](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L236)
+Defined in: [state/src/Transaction.ts:236](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L236)
 
 Delete the selection.
 
@@ -643,7 +643,7 @@ Delete the selection.
 ensureMarks(marks): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:161](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L161)
+Defined in: [state/src/Transaction.ts:161](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L161)
 
 Make sure the current stored marks or, if that is null, the marks
 at the selection, match the given set of marks. Does nothing if
@@ -671,7 +671,7 @@ this is already the case.
 getMeta(key): any;
 ```
 
-Defined in: [state/src/Transaction.ts:287](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L287)
+Defined in: [state/src/Transaction.ts:287](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L287)
 
 Retrieve a metadata property for a given name or plugin.
 
@@ -697,7 +697,7 @@ Retrieve a metadata property for a given name or plugin.
 getUpdated(): number;
 ```
 
-Defined in: [state/src/Transaction.ts:148](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L148)
+Defined in: [state/src/Transaction.ts:148](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L148)
 
 #### Returns
 
@@ -715,7 +715,7 @@ Defined in: [state/src/Transaction.ts:148](https://github.com/type-editor/type/b
 insert(pos, content): this;
 ```
 
-Defined in: transform/dist/index.d.ts:302
+Defined in: transform/dist/index.d.ts:307
 
 #### Parameters
 
@@ -748,7 +748,7 @@ insertText(
 ): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:245](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L245)
+Defined in: [state/src/Transaction.ts:245](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L245)
 
 Replace the given range, or the selection if no range is given,
 with a text node containing the given string.
@@ -777,7 +777,7 @@ with a text node containing the given string.
 join(pos, depth?): this;
 ```
 
-Defined in: transform/dist/index.d.ts:307
+Defined in: transform/dist/index.d.ts:312
 
 #### Parameters
 
@@ -806,7 +806,7 @@ Defined in: transform/dist/index.d.ts:307
 lift(range, target): this;
 ```
 
-Defined in: transform/dist/index.d.ts:306
+Defined in: transform/dist/index.d.ts:311
 
 #### Parameters
 
@@ -835,7 +835,7 @@ Defined in: transform/dist/index.d.ts:306
 maybeStep(step): StepResult;
 ```
 
-Defined in: transform/dist/index.d.ts:293
+Defined in: transform/dist/index.d.ts:298
 
 #### Parameters
 
@@ -867,7 +867,7 @@ removeMark(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:323
+Defined in: transform/dist/index.d.ts:328
 
 #### Parameters
 
@@ -897,7 +897,7 @@ Defined in: transform/dist/index.d.ts:323
 removeNodeMark(position, mark): this;
 ```
 
-Defined in: transform/dist/index.d.ts:317
+Defined in: transform/dist/index.d.ts:322
 
 #### Parameters
 
@@ -926,7 +926,7 @@ Defined in: transform/dist/index.d.ts:317
 removeStoredMark(mark): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:179](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L179)
+Defined in: [state/src/Transaction.ts:179](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L179)
 
 Remove a mark or mark type from the set of stored marks.
 
@@ -956,7 +956,7 @@ replace(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:299
+Defined in: transform/dist/index.d.ts:304
 
 #### Parameters
 
@@ -990,7 +990,7 @@ replaceRange(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:303
+Defined in: transform/dist/index.d.ts:308
 
 #### Parameters
 
@@ -1024,7 +1024,7 @@ replaceRangeWith(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:304
+Defined in: transform/dist/index.d.ts:309
 
 #### Parameters
 
@@ -1054,7 +1054,7 @@ Defined in: transform/dist/index.d.ts:304
 replaceSelection(slice): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:203](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L203)
+Defined in: [state/src/Transaction.ts:203](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L203)
 
 Replace the current selection with the given slice.
 
@@ -1080,7 +1080,7 @@ Replace the current selection with the given slice.
 replaceSelectionWith(node, inheritMarks?): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:215](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L215)
+Defined in: [state/src/Transaction.ts:215](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L215)
 
 Replace the selection with the given node. When `inheritMarks` is
 true and the content is inline, it inherits the marks from the
@@ -1113,7 +1113,7 @@ replaceWith(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:300
+Defined in: transform/dist/index.d.ts:305
 
 #### Parameters
 
@@ -1143,7 +1143,7 @@ Defined in: transform/dist/index.d.ts:300
 scrollIntoView(): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:295](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L295)
+Defined in: [state/src/Transaction.ts:295](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L295)
 
 Indicate that the editor should scroll the selection into view
 when updated to the state produced by this transaction.
@@ -1169,7 +1169,7 @@ setBlockType(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:312
+Defined in: transform/dist/index.d.ts:317
 
 #### Parameters
 
@@ -1200,7 +1200,7 @@ Defined in: transform/dist/index.d.ts:312
 setDocAttribute(attr, value): this;
 ```
 
-Defined in: transform/dist/index.d.ts:315
+Defined in: transform/dist/index.d.ts:320
 
 #### Parameters
 
@@ -1229,7 +1229,7 @@ Defined in: transform/dist/index.d.ts:315
 setMeta(key, value): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:279](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L279)
+Defined in: [state/src/Transaction.ts:279](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L279)
 
 Store a metadata property in this transaction, keyed either by
 name or by plugin.
@@ -1261,7 +1261,7 @@ setNodeAttribute(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:314
+Defined in: transform/dist/index.d.ts:319
 
 #### Parameters
 
@@ -1296,7 +1296,7 @@ setNodeMarkup(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:313
+Defined in: transform/dist/index.d.ts:318
 
 #### Parameters
 
@@ -1327,7 +1327,7 @@ Defined in: transform/dist/index.d.ts:313
 setSelection(selection): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:137](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L137)
+Defined in: [state/src/Transaction.ts:137](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L137)
 
 Update the transaction's current selection. Will determine the
 selection that the editor gets when the transaction is applied.
@@ -1354,7 +1354,7 @@ selection that the editor gets when the transaction is applied.
 setStoredMarks(marks): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:303](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L303)
+Defined in: [state/src/Transaction.ts:303](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L303)
 
 Set the current stored marks.
 
@@ -1380,7 +1380,7 @@ Set the current stored marks.
 setTime(time): Transaction;
 ```
 
-Defined in: [state/src/Transaction.ts:194](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L194)
+Defined in: [state/src/Transaction.ts:194](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L194)
 
 Update the timestamp for the transaction.
 
@@ -1406,7 +1406,7 @@ Update the timestamp for the transaction.
 setUpdated(updated): void;
 ```
 
-Defined in: [state/src/Transaction.ts:152](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/Transaction.ts#L152)
+Defined in: [state/src/Transaction.ts:152](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/Transaction.ts#L152)
 
 #### Parameters
 
@@ -1434,7 +1434,7 @@ split(
 ): this;
 ```
 
-Defined in: transform/dist/index.d.ts:318
+Defined in: transform/dist/index.d.ts:323
 
 #### Parameters
 
@@ -1464,7 +1464,7 @@ Defined in: transform/dist/index.d.ts:318
 step(step): this;
 ```
 
-Defined in: transform/dist/index.d.ts:292
+Defined in: transform/dist/index.d.ts:297
 
 #### Parameters
 
@@ -1492,7 +1492,7 @@ Defined in: transform/dist/index.d.ts:292
 wrap(range, wrappers): this;
 ```
 
-Defined in: transform/dist/index.d.ts:308
+Defined in: transform/dist/index.d.ts:313
 
 #### Parameters
 

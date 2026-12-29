@@ -10,7 +10,7 @@
 function closeSlice(slice, openStart, openEnd): Slice;
 ```
 
-Defined in: [clipboard/parse/close-slice.ts:12](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/clipboard/parse/close-slice.ts#L12)
+Defined in: [clipboard/parse/close-slice.ts:12](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/clipboard/parse/close-slice.ts#L12)
 
 Close a slice's openStart/openEnd to a target start/end.
 

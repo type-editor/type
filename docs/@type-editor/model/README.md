@@ -556,6 +556,18 @@ MIT
 <tr>
 <td>
 
+[schema/ValidationError](schema/ValidationError/README.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
 [types/content-parser/ContentMatch](types/content-parser/ContentMatch/README.md)
 
 </td>

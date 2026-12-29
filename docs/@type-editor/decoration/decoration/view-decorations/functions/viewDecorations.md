@@ -10,7 +10,7 @@
 function viewDecorations(view): DecorationSource;
 ```
 
-Defined in: [decoration/view-decorations.ts:20](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/decoration/src/decoration/view-decorations.ts#L20)
+Defined in: [decoration/view-decorations.ts:20](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/decoration/src/decoration/view-decorations.ts#L20)
 
 Get the decorations associated with the current props of a view.
 This function collects decorations from all plugin decorations props

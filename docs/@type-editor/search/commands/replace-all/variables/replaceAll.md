@@ -10,7 +10,7 @@
 const replaceAll: Command;
 ```
 
-Defined in: [commands/replace-all.ts:19](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/commands/replace-all.ts#L19)
+Defined in: [commands/replace-all.ts:19](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/commands/replace-all.ts#L19)
 
 Replace all instances of the current search query in the document or search range.
 

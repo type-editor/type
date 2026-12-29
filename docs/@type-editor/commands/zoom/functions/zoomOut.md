@@ -10,7 +10,7 @@
 function zoomOut(_state, _dispatch, view): boolean;
 ```
 
-Defined in: [zoom.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/zoom.ts#L23)
+Defined in: [zoom.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/zoom.ts#L23)
 
 Command to zoom out the editor view by 10%, down to a minimum of 10%.
 

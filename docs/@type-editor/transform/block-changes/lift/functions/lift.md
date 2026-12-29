@@ -10,7 +10,7 @@
 function lift(transform, range, target): void;
 ```
 
-Defined in: [packages/transform/src/block-changes/lift.ts:14](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/block-changes/lift.ts#L14)
+Defined in: [packages/transform/src/block-changes/lift.ts:14](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/block-changes/lift.ts#L14)
 
 Lift the content in the given range out of its parent nodes.
 Attempts to move the content to a shallower depth level.

@@ -10,7 +10,7 @@
 function wrapInList(listType, attrs?, unwrapOnly?): Command;
 ```
 
-Defined in: [list-commands/wrap-in-list.ts:115](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/schema/src/list-commands/wrap-in-list.ts#L115)
+Defined in: [list-commands/wrap-in-list.ts:115](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/schema/src/list-commands/wrap-in-list.ts#L115)
 
 Returns a command function that wraps the selection in a list with
 the given type and attributes. If already inside a list of the same type,

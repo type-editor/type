@@ -10,7 +10,7 @@
 function receiveTransaction(state, steps, clientIDs, options?): PmTransaction;
 ```
 
-Defined in: [receive-transaction.ts:29](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/collab/src/receive-transaction.ts#L29)
+Defined in: [receive-transaction.ts:29](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/collab/src/receive-transaction.ts#L29)
 
 Creates a transaction that represents a set of new steps received from
 the central authority. Applying this transaction moves the state forward

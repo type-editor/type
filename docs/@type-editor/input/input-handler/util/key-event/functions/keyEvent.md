@@ -10,7 +10,7 @@
 function keyEvent(keyCode, key): KeyboardEvent;
 ```
 
-Defined in: [input-handler/util/key-event.ts:14](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/input-handler/util/key-event.ts#L14)
+Defined in: [input-handler/util/key-event.ts:14](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/input-handler/util/key-event.ts#L14)
 
 Creates a synthetic keyboard event for testing or programmatic key simulation.
 

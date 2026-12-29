@@ -551,6 +551,18 @@ start of the table, rather than the start of the document.
 <tr>
 <td>
 
+[commands/insert-table](commands/insert-table/README.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
 [commands/merge-cells](commands/merge-cells/README.md)
 
 </td>
@@ -888,6 +900,42 @@ start of the table, rather than the start of the document.
 <td>
 
 [input/util/maybe-set-selection](input/util/maybe-set-selection/README.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
+[menu/icons/icons](menu/icons/icons/README.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
+[menu/insert-table-item](menu/insert-table-item/README.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
+[menu/table-size-picker](menu/table-size-picker/README.md)
 
 </td>
 <td>

@@ -10,7 +10,7 @@
 function keyDownHandler(view, event): boolean;
 ```
 
-Defined in: [input-handler/keyboard/key-down-handler.ts:46](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/input-handler/keyboard/key-down-handler.ts#L46)
+Defined in: [input-handler/keyboard/key-down-handler.ts:46](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/input-handler/keyboard/key-down-handler.ts#L46)
 
 Handles keydown events in the editor. Manages composition state, platform-specific
 quirks (iOS Enter handling, Chrome Android composition), and delegates to custom

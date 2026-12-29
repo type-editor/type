@@ -10,7 +10,7 @@
 const splitBlockKeepMarks: Command;
 ```
 
-Defined in: [split-block-keep-marks.ts:42](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/split-block-keep-marks.ts#L42)
+Defined in: [split-block-keep-marks.ts:42](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/split-block-keep-marks.ts#L42)
 
 Splits a block while preserving active marks.
 

@@ -10,7 +10,7 @@
 type TableCellMatrix = ReadonlyArray<ReadonlyArray<PmNode | null>>;
 ```
 
-Defined in: [tables/src/utils/convert.ts:10](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/utils/convert.ts#L10)
+Defined in: [tables/src/utils/convert.ts:10](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/utils/convert.ts#L10)
 
 A matrix representation of table cells, where each element is either a Node
 (for the top-left cell of a merged region) or null (for continuation cells

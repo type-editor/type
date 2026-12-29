@@ -10,7 +10,7 @@
 type NodeViewConstructor = (node, view, getPos, decorations, innerDecorations) => NodeView;
 ```
 
-Defined in: [packages/editor-types/src/types/view/view-desc/NodeViewConstructor.ts:12](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/editor-types/src/types/view/view-desc/NodeViewConstructor.ts#L12)
+Defined in: [packages/editor-types/src/types/view/view-desc/NodeViewConstructor.ts:12](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/editor-types/src/types/view/view-desc/NodeViewConstructor.ts#L12)
 
 The type of function [provided](#view.EditorProps.nodeViews) to
 create [node views](#view.NodeView).

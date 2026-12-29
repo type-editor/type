@@ -10,7 +10,7 @@
 const exitCode: Command;
 ```
 
-Defined in: [exit-code.ts:36](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/exit-code.ts#L36)
+Defined in: [exit-code.ts:36](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/exit-code.ts#L36)
 
 Creates a default block after a code block and moves the cursor there.
 

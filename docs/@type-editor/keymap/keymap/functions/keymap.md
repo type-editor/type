@@ -10,7 +10,7 @@
 function keymap(bindings): PmPlugin;
 ```
 
-Defined in: [keymap.ts:43](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/keymap/src/keymap.ts#L43)
+Defined in: [keymap.ts:43](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/keymap/src/keymap.ts#L43)
 
 Creates a keymap plugin for the given set of key bindings.
 

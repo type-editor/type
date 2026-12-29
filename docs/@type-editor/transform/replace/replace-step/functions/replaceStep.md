@@ -10,7 +10,7 @@
 function replaceStep(doc, from, to?, slice?): Step;
 ```
 
-Defined in: [packages/transform/src/replace/replace-step.ts:874](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/replace/replace-step.ts#L874)
+Defined in: [packages/transform/src/replace/replace-step.ts:876](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/replace/replace-step.ts#L876)
 
 'Fit' a slice into a given position in the document, producing a
 [step](#transform.Step) that inserts it. Will return null if

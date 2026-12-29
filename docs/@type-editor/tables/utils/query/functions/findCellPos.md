@@ -10,7 +10,7 @@
 function findCellPos(doc, pos): ResolvedPos;
 ```
 
-Defined in: [tables/src/utils/query.ts:187](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/utils/query.ts#L187)
+Defined in: [tables/src/utils/query.ts:187](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/utils/query.ts#L187)
 
 Finds the resolved position of a table cell at or near the given document position.
 

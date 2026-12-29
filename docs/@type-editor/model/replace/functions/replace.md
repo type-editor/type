@@ -10,7 +10,7 @@
 function replace($from, $to, slice): Node;
 ```
 
-Defined in: [packages/model/src/replace.ts:43](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/replace.ts#L43)
+Defined in: [packages/model/src/replace.ts:43](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/replace.ts#L43)
 
 Replace a range of content between two resolved positions with a slice.
 This is the main entry point for performing document replacements.

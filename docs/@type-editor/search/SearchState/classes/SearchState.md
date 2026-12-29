@@ -6,7 +6,7 @@
 
 # Class: SearchState
 
-Defined in: [SearchState.ts:11](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/SearchState.ts#L11)
+Defined in: [SearchState.ts:11](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/SearchState.ts#L11)
 
 Internal state for the search plugin, maintaining the current search query,
 optional search range, and decoration set for highlighting matches.
@@ -23,7 +23,7 @@ new SearchState(
 ): SearchState;
 ```
 
-Defined in: [SearchState.ts:23](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/SearchState.ts#L23)
+Defined in: [SearchState.ts:23](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/SearchState.ts#L23)
 
 Creates a new SearchState instance.
 
@@ -49,7 +49,7 @@ Creates a new SearchState instance.
 get deco(): DecorationSet;
 ```
 
-Defined in: [SearchState.ts:46](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/SearchState.ts#L46)
+Defined in: [SearchState.ts:46](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/SearchState.ts#L46)
 
 Gets the decoration set for highlighting matches.
 
@@ -67,7 +67,7 @@ Gets the decoration set for highlighting matches.
 get query(): SearchQuery;
 ```
 
-Defined in: [SearchState.ts:32](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/SearchState.ts#L32)
+Defined in: [SearchState.ts:32](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/SearchState.ts#L32)
 
 Gets the current search query.
 
@@ -85,7 +85,7 @@ Gets the current search query.
 get range(): DocumentRange;
 ```
 
-Defined in: [SearchState.ts:39](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/SearchState.ts#L39)
+Defined in: [SearchState.ts:39](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/SearchState.ts#L39)
 
 Gets the current search range, if any.
 

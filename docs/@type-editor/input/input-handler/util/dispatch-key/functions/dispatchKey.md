@@ -10,7 +10,7 @@
 function dispatchKey(view, event): boolean;
 ```
 
-Defined in: [input-handler/util/dispatch-key.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/input/src/input-handler/util/dispatch-key.ts#L15)
+Defined in: [input-handler/util/dispatch-key.ts:15](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/input/src/input-handler/util/dispatch-key.ts#L15)
 
 Dispatches a (possibly synthetic) key event to the `handleKeyDown` props.
 Each physical key press is dispatched at most once, and nothing is

@@ -10,7 +10,7 @@
 function hasFocusAndSelection(view): boolean;
 ```
 
-Defined in: [has-focus-and-selection.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/selection-util/src/selection/has-focus-and-selection.ts#L15)
+Defined in: [has-focus-and-selection.ts:15](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/selection-util/src/selection/has-focus-and-selection.ts#L15)
 
 Checks if the editor both has focus and contains a selection.
 

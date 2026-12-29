@@ -10,7 +10,7 @@
 function computeDiff<T>(docA, docB, range, encoder?, maxSize?): Change<any>[];
 ```
 
-Defined in: [compute-diff.ts:27](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/changeset/src/compute-diff.ts#L27)
+Defined in: [compute-diff.ts:27](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/changeset/src/compute-diff.ts#L27)
 
 Compute the difference between two documents using Myers' diff algorithm.
 

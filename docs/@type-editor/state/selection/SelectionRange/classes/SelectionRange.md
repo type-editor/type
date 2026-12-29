@@ -6,7 +6,7 @@
 
 # Class: SelectionRange
 
-Defined in: [state/src/selection/SelectionRange.ts:10](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/selection/SelectionRange.ts#L10)
+Defined in: [state/src/selection/SelectionRange.ts:10](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/selection/SelectionRange.ts#L10)
 
 Represents a selected range in a document.
 A range has a start position ($from) and an end position ($to).
@@ -25,7 +25,7 @@ may use multiple ranges to represent discontinuous selections.
 new SelectionRange($from, $to): SelectionRange;
 ```
 
-Defined in: [state/src/selection/SelectionRange.ts:30](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/selection/SelectionRange.ts#L30)
+Defined in: [state/src/selection/SelectionRange.ts:30](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/selection/SelectionRange.ts#L30)
 
 Create a range.
 
@@ -50,7 +50,7 @@ Create a range.
 get $from(): ResolvedPos;
 ```
 
-Defined in: [state/src/selection/SelectionRange.ts:40](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/selection/SelectionRange.ts#L40)
+Defined in: [state/src/selection/SelectionRange.ts:40](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/selection/SelectionRange.ts#L40)
 
 The resolved lower bound of the range.
 
@@ -74,7 +74,7 @@ The starting position
 get $to(): ResolvedPos;
 ```
 
-Defined in: [state/src/selection/SelectionRange.ts:49](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/state/src/selection/SelectionRange.ts#L49)
+Defined in: [state/src/selection/SelectionRange.ts:49](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/state/src/selection/SelectionRange.ts#L49)
 
 The resolved upper bound of the range.
 

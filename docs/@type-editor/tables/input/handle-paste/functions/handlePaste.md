@@ -10,7 +10,7 @@
 function handlePaste(view, _, slice): boolean;
 ```
 
-Defined in: [tables/src/input/handle-paste.ts:41](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/input/handle-paste.ts#L41)
+Defined in: [tables/src/input/handle-paste.ts:41](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/input/handle-paste.ts#L41)
 
 Handles paste events within table cells.
 

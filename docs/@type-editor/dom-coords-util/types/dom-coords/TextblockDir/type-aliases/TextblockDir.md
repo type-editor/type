@@ -10,4 +10,4 @@
 type TextblockDir = 'up' | 'down' | 'left' | 'right' | 'forward' | 'backward';
 ```
 
-Defined in: [types/dom-coords/TextblockDir.ts:2](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-coords-util/src/types/dom-coords/TextblockDir.ts#L2)
+Defined in: [types/dom-coords/TextblockDir.ts:2](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-coords-util/src/types/dom-coords/TextblockDir.ts#L2)

@@ -10,7 +10,7 @@
 const replaceNext: Command;
 ```
 
-Defined in: [commands/replace-next.ts:11](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/commands/replace-next.ts#L11)
+Defined in: [commands/replace-next.ts:11](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/commands/replace-next.ts#L11)
 
 Replace the currently selected instance of the search query, and
 move to the next one. Or select the next match, if none is already

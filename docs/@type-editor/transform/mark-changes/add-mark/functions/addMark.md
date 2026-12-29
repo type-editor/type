@@ -10,7 +10,7 @@
 function addMark(transform, from, to, mark): void;
 ```
 
-Defined in: [packages/transform/src/mark-changes/add-mark.ts:20](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/mark-changes/add-mark.ts#L20)
+Defined in: [packages/transform/src/mark-changes/add-mark.ts:20](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/mark-changes/add-mark.ts#L20)
 
 Add a mark to all inline content between two positions.
 

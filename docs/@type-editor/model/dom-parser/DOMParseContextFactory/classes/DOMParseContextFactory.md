@@ -6,7 +6,7 @@
 
 # Class: DOMParseContextFactory
 
-Defined in: [packages/model/src/dom-parser/DOMParseContextFactory.ts:7](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/dom-parser/DOMParseContextFactory.ts#L7)
+Defined in: [packages/model/src/dom-parser/DOMParseContextFactory.ts:7](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/dom-parser/DOMParseContextFactory.ts#L7)
 
 ## Constructors
 
@@ -32,7 +32,7 @@ static createParseContext(
 ): DOMParseContext;
 ```
 
-Defined in: [packages/model/src/dom-parser/DOMParseContextFactory.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/dom-parser/DOMParseContextFactory.ts#L17)
+Defined in: [packages/model/src/dom-parser/DOMParseContextFactory.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/dom-parser/DOMParseContextFactory.ts#L17)
 
 Creates a new parse context instance
 

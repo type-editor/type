@@ -6,7 +6,7 @@
 
 # Class: ContentMatcher
 
-Defined in: [packages/model/src/content-parser/ContentMatcher.ts:20](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/content-parser/ContentMatcher.ts#L20)
+Defined in: [packages/model/src/content-parser/ContentMatcher.ts:20](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/content-parser/ContentMatcher.ts#L20)
 
 Compiles content expressions into a deterministic finite automaton (DFA).
 
@@ -27,7 +27,7 @@ https://swtch.com/~rsc/regexp/regexp1.html
 new ContentMatcher(expression): ContentMatcher;
 ```
 
-Defined in: [packages/model/src/content-parser/ContentMatcher.ts:35](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/content-parser/ContentMatcher.ts#L35)
+Defined in: [packages/model/src/content-parser/ContentMatcher.ts:35](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/content-parser/ContentMatcher.ts#L35)
 
 Creates a new content matcher and compiles the expression into a DFA.
 
@@ -51,7 +51,7 @@ Creates a new content matcher and compiles the expression into a DFA.
 get match(): ContentMatch;
 ```
 
-Defined in: [packages/model/src/content-parser/ContentMatcher.ts:46](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/content-parser/ContentMatcher.ts#L46)
+Defined in: [packages/model/src/content-parser/ContentMatcher.ts:46](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/content-parser/ContentMatcher.ts#L46)
 
 Gets the compiled content match automaton.
 
@@ -69,7 +69,7 @@ The compiled ContentMatch DFA
 getCheckedMatch(stream): ContentMatch;
 ```
 
-Defined in: [packages/model/src/content-parser/ContentMatcher.ts:57](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/content-parser/ContentMatcher.ts#L57)
+Defined in: [packages/model/src/content-parser/ContentMatcher.ts:57](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/content-parser/ContentMatcher.ts#L57)
 
 Gets the compiled content match after validating it for dead ends.
 

@@ -18,21 +18,23 @@ function alignItem(
 ): MenuItem;
 ```
 
-Defined in: [packages/menu/src/menu-items/align-item.ts:15](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/menu/src/menu-items/align-item.ts#L15)
+Defined in: [packages/menu/src/menu-items/align-item.ts:16](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/menu/src/menu-items/align-item.ts#L16)
 
 Menu item for the `align` command.
 
+Node types default to the matching nodes of the editor's schema.
+
 ## Parameters
 
-| Parameter            | Type                                               | Default value               |
-| -------------------- | -------------------------------------------------- | --------------------------- |
-| `align?`             | `"center"` \| `"left"` \| `"right"` \| `"justify"` | `'left'`                    |
-| `title?`             | `"center"` \| `"left"` \| `"right"` \| `"justify"` | `align`                     |
-| `codeBlockNodeType?` | `NodeType`                                         | `schema.nodes.code_block`   |
-| `paragraphType?`     | `NodeType`                                         | `schema.nodes.paragraph`    |
-| `figureType?`        | `NodeType`                                         | `schema.nodes.figure`       |
-| `ulNodeType?`        | `NodeType`                                         | `schema.nodes.bullet_list`  |
-| `olNodeType?`        | `NodeType`                                         | `schema.nodes.ordered_list` |
+| Parameter            | Type                                               | Default value |
+| -------------------- | -------------------------------------------------- | ------------- |
+| `align?`             | `"center"` \| `"left"` \| `"right"` \| `"justify"` | `'left'`      |
+| `title?`             | `"center"` \| `"left"` \| `"right"` \| `"justify"` | `align`       |
+| `codeBlockNodeType?` | `NodeType`                                         | `undefined`   |
+| `paragraphType?`     | `NodeType`                                         | `undefined`   |
+| `figureType?`        | `NodeType`                                         | `undefined`   |
+| `ulNodeType?`        | `NodeType`                                         | `undefined`   |
+| `olNodeType?`        | `NodeType`                                         | `undefined`   |
 
 ## Returns
 

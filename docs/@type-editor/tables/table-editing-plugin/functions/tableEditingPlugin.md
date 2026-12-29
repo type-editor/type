@@ -7,10 +7,10 @@
 # Function: tableEditingPlugin()
 
 ```ts
-function tableEditingPlugin(allowTableNodeSelection?): Plugin_2;
+function tableEditingPlugin(allowTableNodeSelection?): PmPlugin;
 ```
 
-Defined in: [tables/src/table-editing-plugin.ts:36](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/table-editing-plugin.ts#L36)
+Defined in: [tables/src/table-editing-plugin.ts:36](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/table-editing-plugin.ts#L36)
 
 Creates a [plugin](http://prosemirror.net/docs/ref/#state.Plugin)
 that, when added to an editor, enables cell-selection, handles
@@ -31,4 +31,4 @@ perform more specific behavior.
 
 ## Returns
 
-`Plugin_2`
+`PmPlugin`

@@ -10,7 +10,7 @@
 function getSearchState(state): SearchState;
 ```
 
-Defined in: [get-search-state.ts:12](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/get-search-state.ts#L12)
+Defined in: [get-search-state.ts:12](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/get-search-state.ts#L12)
 
 Get the current active search query and searched range.
 

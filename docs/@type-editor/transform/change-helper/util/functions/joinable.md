@@ -10,7 +10,7 @@
 function joinable(beforeNode, afterNode): boolean;
 ```
 
-Defined in: [packages/transform/src/change-helper/util.ts:12](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/change-helper/util.ts#L12)
+Defined in: [packages/transform/src/change-helper/util.ts:12](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/change-helper/util.ts#L12)
 
 Check if two nodes can be joined together.
 Nodes are joinable if both exist, the first is not a leaf,

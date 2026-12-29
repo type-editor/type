@@ -9,6 +9,7 @@
 ```ts
 function caretFromPoint(
     doc,
+    root,
     x,
     y
 ): {
@@ -17,7 +18,7 @@ function caretFromPoint(
 };
 ```
 
-Defined in: [caret-from-point.ts:31](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/selection-util/src/selection/caret-from-point.ts#L31)
+Defined in: [caret-from-point.ts:34](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/selection-util/src/selection/caret-from-point.ts#L34)
 
 Gets the caret position from a point in the document.
 
@@ -30,11 +31,12 @@ might return invalid offsets (e.g., text offsets into \<input\> nodes).
 
 ## Parameters
 
-| Parameter | Type       | Description                        |
-| --------- | ---------- | ---------------------------------- |
-| `doc`     | `Document` | The document to query              |
-| `x`       | `number`   | The X coordinate in viewport space |
-| `y`       | `number`   | The Y coordinate in viewport space |
+| Parameter | Type                       | Description                                     |
+| --------- | -------------------------- | ----------------------------------------------- |
+| `doc`     | `Document`                 | The document to query                           |
+| `root`    | `Document` \| `ShadowRoot` | The document or shadow root the editor lives in |
+| `x`       | `number`                   | The X coordinate in viewport space              |
+| `y`       | `number`                   | The Y coordinate in viewport space              |
 
 ## Returns
 
@@ -49,13 +51,13 @@ An object containing the node and offset at the point, or undefined if not found
 
 | Name     | Type     | Defined in                                                                                                                                                                |
 | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `node`   | `Node`   | [caret-from-point.ts:33](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/selection-util/src/selection/caret-from-point.ts#L33) |
-| `offset` | `number` | [caret-from-point.ts:33](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/selection-util/src/selection/caret-from-point.ts#L33) |
+| `node`   | `Node`   | [caret-from-point.ts:37](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/selection-util/src/selection/caret-from-point.ts#L37) |
+| `offset` | `number` | [caret-from-point.ts:37](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/selection-util/src/selection/caret-from-point.ts#L37) |
 
 ## Example
 
 ```typescript
-const position = caretFromPoint(document, event.clientX, event.clientY);
+const position = caretFromPoint(document, document, event.clientX, event.clientY);
 if (position) {
     console.log('Caret is at:', position.node, position.offset);
 }

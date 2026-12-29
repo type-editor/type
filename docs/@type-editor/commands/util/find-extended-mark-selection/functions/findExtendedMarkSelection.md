@@ -10,7 +10,7 @@
 function findExtendedMarkSelection(doc, $cursor, markType, onlyNumbers): ExtendedSelectionResult;
 ```
 
-Defined in: [util/find-extended-mark-selection.ts:38](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/commands/src/util/find-extended-mark-selection.ts#L38)
+Defined in: [util/find-extended-mark-selection.ts:38](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/commands/src/util/find-extended-mark-selection.ts#L38)
 
 Attempts to find an extended selection for an empty selection.
 

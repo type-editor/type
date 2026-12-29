@@ -40,7 +40,7 @@ type ContentPattern =
       };
 ```
 
-Defined in: [packages/model/src/types/content-parser/ContentPattern.ts:7](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/model/src/types/content-parser/ContentPattern.ts#L7)
+Defined in: [packages/model/src/types/content-parser/ContentPattern.ts:7](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/model/src/types/content-parser/ContentPattern.ts#L7)
 
 Expression types representing different patterns in content expressions.
 These form the abstract syntax tree of a parsed content expression.

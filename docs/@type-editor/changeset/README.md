@@ -317,6 +317,18 @@ MIT
 <tr>
 <td>
 
+[simplify-changes/segment](simplify-changes/segment/README.md)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
 [simplify-changes/simplify-adjacent-changes](simplify-changes/simplify-adjacent-changes/README.md)
 
 </td>

@@ -10,7 +10,7 @@
 function atEndOfCell(view, axis, dir): number;
 ```
 
-Defined in: [tables/src/input/util/at-end-of-cell.ts:18](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/input/util/at-end-of-cell.ts#L18)
+Defined in: [tables/src/input/util/at-end-of-cell.ts:18](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/input/util/at-end-of-cell.ts#L18)
 
 Checks whether the cursor is at the edge of a cell in the specified direction.
 

@@ -10,7 +10,7 @@
 function scanTextblocks<T>(node, from, to, callback, nodeStart?): T;
 ```
 
-Defined in: [search-query/scan-textblocks.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/search-query/scan-textblocks.ts#L17)
+Defined in: [search-query/scan-textblocks.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/search-query/scan-textblocks.ts#L17)
 
 Scans through text blocks in a document tree, calling a callback for each text block
 that intersects with the given range.

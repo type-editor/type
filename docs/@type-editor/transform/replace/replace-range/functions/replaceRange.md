@@ -10,7 +10,7 @@
 function replaceRange(transform, from, to, slice): TransformDocument;
 ```
 
-Defined in: [packages/transform/src/replace/replace-range.ts:24](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/transform/src/replace/replace-range.ts#L24)
+Defined in: [packages/transform/src/replace/replace-range.ts:24](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/transform/src/replace/replace-range.ts#L24)
 
 Replace a range in a transform with a slice, trying to find the best way to fit it.
 

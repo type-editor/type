@@ -10,7 +10,7 @@
 function looksLikeBackspace(old, start, end, $newStart, $newEnd): boolean;
 ```
 
-Defined in: [parse-change/looks-like-backspace.ts:33](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/dom-change-util/src/dom-change/parse-change/looks-like-backspace.ts#L33)
+Defined in: [parse-change/looks-like-backspace.ts:33](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/dom-change-util/src/dom-change/parse-change/looks-like-backspace.ts#L33)
 
 Determines if a change looks like a backspace operation (joining or deleting blocks).
 

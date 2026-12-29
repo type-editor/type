@@ -6,7 +6,7 @@
 
 # Class: ViewDescUpdater
 
-Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:24](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/viewdesc/src/view-desc/ViewDescUpdater.ts#L24)
+Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:24](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/viewdesc/src/view-desc/ViewDescUpdater.ts#L24)
 
 ## Constructors
 
@@ -16,7 +16,7 @@ Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:24](https://github.com/ty
 new ViewDescUpdater(viewDesc, view): ViewDescUpdater;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:30](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/viewdesc/src/view-desc/ViewDescUpdater.ts#L30)
+Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:30](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/viewdesc/src/view-desc/ViewDescUpdater.ts#L30)
 
 #### Parameters
 
@@ -43,7 +43,7 @@ static update(
 ): boolean;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:46](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/viewdesc/src/view-desc/ViewDescUpdater.ts#L46)
+Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:46](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/viewdesc/src/view-desc/ViewDescUpdater.ts#L46)
 
 If this desc must be updated to match the given node decoration,
 do so and return true.
@@ -76,7 +76,7 @@ static updateChildren(
 ): void;
 ```
 
-Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:65](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/viewdesc/src/view-desc/ViewDescUpdater.ts#L65)
+Defined in: [viewdesc/src/view-desc/ViewDescUpdater.ts:65](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/viewdesc/src/view-desc/ViewDescUpdater.ts#L65)
 
 Syncs `this.children` to match `this.node.content` and the local
 decorations, possibly introducing nesting for marks. Then, in a

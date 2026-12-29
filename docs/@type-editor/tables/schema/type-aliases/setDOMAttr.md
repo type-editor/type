@@ -10,7 +10,7 @@
 type setDOMAttr = (value, attrs) => void;
 ```
 
-Defined in: [tables/src/schema.ts:135](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/tables/src/schema.ts#L135)
+Defined in: [tables/src/schema.ts:135](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/tables/src/schema.ts#L135)
 
 Function type for setting an attribute value on a DOM attributes object.
 

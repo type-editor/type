@@ -6,7 +6,7 @@
 
 # Class: QueryFactory
 
-Defined in: [search-query/QueryFactory.ts:7](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/search-query/QueryFactory.ts#L7)
+Defined in: [search-query/QueryFactory.ts:7](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/search-query/QueryFactory.ts#L7)
 
 ## Constructors
 
@@ -28,7 +28,7 @@ new QueryFactory(): QueryFactory;
 static createNullQuery(): NullQuery;
 ```
 
-Defined in: [search-query/QueryFactory.ts:25](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/search-query/QueryFactory.ts#L25)
+Defined in: [search-query/QueryFactory.ts:25](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/search-query/QueryFactory.ts#L25)
 
 #### Returns
 
@@ -42,7 +42,7 @@ Defined in: [search-query/QueryFactory.ts:25](https://github.com/type-editor/typ
 static createRegExpQuery(query): RegExpQuery;
 ```
 
-Defined in: [search-query/QueryFactory.ts:21](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/search-query/QueryFactory.ts#L21)
+Defined in: [search-query/QueryFactory.ts:21](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/search-query/QueryFactory.ts#L21)
 
 #### Parameters
 
@@ -62,7 +62,7 @@ Defined in: [search-query/QueryFactory.ts:21](https://github.com/type-editor/typ
 static createStringQuery(query): StringQuery;
 ```
 
-Defined in: [search-query/QueryFactory.ts:17](https://github.com/type-editor/type/blob/cdef553b76f7ca11016bd5af2f00d3910aad8a35/packages/search/src/search-query/QueryFactory.ts#L17)
+Defined in: [search-query/QueryFactory.ts:17](https://github.com/type-editor/type/blob/d97edb256c3cc56c566af431a1f8355385e201a0/packages/search/src/search-query/QueryFactory.ts#L17)
 
 #### Parameters
 

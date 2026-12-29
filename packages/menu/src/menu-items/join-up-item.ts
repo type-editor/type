@@ -1,7 +1,7 @@
 import {joinUp} from '@type-editor/commands';
 import type {PmEditorState} from '@type-editor/editor-types';
 
-import {icons} from '../menubar/icons/icons';
+import {icons} from '../icons/icons';
 import {MenuItem} from '../menubar/MenuItem';
 import { documentIsNotEmpty } from './util/document-is-not-empty';
 

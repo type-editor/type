@@ -19,6 +19,7 @@ export {deleteColumn} from './commands/delete-column';
 export {deleteRow} from './commands/delete-row';
 export {deleteTable} from './commands/delete-table';
 export {goToNextCell} from './commands/go-to-next-cell';
+export {canInsertTable, insertTable} from './commands/insert-table';
 export {mergeCells} from './commands/merge-cells';
 export {moveTableColumn} from './commands/move-table-column';
 export {moveTableRow} from './commands/move-table-row';
@@ -36,6 +37,7 @@ export {toggleHeaderRow} from './commands/toggle-header-row';
 export {clipCells as __clipCells} from './copypaste/clip-cells';
 export {insertCells as __insertCells} from './copypaste/insert-cells';
 export {pastedCells as __pastedCells} from './copypaste/pasted-cells';
+export {insertTableItem} from './menu/insert-table-item';
 export type {
     CellAttributes,
     getFromDOM,
@@ -75,10 +77,10 @@ export {selectionCell} from './utils/selection-cell';
 export {fixTables, handlePaste, tableEditingPluginKey};
 export {fixTablesPluginKey};
 export {fixTablesPluginKey as fixTablesKey};
+export {icons as tableIcons} from './menu/icons/icons';
 export {tableEditingPlugin} from './table-editing-plugin';
 export {tableEditingPlugin as tableEditing} from './table-editing-plugin';
 export type {TableEditingOptions} from './types/TableEditingOptions';
-
 
 
 

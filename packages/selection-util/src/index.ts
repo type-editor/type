@@ -6,3 +6,4 @@ export {selectionCollapsed} from './selection/selection-collapsed';
 export {selectionFromDOM} from './selection/selection-from-dom';
 export {selectionToDOM} from './selection/selection-to-dom';
 export {syncNodeSelection} from './selection/sync-node-selection';
+export {findUneditableInlineRange, marksOutsideUneditableInline} from './selection/uneditable-inline';

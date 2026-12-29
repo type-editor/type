@@ -4,6 +4,7 @@ import { menuBarPlugin } from './menu-bar-plugin';
 import { Dropdown } from './menubar/dropdown/Dropdown';
 import { DropdownLegacy } from './menubar/dropdown/DropdownLegacy';
 import { MenuItem } from './menubar/MenuItem';
+import type { IconSpec } from './types/IconSpec';
 import type { MenuBarOptions } from './types/MenuBarOptions';
 import type { MenuElement } from './types/MenuElement';
 import type { MenuItemSpec } from './types/MenuItemSpec';
@@ -13,7 +14,7 @@ import type { MenuItemSpec } from './types/MenuItemSpec';
  * Arrays of `MenuElement` are flattened, while falsy values (`null`, `undefined`) are ignored.
  */
 // eslint-disable-next-line @typescript-eslint/no-deprecated
-export type MenuElementInput = Array<MenuElement | null> | MenuItem | Dropdown | DropdownLegacy | undefined;
+export type MenuElementInput = Array<MenuElement | null> | MenuItem | Dropdown | DropdownLegacy | undefined | null;
 
 /**
  * Builder for constructing a ProseMirror menu bar plugin.
@@ -31,8 +32,8 @@ export type MenuElementInput = Array<MenuElement | null> | MenuItem | Dropdown |
  * ```
  */
 export class MenuBarBuilder {
-
     private readonly menu: Array<Array<MenuElement>> = [];
+    private readonly hideIfItemsDisabled: Array<boolean> = [];
     private readonly isFloating: boolean;
     private readonly isLegacy: boolean;
 
@@ -77,10 +78,10 @@ export class MenuBarBuilder {
         if (useSelect && spec.run && !spec.select) {
             spec.select = (state: PmEditorState): boolean => spec.run(state, null, null, null);
         } else {
-            if(spec.run && !spec.enable) {
+            if (spec.run && !spec.enable) {
                 spec.enable = (state: PmEditorState): boolean => spec.run(state, null, null, null);
             }
-            if(spec.run && !spec.active) {
+            if (spec.run && !spec.active) {
                 spec.active = (state: PmEditorState): boolean => spec.run(state, null, null, null);
             }
         }
@@ -114,6 +115,7 @@ export class MenuBarBuilder {
         const options: MenuBarOptions = {
             floating: this.isFloating,
             content: this.menu,
+            hideIfItemsDisabled: this.hideIfItemsDisabled,
             isLegacy: this.isLegacy,
         };
         return menuBarPlugin(options);
@@ -133,34 +135,50 @@ export class MenuBarBuilder {
      *   in the dropdown. `null` / `undefined` entries are silently ignored.
      * @returns This builder instance for method chaining.
      */
-    public addDropDown(options?: { title?: string; label?: string, showLabel?: boolean },
-                       ...menuElements: Array<MenuElementInput>): MenuBarBuilder {
-
+    public addDropDown(
+        options?: { icon?: IconSpec; title?: string; label?: string; showLabel?: boolean },
+        ...menuElements: Array<MenuElementInput>
+    ): MenuBarBuilder {
         return this.createDropDown(false, options, ...menuElements);
     }
 
-    public addStaticDropDown(options?: { title?: string; label?: string, showLabel?: boolean },
-                             ...menuElements: Array<MenuElementInput>): MenuBarBuilder {
+    public addStaticDropDown(
+        options?: {
+            icon?: IconSpec;
+            title?: string;
+            label?: string;
+            showLabel?: boolean;
+            hideIfItemsDisabled?: boolean;
+        },
+        ...menuElements: Array<MenuElementInput>
+    ): MenuBarBuilder {
         return this.createDropDown(true, options, ...menuElements);
     }
 
-    private createDropDown(staticDropDown: boolean,
-                           options?: { title?: string; label?: string, showLabel?: boolean },
-                           ...menuElements: Array<MenuElementInput>): MenuBarBuilder {
-
+    private createDropDown(
+        staticDropDown: boolean,
+        options?: {
+            icon?: IconSpec;
+            title?: string;
+            label?: string;
+            showLabel?: boolean;
+            hideIfItemsDisabled?: boolean;
+        },
+        ...menuElements: Array<MenuElementInput>
+    ): MenuBarBuilder {
         // Fast path: a single, already-constructed Dropdown is added as-is.
         if (menuElements.length === 1 && menuElements[0] instanceof Dropdown) {
-            return this.addMenuGroup(menuElements[0]);
+            return this.addHidingMenuGroup({ hideIfItemsDisabled: options?.hideIfItemsDisabled }, menuElements[0]);
         }
 
         const items: Array<MenuElement> = this.flattenMenuElements(menuElements);
         // eslint-disable-next-line @typescript-eslint/no-deprecated
         const dropdown: DropdownLegacy | Dropdown = this.isLegacy
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            ? new DropdownLegacy(items, {...options, static: staticDropDown })
-            : new Dropdown(items, {...options, static: staticDropDown });
+            ? // eslint-disable-next-line @typescript-eslint/no-deprecated
+              new DropdownLegacy(items, { ...options, static: staticDropDown })
+            : new Dropdown(items, { ...options, static: staticDropDown });
 
-        return this.addMenuGroup(dropdown);
+        return this.addHidingMenuGroup({ hideIfItemsDisabled: options?.hideIfItemsDisabled }, dropdown);
     }
 
     // ── Private Helpers ───────────────────────────────────────────────────────
@@ -177,10 +195,32 @@ export class MenuBarBuilder {
      * @returns This builder instance for method chaining.
      */
     // eslint-disable-next-line @typescript-eslint/no-deprecated
-    public addMenuGroup(...menuElements: Array<Array<MenuElement> | MenuItem | Dropdown | DropdownLegacy | undefined>): MenuBarBuilder {
+    public addMenuGroup(
+        ...menuElements: Array<
+            Array<MenuElement> | MenuItem | Dropdown | DropdownLegacy | undefined
+        >
+    ): MenuBarBuilder {
+        return this.addHidingMenuGroup({}, ...menuElements);
+    }
+
+    /**
+     * Adds a flat group of menu elements with group-specific options.
+     *
+     * @param options - `hideIfItemsDisabled`: hide the whole group while any of its items is disabled.
+     * @param menuElements - The elements to include in this group.
+     * @returns This builder instance for method chaining.
+     */
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
+    public addHidingMenuGroup(
+        options: { hideIfItemsDisabled?: boolean },
+        ...menuElements: Array<
+            Array<MenuElement> | MenuItem | Dropdown | DropdownLegacy | undefined
+        >
+    ): MenuBarBuilder {
         const items: Array<MenuElement> = this.flattenMenuElements(menuElements);
         if (items.length > 0) {
             this.menu.push(items);
+            this.hideIfItemsDisabled.push(options.hideIfItemsDisabled === true);
         }
         return this;
     }

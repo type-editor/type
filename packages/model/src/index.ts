@@ -15,6 +15,7 @@ export {MarkType} from './schema/MarkType';
 export {NodeType} from './schema/NodeType';
 export {Schema} from './schema/Schema';
 export {isMarkType} from './schema/schema-util';
+export {ValidationError} from './schema/ValidationError';
 export type {ContentMatch} from './types/content-parser/ContentMatch';
 export type {DiffPosition} from './types/diff/DiffPosition';
 export type {DOMOutputSpec} from './types/dom-parser/DOMOutputSpec';

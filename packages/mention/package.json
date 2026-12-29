@@ -1,0 +1,53 @@
+{
+	"name": "@type-editor/mention",
+	"description": "Mention plugin: shows a popup with user names after a trigger character (default '@') and inserts a non-editable mention node.",
+	"version": "0.0.6",
+	"license": "MIT",
+	"homepage": "https://type-editor.io",
+	"maintainers": [
+		{
+			"name": "Type Editor",
+			"email": "type-editor@mailbox.org",
+			"web": "https://type-editor.io"
+		}
+	],
+	"repository": {
+		"type": "git",
+		"url": "git://github.com/type-editor/type.git"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"module": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		}
+	},
+	"keywords": [
+		"type",
+		"type-editor",
+		"richtext-editor",
+		"prosemirror"
+	],
+	"peerDependencies": {
+		"@type-editor/model": "workspace:^",
+		"@type-editor/state": "workspace:^"
+	},
+	"devDependencies": {
+		"@type-editor/editor-types": "workspace:^",
+		"@type-editor/model": "workspace:^",
+		"@type-editor/schema": "workspace:^",
+		"@type-editor/state": "workspace:^"
+	},
+	"scripts": {
+		"build": "vite build",
+		"build:prod": "NODE_ENV=production vite build --mode production",
+		"build:dev": "NODE_ENV=development tsc && vite build --mode development",
+		"build:ts": "tsc --noEmit",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	}
+}

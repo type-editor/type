@@ -5,8 +5,11 @@
         "strictNullChecks": false,
         "noUncheckedIndexedAccess": false,
         "forceConsistentCasingInFileNames": false,
-        "declarationMap": true,
-        "sourceMap": true,
+        "noEmit": true,
+        "declaration": false,
+        "declarationMap": false,
+        "sourceMap": false,
+        "rootDir": "..",
         "paths": {
             "@src/*": ["../src/*"]
         }

@@ -13,6 +13,7 @@ export function combineUpdates(updates: ReadonlyArray<(state: PmEditorState) => 
         let something = false;
         for (let i = 0; i < updates.length; i++) {
             const up: boolean = updates[i](state);
+
             if(nodes[i]) {
                 nodes[i].style.display = up ? '' : 'none';
                 if (up) {

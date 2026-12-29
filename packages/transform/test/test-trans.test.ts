@@ -36,6 +36,7 @@ import ist from "ist";
 import {Transform} from "@src/Transform";
 import {findWrapping} from "@src/change-helper/find-wrapping";
 import {liftTarget} from "@src/block-changes/lift-target";
+import { AttrStep } from '@src/change-steps/AttrStep';
 
 function tag$(node: Node, tag: string): number | null {
     return node.tag[tag];
@@ -1194,6 +1195,32 @@ describe("Transform", () => {
             let tr = new Transform(doc(p("abcde"))).insert(6, schema.text("f")).delete(1, 4)
             ist(r(tr), "1-4")
         })
+
+        it('drops steps that produce invalid content', () => {
+            let schema = new Schema({
+                nodes: {
+                    doc: { content: 'block+' },
+                    paragraph: { group: 'block', content: 'inline*' },
+                    heading: { group: 'block', content: 'text*' },
+                    special: { group: 'inline', inline: true },
+                    text: { group: 'inline' },
+                },
+            });
+            let doc = schema.node('doc', null, [
+                schema.node('paragraph', null, [schema.text('abc')]),
+            ]);
+
+            let tr1 = new Transform(doc).insert(2, schema.node('special'));
+            let tr2 = new Transform(doc).setBlockType(1, 4, schema.nodes.heading);
+            tr2.maybeStep(tr1.steps[0].map(tr2.mapping)!);
+            ist(tr2.steps.length, 1);
+        });
+
+        it('drops steps that set invalid attributes', () => {
+            let tr = new Transform(doc(h1('x')));
+            tr.maybeStep(new AttrStep(0, 'level', 'invalid'));
+            ist(tr.steps.length, 0);
+        });
     })
 
     describe("setDocAttribute", () => {

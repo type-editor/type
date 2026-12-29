@@ -1,6 +1,6 @@
 import {DOCUMENT_NODE} from '@type-editor/commons';
 
-import type {DomIcon, Icon, SvgIcon, TextIcon} from '../../types/Icon';
+import type {DomIcon, Icon, SvgIcon, TextIcon} from '../types/Icon';
 
 /** SVG namespace URI for creating SVG elements */
 const SVG = 'http://www.w3.org/2000/svg';

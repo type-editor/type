@@ -12,7 +12,7 @@ vi.mock('pdfjs-dist', () => ({
 }));
 
 // Import after mocking
-import { fileUploadItem } from '@src/menu-items/file-upload-item';
+import { fileUploadItem, createFileAttrs } from '@src/menu-items/file-upload-item';
 
 /**
  * Helper to create a file mark with default test attributes.
@@ -30,6 +30,20 @@ const createFileMark = (attrs: Record<string, unknown> = {}): Mark => {
     });
 };
 
+
+describe("createFileAttrs", () => {
+    it("should create attributes that are valid for the file mark", () => {
+        URL.createObjectURL = vi.fn(() => 'blob:test-url');
+        const file = new File(['content'], 'test.txt', { type: 'text/plain', lastModified: 1234567890 });
+
+        const attrs = createFileAttrs(file);
+
+        expect(attrs.lastModified).toBe('1234567890');
+        expect(attrs.name).toBe('test.txt');
+        expect(attrs.type).toBe('text/plain');
+        expect(() => schema.marks.file.create(attrs)).not.toThrow();
+    });
+});
 
 describe("fileUploadItem", () => {
     let editorDiv: HTMLDivElement;
@@ -314,7 +328,7 @@ describe("fileUploadItem", () => {
             item.spec.render?.(view);
 
             // Check that addPlugin was called for paste, drop, and drop-finished plugins
-            expect(view.addPlugin).toHaveBeenCalledTimes(3);
+            expect(view.addPlugin).toHaveBeenCalledTimes(4);
         });
 
         it("should return null from render", () => {

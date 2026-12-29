@@ -1,4 +1,5 @@
 import {isLetter} from './is-letter';
+import type {Segment} from './segment';
 
 
 /**
@@ -12,15 +13,37 @@ import {isLetter} from './is-letter';
  * @param textEnd - The end of the text context.
  * @param fromPos - The start position to expand.
  * @param toPos - The end position to expand.
+ * @param segments - Optional word segments of `text`, used instead of letter checks.
  * @returns A tuple with the expanded [from, to] positions.
  */
 export function expandToWordBoundaries(text: string,
                                        textStart: number,
                                        textEnd: number,
                                        fromPos: number,
-                                       toPos: number): [number, number] {
+                                       toPos: number,
+                                       segments?: Array<Segment>): [number, number] {
     let expandedFrom: number = fromPos;
     let expandedTo: number = toPos;
+
+    if (segments) {
+        for (const {index, segment, isWordLike} of segments) {
+            const segStart: number = index + textStart;
+            if (segStart > expandedTo) {
+                break;
+            }
+            if (isWordLike) {
+                const segEnd: number = segStart + segment.length;
+                if (segStart < expandedFrom && segEnd > expandedFrom) {
+                    expandedFrom = segStart;
+                }
+                if (segStart < expandedTo && segEnd > expandedTo) {
+                    expandedTo = segEnd;
+                    break;
+                }
+            }
+        }
+        return [expandedFrom, expandedTo];
+    }
 
     // Expand start position backward to word boundary
     if (expandedFrom < textEnd && isLetter(text.charCodeAt(expandedFrom - textStart))) {

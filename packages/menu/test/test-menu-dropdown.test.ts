@@ -7,7 +7,7 @@ import {MenuItem} from "@src/menubar/MenuItem";
 import {Dropdown} from "@src/menubar/dropdown/Dropdown";
 import {DropdownLegacy} from "@src/menubar/dropdown/DropdownLegacy";
 import {DropdownSubmenu} from "@src/menubar/dropdown/DropdownSubmenu";
-import {icons} from "@src/menubar/icons/icons";
+import {icons} from "@src/icons/icons";
 import {renderGrouped} from "@src/menubar/render-grouped";
 
 describe("Dropdown", () => {
@@ -223,7 +223,29 @@ describe("Dropdown (WCAG Compliant)", () => {
 
             ist(dom instanceof HTMLElement, true);
             ist(dom.tagName, "BUTTON");
+            console.log(dom.classList);
             ist(dom.classList.contains("ProseMirror-menu-dropdown-wrap"), true);
+        });
+
+        it("should render icon dropdown with accessible name and hidden svg", () => {
+            const item = new MenuItem({ run: () => {}, label: "Item 1" });
+            const dropdown = new Dropdown(item, {
+                title: "Menu Title",
+                icon: { width: 24, height: 24, path: "M0 0h24v24H0z" },
+            });
+
+            const state = EditorState.create({ doc: doc(p("hello")), schema });
+            const view = createMockView(state);
+            const { dom, update } = dropdown.render(view);
+
+            ist(dom.tagName, "BUTTON");
+            ist(dom.classList.contains("ProseMirror-menu-dropdown-wrap"), true);
+            ist(dom.querySelector("svg").getAttribute("aria-hidden"), "true");
+            ist(dom.textContent, "Menu Title");
+
+            update(state);
+            ist(dom.querySelector("svg") !== null, true);
+            ist(dom.textContent, "Menu Title");
         });
 
         it("should render submenu as HTML list (ul)", () => {

@@ -6,7 +6,7 @@ import type { MenuItemSpec } from '../types/MenuItemSpec';
 import type { ParentMenuElement } from '../types/ParentMenuElement';
 import { setClass } from '../util/set-class';
 import { translate } from '../util/translate';
-import { getIcon } from './icons/get-icon';
+import { getIcon } from '../icons/get-icon';
 import { createHtmlElement } from './util/create-html-element';
 
 /**
@@ -37,9 +37,14 @@ export class MenuItem implements MenuElement {
      * @param showLabel - Whether to show the label (if applicable)
      * @param isLegacy - Backward compatibility mode
      * @param parentMenuElement - The parent menu element to notify of updates of child elements (especially in dropdown menus)
+     * @param updateReturnEnabledState - Whether to update and return the enabled state
      * @returns An object containing the DOM element and an update function
      */
-    public render(view: PmEditorView, showLabel = false, isLegacy = false, parentMenuElement?: ParentMenuElement) {
+    public render(view: PmEditorView,
+                  showLabel = false,
+                  isLegacy = false,
+                  parentMenuElement?: ParentMenuElement,
+                  updateReturnEnabledState = false): { dom: HTMLElement; update: (state: PmEditorState) => boolean } | null {
         if(!this._spec) {
             return null;
         }
@@ -49,7 +54,7 @@ export class MenuItem implements MenuElement {
         this.applyClassAndStyles(dom);
         this.updateEnabledState(dom, view.state);
         this.attachClickHandler(dom, view);
-        const update = this.createUpdateFunction(dom, parentMenuElement);
+        const update = this.createUpdateFunction(dom, parentMenuElement, updateReturnEnabledState);
 
         return {dom, update};
     }
@@ -147,11 +152,13 @@ export class MenuItem implements MenuElement {
      * Creates the update function that refreshes the menu item state.
      *
      * @param dom - The DOM element to update
-     * @param parentMenuElement
+     * @param parentMenuElement - The parent menu element to notify of updates of child elements (especially in dropdown menus)
+     * @param useEnabledState - Whether to consider the enabled state in the update
      * @returns A function that updates the element based on editor state
      */
     private createUpdateFunction(dom: HTMLElement,
-                                 parentMenuElement?: ParentMenuElement): (state: PmEditorState) => boolean {
+                                 parentMenuElement?: ParentMenuElement,
+                                 useEnabledState = false): (state: PmEditorState) => boolean {
         return (state: PmEditorState): boolean => {
             // Check if item should be visible
             if (!this.updateVisibility(dom, state)) {
@@ -164,7 +171,7 @@ export class MenuItem implements MenuElement {
             // Update active state
             this.updateActiveState(dom, state, enabled, parentMenuElement);
 
-            return true;
+            return useEnabledState ? enabled : true;
         };
     }
 

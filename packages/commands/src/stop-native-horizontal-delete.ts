@@ -7,6 +7,7 @@ import type {
     PmTransaction,
 } from '@type-editor/editor-types';
 import type { PmNode } from '@type-editor/model';
+import { findUneditableInlineRange } from '@type-editor/selection-util';
 
 
 // Backspace or deleteContentBackward
@@ -52,6 +53,13 @@ export function stopNativeHorizontalDelete(view: PmEditorView, direction: Direct
 
     // Intercept at block boundaries
     if (view.endOfTextblock(direction === Direction.Forward ? 'forward' : 'backward')) {
+        return true;
+    }
+
+    // Delete an inline uneditable element (e.g. a mark) as a whole instead of leaving it to the browser
+    const uneditable = findUneditableInlineRange(view, $head.pos, direction);
+    if (uneditable) {
+        view.dispatch(state.transaction.delete(uneditable.from, uneditable.to).scrollIntoView());
         return true;
     }
 

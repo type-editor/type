@@ -1,6 +1,5 @@
 import type { PmEditorView, PmTransaction } from '@type-editor/editor-types';
-import type { Attrs, PmNode, ResolvedPos, Slice } from '@type-editor/model';
-import { schema } from '@type-editor/schema';
+import type { Attrs, PmNode, ResolvedPos, Schema, Slice } from '@type-editor/model';
 import { Plugin as PmPlugin, PluginKey } from '@type-editor/state';
 
 import { PLUGIN_KEYS } from './PluginKeys';
@@ -16,7 +15,7 @@ export function createHandleDropFinishedPlugin(): PmPlugin {
     return new PmPlugin({
         key: new PluginKey(PLUGIN_KEYS.DROP_FINISHED),
         props: {
-            handleDropFinished: (_view: PmEditorView,
+            handleDropFinished: (view: PmEditorView,
                                  _event: DragEvent,
                                  slice: Slice,
                                  moved: boolean,
@@ -40,12 +39,12 @@ export function createHandleDropFinishedPlugin(): PmPlugin {
                 // Handle source figure conversion after image removal
                 const sourceFigureStart = data.get('sourceFigureStart') as number | null | undefined;
                 if (data.get('isImageWithCaption') && sourceFigureStart !== null && sourceFigureStart !== undefined) {
-                    convertSourceFigureIfNeeded(transaction, sourceFigureStart);
+                    convertSourceFigureIfNeeded(transaction, sourceFigureStart, view.state.schema);
                 }
 
                 // Handle target paragraph conversion after image insertion
                 if (data.get('isImageWithCaption')) {
-                    convertTargetParagraphIfNeeded(transaction, insertPosition);
+                    convertTargetParagraphIfNeeded(transaction, insertPosition, view.state.schema);
                 }
 
                 return false;
@@ -62,7 +61,8 @@ export function createHandleDropFinishedPlugin(): PmPlugin {
  * @returns The updated transaction
  */
 function convertSourceFigureIfNeeded(transaction: PmTransaction,
-                                     sourceFigureStart: number): PmTransaction {
+                                     sourceFigureStart: number,
+                                     schema: Schema): PmTransaction {
     // Map the source figure position through the deletion
     const mappedFigureStart: number = transaction.mapping.map(sourceFigureStart);
     const $figurePos: ResolvedPos = transaction.doc.resolve(mappedFigureStart);
@@ -72,7 +72,7 @@ function convertSourceFigureIfNeeded(transaction: PmTransaction,
 
     if (figureNode?.type === schema.nodes.figure) {
         // If no images with caption remain, convert figure to paragraph
-        if (!figureHasImageWithCaption(figureNode)) {
+        if (!figureHasImageWithCaption(figureNode, schema)) {
             const figureEnd: number = mappedFigureStart + figureNode.nodeSize;
             const figureAttrs: Attrs = figureNode.attrs;
             transaction.setBlockType(mappedFigureStart, figureEnd, schema.nodes.paragraph, figureAttrs);
@@ -90,7 +90,8 @@ function convertSourceFigureIfNeeded(transaction: PmTransaction,
  * @returns The updated transaction
  */
 function convertTargetParagraphIfNeeded(transaction: PmTransaction,
-                                        insertPosition: number): PmTransaction {
+                                        insertPosition: number,
+                                        schema: Schema): PmTransaction {
     // Resolve the position where we inserted the image
     const $insertPos: ResolvedPos = transaction.doc.resolve(insertPosition);
 
@@ -121,7 +122,7 @@ function convertTargetParagraphIfNeeded(transaction: PmTransaction,
  * @param figureNode - The figure node to examine
  * @returns True if at least one image with caption is found
  */
-function figureHasImageWithCaption(figureNode: PmNode): boolean {
+function figureHasImageWithCaption(figureNode: PmNode, schema: Schema): boolean {
     let hasImageWithCaption = false;
 
     figureNode.descendants((node: PmNode) => {

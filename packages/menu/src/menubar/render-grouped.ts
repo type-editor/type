@@ -16,15 +16,19 @@ import {createHtmlElement} from './util/create-html-element';
  * @param content - A nested array of menu element groups to render
  * @param showLabel - Whether to show labels for menu items (if applicable, e.g. in DropdownMenu)
  * @param isLegacy - Backward compatibility mode
+ * @param hideIfItemsDisabled - Per group (same index as `content`): hide the group (non-legacy only) while any of its items is disabled
  * @returns An object containing the document fragment and an update function
  */
 export function renderGrouped(view: PmEditorView,
                               content: ReadonlyArray<ReadonlyArray<MenuElement>>,
                               showLabel = false,
-                              isLegacy = false) {
+                              isLegacy = false,
+                              hideIfItemsDisabled: ReadonlyArray<boolean | undefined> = []): { dom: DocumentFragment, update: (state: PmEditorState) => boolean, menuItems: Array<HTMLElement> } | null {
     const result: DocumentFragment = document.createDocumentFragment();
 
     const updates: Array<(state: PmEditorState) => boolean> = [];
+    const groupElements: Array<HTMLElement | undefined> = [];
+    const groupHideIfDisabled: Array<boolean> = [];
     const menuItems: Array<HTMLElement> = [];
     const separators: Array<HTMLElement> = [];
     let countItems = 0;
@@ -84,6 +88,8 @@ export function renderGrouped(view: PmEditorView,
 
         if (localUpdates.length) {
             updates.push(combineUpdates(localUpdates, localNodes));
+            groupElements.push(countSubItems ? menuGroup : undefined);
+            groupHideIfDisabled.push(hideIfItemsDisabled[i] === true);
             // Backward compatibility
             if(isLegacy) {
                 if (i < content.length - 1) {
@@ -99,6 +105,14 @@ export function renderGrouped(view: PmEditorView,
 
             for (let i = 0; i < updates.length; i++) {
                 const hasContent: boolean = updates[i](state);
+                const groupElement: HTMLElement | undefined = groupElements[i];
+                if (groupHideIfDisabled[i] && groupElement) {
+                    // Only direct children count: items nested in a dropdown list are handled by the dropdown itself.
+                    // Items can be unavailable either hidden (`select` returned false) or disabled (css class)
+                    const hasDisabledItem: boolean = !hasContent
+                        || groupElement.querySelector(`:scope > .${cssClassProsemirrorMenu}-disabled`) !== null;
+                    groupElement.style.display = hasDisabledItem ? 'none' : '';
+                }
                 // Backward compatibility
                 if(isLegacy) {
                     if (i) {

@@ -21,6 +21,8 @@ import {browser} from '@type-editor/commons';
 import type {PmEditorView, PmSelection, PmTransaction} from '@type-editor/editor-types';
 import type {Mark, Node, ResolvedPos, Slice} from '@type-editor/model';
 
+import {marksOutsideUneditableInline} from '@type-editor/selection-util';
+
 import {isAndroidEnterSuggestionQuirk} from './browser-hacks/is-android-enter-suggestion-quirk';
 import {shouldHandleMobileEnterKey} from './browser-hacks/should-handle-mobile-enter-key';
 import {shouldSuppressSelectionDuringComposition} from './browser-hacks/should-suppress-selection-during-composition';
@@ -235,7 +237,15 @@ export function readDOMChange(view: PmEditorView,
         } else if ($from.parent.child($from.index()).isText && $from.index() === $to.index() - ($to.textOffset ? 0 : 1)) {
             // Both positions in the same text node -- simply insert text
             const text: string = $from.parent.textBetween($from.parentOffset, $to.parentOffset);
-            const deflt = () => createTransactionForDOMChange(view, parse, change, chFrom, chTo, compositionID, view.state.transaction.insertText(text, chFrom, chTo));
+            // Text typed next to an uneditable element must not become part of it
+            const outsideMarks: ReadonlyArray<Mark> | null = chFrom === chTo ? marksOutsideUneditableInline(view, chFrom) : null;
+            const deflt = () => {
+                const insertTransaction: PmTransaction = view.state.transaction;
+                if (outsideMarks) {
+                    insertTransaction.setStoredMarks(outsideMarks);
+                }
+                return createTransactionForDOMChange(view, parse, change, chFrom, chTo, compositionID, insertTransaction.insertText(text, chFrom, chTo));
+            };
             if (!view.someProp('handleTextInput', f => f(view, chFrom, chTo, text, deflt)))
                 {view.dispatch(deflt());}
         } else {

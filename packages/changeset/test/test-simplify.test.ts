@@ -32,6 +32,9 @@ describe("simplifyChanges", () => {
     it("doesn't expand replacements across bracket characters", () => test(
         [[7, 10]], doc(p("one two [SFX] four")), [[5, 10]]));
 
+    it("stops expanding at Chinese word boundaries", () => test(
+        [[1, 2], [4, 8, 4, 5]], doc(p("两只兔子")), [[1, 2], [3, 5]]));
+
     it("treats leaf nodes as non-words", () => test(
         [[2, 3], [6, 7]], doc(p("one", img(), "two")), [[2, 3], [6, 7]]));
 
@@ -39,7 +42,7 @@ describe("simplifyChanges", () => {
         [[2, 3], [7, 8]], doc(p("one"), p("two")), [[2, 3], [7, 8]]));
 
     it("can merge stretches of changes", () => test(
-        [[2, 3], [4, 6], [8, 10], [15, 16]], doc(p("foo bar baz bug ugh")), [[1, 12], [15, 16]]));
+        [[2, 3], [4, 6], [8, 10], [15, 16]], doc(p("foobarbazbugughquux")), [[1, 20]]));
 
     it("handles realistic word updates", () => test(
         [[8, 8, 8, 11], [10, 15, 13, 17]], doc(p("chonic condition")), [[8, 15, 8, 17]]));

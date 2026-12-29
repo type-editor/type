@@ -1,6 +1,5 @@
 import type { Command, DispatchFunction, PmEditorState, PmTransaction } from '@type-editor/editor-types';
 import { type Mark, type MarkType, type NodeType } from '@type-editor/model';
-import { schema } from '@type-editor/schema';
 
 import { isCodeBlock } from './util/is-code-block';
 
@@ -54,9 +53,11 @@ export type AutoLinkTriggerKey = 'Enter' | 'Space';
  * - Returns `false` for Space key (to allow default behavior)
  */
 export function autoLink(keyType: AutoLinkTriggerKey,
-                         linkMarkType: MarkType = schema.marks.link,
-                         codeNodeType: NodeType = schema.nodes.code_block): Command {
+                         explicitLinkMarkType?: MarkType,
+                         explicitCodeNodeType?: NodeType): Command {
     return (state: PmEditorState, dispatch?: DispatchFunction): boolean => {
+        const linkMarkType: MarkType | undefined = explicitLinkMarkType === undefined ? state.schema.marks.link : explicitLinkMarkType;
+        const codeNodeType: NodeType | undefined = explicitCodeNodeType === undefined ? state.schema.nodes.code_block : explicitCodeNodeType;
         if (!linkMarkType) {
             return false;
         }

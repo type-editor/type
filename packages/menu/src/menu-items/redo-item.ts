@@ -1,7 +1,7 @@
 import type {PmEditorState} from '@type-editor/editor-types';
 import {redo} from '@type-editor/history';
 
-import {icons} from '../menubar/icons/icons';
+import {icons} from '../icons/icons';
 import {MenuItem} from '../menubar/MenuItem';
 
 /**

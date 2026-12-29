@@ -6,6 +6,7 @@ import {expandToWordBoundaries} from './expand-to-word-boundaries';
 import {fillChange} from './fill-change';
 import {getText} from './get-text';
 import {hasWordBoundary} from './has-word-boundary';
+import {segmentWords} from './segment';
 
 
 /**
@@ -31,6 +32,7 @@ export function simplifyAdjacentChanges(changes: ReadonlyArray<Change>,
     const contextStart: number = Math.max(0, changes[from].fromB - MAX_SIMPLIFY_DISTANCE);
     const contextEnd: number = Math.min(doc.content.size, changes[to - 1].toB + MAX_SIMPLIFY_DISTANCE);
     const text: string = getText(doc.content, contextStart, contextEnd);
+    const segments = segmentWords(text);
 
     for (let i = from; i < to; i++) {
         const groupStartIndex: number = i;
@@ -47,8 +49,10 @@ export function simplifyAdjacentChanges(changes: ReadonlyArray<Change>,
                 text,
                 contextStart,
                 lastChange.toB,
+                lastChange.fromB === lastChange.toB,
                 nextChange.fromB,
-                contextEnd
+                nextChange.fromB === nextChange.toB,
+                segments
             );
 
             if (hasWindowBoundary) {
@@ -75,7 +79,8 @@ export function simplifyAdjacentChanges(changes: ReadonlyArray<Change>,
                 contextStart,
                 contextEnd,
                 changes[groupStartIndex].fromB,
-                changes[i].toB
+                changes[i].toB,
+                segments
             );
 
             // Create a merged change covering the expanded range

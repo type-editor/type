@@ -11,25 +11,25 @@
     --text-color: #121212;
     --font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-    --background-color-menubar: transparent;
-    --text-color-menubar: #666666;
-    --border-top-color-menubar: #transparent;
-    --border-bottom-color-menubar: #ECECEC;
-    --border-top-width-menubar: 0;
+    --background-color-menubar: #f7f7f7;
+    --text-color-menubar: #3e3e3e;
+    --border-top-color-menubar: #ececec;
+    --border-bottom-color-menubar: #ececec;
+    --border-top-width-menubar: 1px;
     --border-bottom-width-menubar: 1px;
 
     --background-color-dropdown: #ffffff;
-    --text-color-dropdown: #666666;
+    --text-color-dropdown: #3e3e3e;
     --border-color-dropdown: #dedede;
 
     --background-color-dropdown-item-hover: #f2f2f2;
 
     /* SVG icon colors */
-    --fill-color-menu-icon: #666666;
-    --fill-color-menu-icon-active: #000000;
-    --background-color-menu-icon-active: #EAEAEA;
+    --fill-color-menu-icon: #3e3e3e;
+    --fill-color-menu-icon-active: rgb(255, 255, 255);
+    --background-color-menu-icon-active: rgb(40, 40, 40);
 
-    --link-color: #33aaff;
+    --link-color: #337ab7;
     --background-color-pre: #ebebeb;
     --border-color-pre: 1px solid #dcdcdc;
     --background-color-mark: #fae59b;
@@ -42,7 +42,7 @@
     :root {
         /*--background-color: #1f1f1f;*/
         /*--background-color: rgb(14 14 14);*/
-        --background-color: rgb(30, 30, 32);
+        --background-color: rgb(31, 31, 31);
         /*--background-color: rgb(19, 20, 23);*/
         /*--text-color: #e8e8e8;*/
         --text-color: rgb(251, 251,251);
@@ -1034,7 +1034,7 @@ html[dir=rtl] .ProseMirror ol[style*="text-align: center"] li {
     position: absolute;
     top: -2px;
     width: 20px;
-    border-top: 1px solid black;
+    border-top: 1px solid currentColor;
     animation: ProseMirror-cursor-blink 1.1s steps(2, start) infinite;
 }
 
@@ -1110,6 +1110,56 @@ img.ProseMirror-separator {
 }
 
 
+/* TABLES */
+.ProseMirror table {
+    border: 1px solid var(--border-color-table, #ccc);
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.ProseMirror table {
+    width: 100%;
+    max-width: 100%;
+}
+
+.ProseMirror table th,
+.ProseMirror table td  {
+    border: 1px solid var(--border-color-table, #ccc);
+    padding: 0.2rem;
+    text-align: left;
+    vertical-align: top;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.ProseMirror .column-resize-handle {
+    position: absolute;
+    right: -2px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    z-index: 20;
+    background-color: #adf;
+    pointer-events: none;
+}
+.ProseMirror.resize-cursor {
+    cursor: ew-resize;
+    cursor: col-resize;
+}
+/* Give selected cells a blue overlay */
+.ProseMirror .selectedCell:after {
+    z-index: 2;
+    position: absolute;
+    content: '';
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(200, 200, 255, 0.4);
+    pointer-events: none;
+}
+
+
 @media (max-width: 600px) {
     .ProseMirror {
         padding: 0.5rem;
@@ -1144,4 +1194,84 @@ img.ProseMirror-separator {
         pointer-events: none;
         background: linear-gradient(to right, rgb(0 0 0 / 0), var(--background-color-menubar) 75%);
     }
+}
+
+
+/* Mention plugin */
+
+:root {
+    --background-color-mention-popup: #ffffff;
+    --text-color-mention-popup: #333333;
+    --border-color-mention-popup: #dedede;
+    --background-color-mention-item-hover: #f2f2f2;
+    --background-color-mention-item-selected: #d9ebff;
+    --background-color-mention: #e6f1ff;
+    --text-color-mention: #0b5cad;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-color-mention-popup: #303030;
+        --text-color-mention-popup: #efefef;
+        --border-color-mention-popup: #393939;
+        --background-color-mention-item-hover: #3a3a3a;
+        --background-color-mention-item-selected: #4a3a6e;
+        --background-color-mention: #2c3e57;
+        --text-color-mention: #8ec1ff;
+    }
+}
+
+.ProseMirror .mention {
+    background-color: var(--background-color-mention);
+    color: var(--text-color-mention);
+    border-radius: 4px;
+    padding: 0 3px;
+    white-space: nowrap;
+}
+
+.ProseMirror-mention-popup {
+    position: fixed;
+    z-index: 1000;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    min-width: 160px;
+    max-width: 320px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background-color: var(--background-color-mention-popup);
+    color: var(--text-color-mention-popup);
+    border: 1px solid var(--border-color-mention-popup);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-family: var(--font-family-sans-serif);
+}
+
+.ProseMirror-mention-item {
+    box-sizing: border-box;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ProseMirror-mention-item:hover {
+    background-color: var(--background-color-mention-item-hover);
+}
+
+.ProseMirror-mention-item.selected {
+    background-color: var(--background-color-mention-item-selected);
+}
+
+.ProseMirror-mention-item.ProseMirror-mention-no-match {
+    cursor: default;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.ProseMirror-mention-item.ProseMirror-mention-no-match:hover {
+    background-color: transparent;
 }

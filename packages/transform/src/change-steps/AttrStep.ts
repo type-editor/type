@@ -1,5 +1,5 @@
 import type {AttrValue, Mappable, MapResult} from '@type-editor/editor-types';
-import {type AttrsObject, Fragment, type PmNode, type Schema, Slice} from '@type-editor/model';
+import {type AttrsObject, Fragment, type PmNode, type Schema, Slice, ValidationError} from '@type-editor/model';
 
 import {StepMap} from '../change-map/StepMap';
 import type {AttrStepJson} from '../types/json/AttrStepJson';
@@ -91,9 +91,17 @@ export class AttrStep extends Step {
         }
 
         attrs[this.attr] = this.value;
-        const updated: PmNode = node.type.create(attrs, null, node.marks);
+        let updated: PmNode;
+        try {
+            updated = node.type.create(attrs, null, node.marks);
+        } catch (e) {
+            if (!(e instanceof ValidationError)) {
+                throw e;
+            }
+            return StepResult.fail(e.message);
+        }
 
-        const slice: Slice = new Slice(Fragment.from(updated), 0, node.isLeaf ? 0 : 1);
+        const slice: Slice = new Slice(Fragment.from(updated), 0, updated.isLeaf ? 0 : 1);
         return StepResult.fromReplace(doc, this.pos, this.pos + 1, slice);
     }
 

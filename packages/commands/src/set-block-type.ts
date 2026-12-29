@@ -79,7 +79,6 @@ export function setBlockType(nodeType: NodeType,
         }
 
         dispatch(transaction.scrollIntoView());
-        console.log(transaction.getUpdated());
         return transaction.getUpdated() > 0;
     };
 }

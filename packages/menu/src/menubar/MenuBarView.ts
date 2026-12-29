@@ -1,12 +1,12 @@
 import {browser} from '@type-editor/commons';
 import type { PmEditorState, PmEditorView, PmSelection } from '@type-editor/editor-types';
+import type { PmNode } from '@type-editor/model';
 
 import {cssClassProsemirrorMenubar} from '../css-classes';
 import type {MenuBarOptions} from '../types/MenuBarOptions';
 import {renderGrouped} from './render-grouped';
 import {createHtmlElement} from './util/create-html-element';
 import { WcagKeyNavUtil } from './WcagKeyNavUtil';
-import type { PmNode } from '@type-editor/model';
 
 
 /**
@@ -95,7 +95,7 @@ export class MenuBarView {
         }
         this.wrapper.appendChild(editorView.dom);
 
-        const items = renderGrouped(this.editorView, this.options.content, this.options.showLabel, this.options.isLegacy);
+        const items = renderGrouped(this.editorView, this.options.content, this.options.showLabel, this.options.isLegacy, this.options.hideIfItemsDisabled);
 
         if(items) {
             const { dom, update, menuItems } = items;
@@ -141,7 +141,7 @@ export class MenuBarView {
     public update(): void {
         // Rebuild menu if root document changed (e.g., shadow DOM updates)
         if (this.editorView.root !== this.root) {
-            const items = renderGrouped(this.editorView, this.options.content, this.options.showLabel);
+            const items = renderGrouped(this.editorView, this.options.content, this.options.showLabel, this.options.isLegacy, this.options.hideIfItemsDisabled);
             if (items) {
                 const { dom, update } = items;
                 this.contentUpdate = update;

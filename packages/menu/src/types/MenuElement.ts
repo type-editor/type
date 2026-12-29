@@ -19,7 +19,12 @@ export interface MenuElement {
      * @param showLabel - Whether to show the label (if applicable, e.g. in DropdownMenu)
      * @param isLegacy - Backward compatibility mode
      * @param parentMenuElement - The parent menu element to notify of updates of child elements (especially in dropdown menus)
+     * @param updateReturnEnabledState - Whether to update and return the enabled state
      * @returns An object containing the DOM element and an update function
      */
-    render(view: PmEditorView, showLabel?: boolean, isLegacy?: boolean, parentMenuElement?: ParentMenuElement): { dom: HTMLElement, update: (state: PmEditorState) => boolean; };
+    render(view: PmEditorView,
+           showLabel?: boolean,
+           isLegacy?: boolean,
+           parentMenuElement?: ParentMenuElement,
+           updateReturnEnabledState?: boolean): { dom: HTMLElement, update: (state: PmEditorState) => boolean; };
 }

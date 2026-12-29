@@ -1,6 +1,6 @@
 import type {AttrValue, Mappable} from '@type-editor/editor-types';
 import type {AttrsObject, Schema} from '@type-editor/model';
-import {type PmNode} from '@type-editor/model';
+import {type PmNode, ValidationError} from '@type-editor/model';
 
 import {StepMap} from '../change-map/StepMap';
 import type {AttrStepJson} from '../types/json/AttrStepJson';
@@ -78,7 +78,15 @@ export class DocAttrStep extends Step {
         }
 
         attrs[this.attr] = this.value;
-        const updated: PmNode = doc.type.create(attrs, doc.content, doc.marks);
+        let updated: PmNode;
+        try {
+            updated = doc.type.create(attrs, doc.content, doc.marks);
+        } catch (e) {
+            if (!(e instanceof ValidationError)) {
+                throw e;
+            }
+            return StepResult.fail(e.message);
+        }
         return StepResult.ok(updated);
     }
 

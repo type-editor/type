@@ -7,13 +7,13 @@ import {
 import type { PmEditorView } from '@type-editor/dropcursor';
 import type { DispatchFunction, PmEditorState } from '@type-editor/editor-types';
 import type { Attrs, Mark, MarkType, NodeType } from '@type-editor/model';
-import { schema } from '@type-editor/schema';
 
-import { icons } from '../menubar/icons/icons';
+import { icons } from '../icons/icons';
 import { MenuItem } from '../menubar/MenuItem';
 import { documentIsNotEmpty } from './util/document-is-not-empty';
 import { EditDialog } from './util/EditDialog';
 import { isSelectionLengthInRange } from './util/is-len-in-range';
+import { markTypeOf, schemaBoundItem } from './util/schema-bound-item';
 
 /**
  * Represents the attributes of a link mark in the editor.
@@ -62,31 +62,34 @@ const DIALOG_IDS = {
  * ```
  */
 export function linkItem(title = 'Link',
-                         linkMarkType: MarkType = schema.marks.link,
-                         codeBlockNodeType: NodeType = schema.nodes.code_block): MenuItem {
-    return new MenuItem({
-        title,
-        label: title,
-        run: (state: PmEditorState, dispatch: DispatchFunction, editorView: PmEditorView): boolean => {
+                         explicitLinkMarkType?: MarkType,
+                         codeBlockNodeType?: NodeType): MenuItem {
+    return schemaBoundItem({ title, label: title, icon: icons.link }, (schema) => {
+        const linkMarkType: MarkType | undefined = markTypeOf(schema, 'link', explicitLinkMarkType);
+        if (!linkMarkType) {
+            return null;
+        }
+        return {
+            run: (state: PmEditorState, dispatch: DispatchFunction, editorView: PmEditorView): boolean => {
 
-            const dialog = new EditDialog();
-            const currentLink = retrieveSelectedLink(state, linkMarkType);
+                const dialog = new EditDialog();
+                const currentLink = retrieveSelectedLink(state, linkMarkType);
 
-            createLinkDialogForm(dialog, editorView, currentLink);
+                createLinkDialogForm(dialog, editorView, currentLink);
 
-            attachFormSubmitHandler(dialog, currentLink, linkMarkType, state, dispatch, editorView);
+                attachFormSubmitHandler(dialog, currentLink, linkMarkType, state, dispatch, editorView);
 
-            if (currentLink) {
-                attachOpenLinkHandler(dialog, currentLink);
-                attachRemoveLinkHandler(dialog, linkMarkType, state, dispatch, editorView);
-            }
+                if (currentLink) {
+                    attachOpenLinkHandler(dialog, currentLink);
+                    attachRemoveLinkHandler(dialog, linkMarkType, state, dispatch, editorView);
+                }
 
-            return true;
-        },
+                return true;
+            },
 
-        enable: (state: PmEditorState): boolean => documentIsNotEmpty(state) && isSelectionLengthInRange(state, 500, 0) && !isCodeBlock(state, codeBlockNodeType) && (!!findLinkMark(state, linkMarkType) || !state.selection.empty),
-        active: (state: PmEditorState): boolean => !!findLinkMark(state, linkMarkType),
-        icon: icons.link,
+            enable: (state: PmEditorState): boolean => documentIsNotEmpty(state) && !state.doc.rangeHasUneditableMark(state.selection.from, state.selection.to) && isSelectionLengthInRange(state, 500, 0) && !isCodeBlock(state, codeBlockNodeType) && (!!findLinkMark(state, linkMarkType) || !state.selection.empty),
+            active: (state: PmEditorState): boolean => !!findLinkMark(state, linkMarkType),
+        };
     });
 }
 

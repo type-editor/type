@@ -1,6 +1,5 @@
 import type { PmEditorView } from '@type-editor/editor-types';
-import type { PmNode, ResolvedPos, Slice } from '@type-editor/model';
-import { schema } from '@type-editor/schema';
+import type { PmNode, ResolvedPos, Schema, Slice } from '@type-editor/model';
 import { Plugin as PmPlugin, PluginKey } from '@type-editor/state';
 
 import { PLUGIN_KEYS } from './PluginKeys';
@@ -16,7 +15,7 @@ export function createHandleDropPlugin(editorView: PmEditorView): PmPlugin {
     return new PmPlugin({
         key: new PluginKey(PLUGIN_KEYS.DROP_START),
         props: {
-            handleDrop: (_view: PmEditorView,
+            handleDrop: (view: PmEditorView,
                          _event: DragEvent,
                          slice: Slice,
                          moved: boolean,
@@ -28,7 +27,7 @@ export function createHandleDropPlugin(editorView: PmEditorView): PmPlugin {
                 }
 
                 const firstChild: PmNode = slice.content.firstChild;
-                const isImage: boolean = slice.content.childCount === 1 && firstChild.type === schema.nodes.image;
+                const isImage: boolean = slice.content.childCount === 1 && firstChild.type === view.state.schema.nodes.image;
 
                 if (!isImage) {
                     return false;
@@ -44,7 +43,7 @@ export function createHandleDropPlugin(editorView: PmEditorView): PmPlugin {
 
                     // Find the wrapping figure position if needed
                     const $sourcePos: ResolvedPos = editorView.state.doc.resolve(editorView.state.selection.from);
-                    const sourceFigureStart = findWrappingFigurePosition($sourcePos);
+                    const sourceFigureStart = findWrappingFigurePosition($sourcePos, view.state.schema);
                     data.set('sourceFigureStart', sourceFigureStart);
 
                 }
@@ -61,7 +60,7 @@ export function createHandleDropPlugin(editorView: PmEditorView): PmPlugin {
  * @param $sourcePos - The resolved position to search from
  * @returns The position before the figure node, or null if not found
  */
-function findWrappingFigurePosition($sourcePos: ResolvedPos): number | null {
+function findWrappingFigurePosition($sourcePos: ResolvedPos, schema: Schema): number | null {
     for (let depth = $sourcePos.depth; depth > 0; depth--) {
         if ($sourcePos.node(depth).type === schema.nodes.figure) {
             return $sourcePos.before(depth);

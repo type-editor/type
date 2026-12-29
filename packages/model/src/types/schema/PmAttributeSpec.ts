@@ -16,8 +16,8 @@ export interface PmAttributeSpec {
      * A function or type name used to validate values of this
      * attribute. This will be used when deserializing the attribute
      * from JSON, and when running [`Node.check`](#model.Node.check).
-     * When a function, it should raise an exception if the value isn't
-     * of the expected type or shape. When a string, it should be a
+     * When a function, it should raise an exception of type
+     * `ValidationError` if the value isn't of the expected type or shape. When a string, it should be a
      * `|`-separated string of primitive types (`'number'`, `'string'`,
      * `'boolean'`, `'null'`, and `'undefined'`), and the library will
      * raise an error when the value is not one of those types.

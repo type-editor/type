@@ -648,6 +648,28 @@ export class Node implements PmElement {
     }
 
     /**
+     * Check whether the given range contains content that has a mark whose
+     * spec is flagged as `uneditable`. The formatting of such content must not
+     * be changed.
+     *
+     * @param from The start of the range.
+     * @param to The end of the range.
+     * @returns `true` if an uneditable mark is found in the range.
+     */
+    public rangeHasUneditableMark(from: number, to: number): boolean {
+        let found = false;
+        if (to > from) {
+            this.nodesBetween(from, to, (node: Node): boolean => {
+                if (node.marks.some((mark: Mark): boolean => mark.type.spec.uneditable === true)) {
+                    found = true;
+                }
+                return !found;
+            });
+        }
+        return found;
+    }
+
+    /**
      * Return a string representation of this node for debugging purposes.
      */
     public toString(): string {

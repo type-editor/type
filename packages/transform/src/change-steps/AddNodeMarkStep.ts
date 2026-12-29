@@ -81,7 +81,7 @@ export class AddNodeMarkStep extends Step {
         }
         const updated: PmNode = node.type.create(node.attrs, null, this.mark.addToSet(node.marks));
         const fragment: Fragment = Fragment.from(updated);
-        const slice: Slice = new Slice(fragment, 0, node.isLeaf ? 0 : 1);
+        const slice: Slice = new Slice(fragment, 0, updated.isLeaf ? 0 : 1);
         return StepResult.fromReplace(doc, this.pos, this.pos + 1, slice);
     }
 

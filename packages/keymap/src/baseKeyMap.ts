@@ -41,7 +41,9 @@ import {
 import { browser } from '@type-editor/commons';
 import type { Command } from '@type-editor/editor-types';
 import { redo, undo } from '@type-editor/history';
-import { liftListItem, schema, sinkListItem, splitListItem, wrapInList } from '@type-editor/schema';
+import { liftListItem, sinkListItem, splitListItem, wrapInList } from '@type-editor/schema';
+
+import { withMarkType, withNodeType } from './schema-commands';
 
 export const pcBaseKeymap: Record<string, Command> = {
 
@@ -49,60 +51,60 @@ export const pcBaseKeymap: Record<string, Command> = {
     'Space': autoLink('Space'),
 
     // Bold, Italic, ...
-    'Meta-b': toggleMark(schema.marks.strong),
-    'Meta-i': toggleMark(schema.marks.em),
-    'Meta-u': toggleMark(schema.marks.underline),
-    'Meta-s': toggleMark(schema.marks.strikethrough),
-    'Meta-h': toggleMark(schema.marks.highlight),
+    'Meta-b': withMarkType('strong', (t) => toggleMark(t)),
+    'Meta-i': withMarkType('em', (t) => toggleMark(t)),
+    'Meta-u': withMarkType('underline', (t) => toggleMark(t)),
+    'Meta-s': withMarkType('strikethrough', (t) => toggleMark(t)),
+    'Meta-h': withMarkType('highlight', (t) => toggleMark(t)),
 
     // Subscript, superscript
-    'Meta-,': toggleMark(schema.marks.subscript),
-    'Meta-.': toggleMark(schema.marks.superscript),
+    'Meta-,': withMarkType('subscript', (t) => toggleMark(t)),
+    'Meta-.': withMarkType('superscript', (t) => toggleMark(t)),
 
     // Alignment
-    'Meta-Shift-l': setBlockType(schema.nodes.paragraph, { textAlign: 'left' }),
-    'Meta-shift-e': setBlockType(schema.nodes.paragraph, { textAlign: 'center' }),
-    'Meta-shift-r': setBlockType(schema.nodes.paragraph, { textAlign: 'right' }),
-    'Meta-Shift-j': setBlockType(schema.nodes.paragraph, { textAlign: 'justify' }),
+    'Meta-Shift-l': withNodeType('paragraph', (t) => setBlockType(t, { textAlign: 'left' })),
+    'Meta-shift-e': withNodeType('paragraph', (t) => setBlockType(t, { textAlign: 'center' })),
+    'Meta-shift-r': withNodeType('paragraph', (t) => setBlockType(t, { textAlign: 'right' })),
+    'Meta-Shift-j': withNodeType('paragraph', (t) => setBlockType(t, { textAlign: 'justify' })),
 
     // Clear text format
     'Meta-Alt-0': clearTextFormatting,
 
     // Headings
-    'Meta-Alt-1': setBlockType(schema.nodes.heading, {level: 1}),
-    'Meta-Alt-2': setBlockType(schema.nodes.heading, {level: 2}),
-    'Meta-Alt-3': setBlockType(schema.nodes.heading, {level: 3}),
-    'Meta-Alt-4': setBlockType(schema.nodes.heading, {level: 4}),
-    'Meta-Alt-5': setBlockType(schema.nodes.heading, {level: 5}),
-    'Meta-Alt-6': setBlockType(schema.nodes.heading, {level: 6}),
+    'Meta-Alt-1': withNodeType('heading', (t) => setBlockType(t, {level: 1})),
+    'Meta-Alt-2': withNodeType('heading', (t) => setBlockType(t, {level: 2})),
+    'Meta-Alt-3': withNodeType('heading', (t) => setBlockType(t, {level: 3})),
+    'Meta-Alt-4': withNodeType('heading', (t) => setBlockType(t, {level: 4})),
+    'Meta-Alt-5': withNodeType('heading', (t) => setBlockType(t, {level: 5})),
+    'Meta-Alt-6': withNodeType('heading', (t) => setBlockType(t, {level: 6})),
 
     // List
-    'Meta-Shift-7': wrapInList(schema.nodes.ordered_list),
-    'Meta-Shift-8': wrapInList(schema.nodes.bullet_list),
+    'Meta-Shift-7': withNodeType('ordered_list', (t) => wrapInList(t)),
+    'Meta-Shift-8': withNodeType('bullet_list', (t) => wrapInList(t)),
 
     // Quote
-    'Meta-Shift-b': wrapIn(schema.nodes.blockquote),
+    'Meta-Shift-b': withNodeType('blockquote', (t) => wrapIn(t)),
 
     // Code
-    'Meta-e': toggleMark(schema.marks.code),
-    'Meta-Alt-c': setBlockType(schema.nodes.code_block),
+    'Meta-e': withMarkType('code', (t) => toggleMark(t)),
+    'Meta-Alt-c': withNodeType('code_block', (t) => setBlockType(t)),
 
     // Undo / Redo
     // Undo / Redo
     'Meta-z': undo,
     'Shift-Meta-z': redo,
     
-    'Enter': chainCommands(autoLink('Enter'), splitListItem(schema.nodes.list_item), newlineInCode, createParagraphNear, liftEmptyBlock, splitBlock),
-    'Mod-Enter': chainCommands(exitCode, insertHardBreak(schema.nodes.hard_break)),
-    'Shift-Enter': chainCommands(exitCode, insertHardBreak(schema.nodes.hard_break)),
+    'Enter': chainCommands(autoLink('Enter'), withNodeType('list_item', (t) => splitListItem(t)), newlineInCode, createParagraphNear, liftEmptyBlock, splitBlock),
+    'Mod-Enter': chainCommands(exitCode, withNodeType('hard_break', (t) => insertHardBreak(t))),
+    'Shift-Enter': chainCommands(exitCode, withNodeType('hard_break', (t) => insertHardBreak(t))),
     'Backspace': chainCommands(autoDeleteLink('Backspace'), backspace),
     'Mod-Backspace': backspace,
     'Shift-Backspace': backspace,
     'Delete': chainCommands(autoDeleteLink('Delete'), del),
     'Mod-Delete': del,
     'Mod-a': selectAll,
-    'Tab': sinkListItem(schema.nodes.list_item),
-    'Shift-Tab': liftListItem(schema.nodes.list_item),
+    'Tab': withNodeType('list_item', (t) => sinkListItem(t)),
+    'Shift-Tab': withNodeType('list_item', (t) => liftListItem(t)),
     'ArrowLeft': selectHorizontallyBackward,
     'ArrowRight': selectHorizontallyForward,
     'ArrowUp': selectVerticallyUp,

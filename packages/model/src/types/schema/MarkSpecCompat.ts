@@ -21,6 +21,14 @@ export interface MarkSpecCompat {
     inclusive?: boolean;
 
     /**
+     * Marks content as not editable, e.g. when the mark is rendered with
+     * `contenteditable="false"`. The formatting of content that has such a mark
+     * can't be changed by the formatting commands (like `toggleMark` or
+     * `clearTextFormatting`). Defaults to false.
+     */
+    uneditable?: boolean;
+
+    /**
      * Determines which other marks this mark can coexist with. Should
      * be a space-separated strings naming other marks or groups of marks.
      * When a mark is [added](#model.Mark.addToSet) to a set, all marks

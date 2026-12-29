@@ -15,6 +15,13 @@ const TAP_MAX_DURATION = 400;
 const TAP_MAX_MOVEMENT = 10;
 const MOUSE_LEFT_BUTTON = 0;
 
+export function getClickType(event: MouseEvent): ClickType {
+    if (event.detail >= 3) {
+        return 'tripleClick';
+    }
+    return event.detail === 2 ? 'doubleClick' : 'singleClick';
+}
+
 /**
  * Handles mousedown events. Detects single/double/triple clicks and
  * initiates mouse selection or drag operations.
@@ -41,21 +48,16 @@ export function mouseDownHandler(view: PmEditorView, event: MouseEvent): boolean
         return false;
     }
 
-    let type: ClickType = 'singleClick';
-    if (event.detail >= 3) {
-        type = 'tripleClick';
-    } else if (event.detail === 2) {
-        type = 'doubleClick';
-    }
-
     view.input.mouseDown?.done();
+
+    const type = getClickType(event);
 
     const pos = view.posAtCoords(coords);
     if (!pos) {
         return false;
     }
 
-    if (event.button === MOUSE_LEFT_BUTTON) {
+    if (event.button === MOUSE_LEFT_BUTTON && view.editable) {
         if (!view.hasFocus()) {
             focusPreventScroll(view.dom);
             const active = view.root.activeElement;
@@ -70,6 +72,20 @@ export function mouseDownHandler(view: PmEditorView, event: MouseEvent): boolean
         }
     } else {
         setSelectionOrigin(view, 'pointer');
+    }
+    return false;
+}
+
+/**
+ * Handles click events in uneditable editors, where native mouse selection
+ * is left alone but click handlers still run.
+ */
+export function clickHandler(view: PmEditorView, event: MouseEvent): boolean {
+    if (!view.editable) {
+        const pos = view.posAtCoords({left: event.clientX, top: event.clientY});
+        if (pos && runClickHandlers(view, getClickType(event), pos.pos, pos.inside, event, false)) {
+            event.preventDefault();
+        }
     }
     return false;
 }

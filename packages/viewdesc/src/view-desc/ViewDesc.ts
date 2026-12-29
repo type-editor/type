@@ -1194,8 +1194,8 @@ export class ViewDesc extends AbstractViewDesc implements PmViewDesc {
                               head: number,
                               view: PmEditorView,
                               force: boolean): void {
-        let anchorDOM = this.domFromPos(anchor, anchor ? -1 : 1);
-        let headDOM = head === anchor ? anchorDOM : this.domFromPos(head, head ? -1 : 1);
+        let anchorDOM = this.liftOutOfUneditable(this.domFromPos(anchor, anchor ? -1 : 1));
+        let headDOM = head === anchor ? anchorDOM : this.liftOutOfUneditable(this.domFromPos(head, head ? -1 : 1));
 
         const domSelection: Selection = (view.root as Document).getSelection();
         const domSelectionRange: DOMSelectionRange = view.domSelectionRange();
@@ -1218,6 +1218,40 @@ export class ViewDesc extends AbstractViewDesc implements PmViewDesc {
         }
 
         this.applyDOMSelection(domSelection, anchorDOM, headDOM, anchor, head, kludgeResult.brKludge);
+    }
+
+    /**
+     * A caret at the very start or end of an inline `contenteditable="false"` element
+     * (e.g. a mark) is invisible. Moves such a DOM position just outside the element.
+     */
+    private liftOutOfUneditable(pos: { node: Node, offset: number }): { node: Node, offset: number } {
+        const root: Node = this._contentDOM ?? this._dom;
+        const isUneditable = (n: Node): boolean => n.nodeType === ELEMENT_NODE
+            && (n as HTMLElement).getAttribute('contenteditable') === 'false';
+
+        let atStart: boolean = pos.offset === 0;
+        let atEnd: boolean = pos.offset === nodeSize(pos.node);
+        let scan: Node = pos.node;
+        let uneditable: Node | null = null;
+
+        while (scan && scan !== root) {
+            if (isUneditable(scan)) {
+                uneditable = scan;
+                break;
+            }
+            const parent: Node | null = scan.parentNode;
+            if (!parent) {
+                return pos;
+            }
+            atStart = atStart && parent.firstChild === scan;
+            atEnd = atEnd && parent.lastChild === scan;
+            scan = parent;
+        }
+
+        if (!uneditable || !uneditable.parentNode || (!atStart && !atEnd)) {
+            return pos;
+        }
+        return {node: uneditable.parentNode, offset: domIndex(uneditable) + (atStart ? 0 : 1)};
     }
 
     /**

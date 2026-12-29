@@ -228,7 +228,12 @@ export class EditorState implements PmEditorState {
         }
 
         const stateConfig: EditorStateConfiguration = EditorState.createConfig(config.schema, config.plugins);
-        const doc: PmNode | undefined = json.doc ? PmNode.fromJSON(config.schema, json.doc) : undefined;
+        let doc: PmNode | undefined = json.doc ? PmNode.fromJSON(config.schema, json.doc) : undefined;
+
+        // A doc without content is invalid if the schema requires some, so fill in the required content
+        if (doc && !doc.content.size && !doc.type.validContent(doc.content)) {
+            doc = doc.type.createAndFill(doc.attrs, null, doc.marks) ?? doc;
+        }
         const initStateConfig: EditorStateDto = {
             doc,
             selection: json.selection && doc ? Selection.fromJSON(doc, json.selection) : undefined,

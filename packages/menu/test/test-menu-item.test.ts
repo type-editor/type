@@ -3,7 +3,7 @@ import ist from 'ist';
 import {doc, h1, p, schema} from '@type-editor/test-builder';
 import {EditorState} from '@type-editor/state';
 import type {PmEditorView} from "@type-editor/editor-types";
-import {icons} from "@src/menubar/icons/icons";
+import {icons} from "@src/icons/icons";
 import {MenuItem} from "@src/menubar/MenuItem";
 import {wrapItem} from "@src/menu-items/util/wrap-item";
 import {blockTypeItem} from "@src/menu-items/util/block-type-item";

@@ -94,6 +94,48 @@ export const inlineElements: Record<string, NodeSpec> = {
     } as NodeSpec,
 
     /**
+     * A non-editable mention of a user, e.g. `@Username`.
+     */
+    mention: {
+        attrs: {
+            id: { default: null },
+            label: { default: '' },
+            triggerChar: { default: '@' },
+        },
+        inline: true,
+        group: 'inline',
+        atom: true,
+        selectable: false,
+        parseDOM: [
+            {
+                tag: 'span[data-type="mention"]',
+                getAttrs: (htmlElement: HTMLElement): { id: string; label: string; triggerChar: string } => {
+                    const triggerChar: string = htmlElement.getAttribute('data-mention-trigger-char') ?? '@';
+                    const text: string = htmlElement.textContent ?? '';
+                    return {
+                        id: htmlElement.getAttribute('data-mention-id'),
+                        label: text.startsWith(triggerChar) ? text.slice(triggerChar.length) : text,
+                        triggerChar,
+                    };
+                },
+            },
+        ],
+        toDOM(node: PmNode): DOMOutputSpecArray {
+            const { id, label, triggerChar } = node.attrs;
+            return ['span', {
+                class: 'mention',
+                'data-type': 'mention',
+                'data-mention-id': id,
+                'data-mention-trigger-char': triggerChar,
+                contenteditable: 'false',
+            }, `${triggerChar}${label}`];
+        },
+        leafText(node: PmNode): string {
+            return `${node.attrs.triggerChar}${node.attrs.label}`;
+        },
+    } as NodeSpec,
+
+    /**
      * A hard line break, represented in the DOM as `<br>`.
      */
     hard_break: {

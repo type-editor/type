@@ -2,7 +2,7 @@ export {Dropdown} from './menubar/dropdown/Dropdown';
 export {DropdownLegacy} from './menubar/dropdown/DropdownLegacy';
 export {DropdownSubmenu} from './menubar/dropdown/DropdownSubmenu';
 // Icons
-export {icons} from './menubar/icons/icons';
+export {icons} from './icons/icons';
 // Menubar Plugin
 export {menuBarPlugin} from './menu-bar-plugin';
 export {menuBarPlugin as menuBar} from './menu-bar-plugin';

@@ -290,7 +290,8 @@ function posFromCaret(view: PmEditorView,
  * @returns The document position
  */
 function posFromElement(view: PmEditorView, element: HTMLElement, coords: Coords): PosWithAffinity {
-    const { node, offset } = findOffsetInNode(element, coords);
+    const desc: NodeViewDesc | undefined = ViewDescUtil.nearestNodeViewDesc(view.docView, element);
+    const { node, offset } = findOffsetInNode(desc ? desc.dom as HTMLElement : view.dom, coords);
     let bias = -1;
     if (node.nodeType === ELEMENT_NODE && !node.firstChild) {
         const rect: DOMRect = (node as HTMLElement).getBoundingClientRect();
@@ -555,6 +556,9 @@ function findOffsetInText(node: Text, coords: Coords): NodeOffset {
  */
 function getChildRects(child: ChildNode): DOMRectList | null {
     if (child.nodeType === ELEMENT_NODE) {
+        if ((child as HTMLElement).contentEditable === 'false') {
+            return null;
+        }
         return (child as HTMLElement).getClientRects();
     }
     if (child.nodeType === TEXT_NODE) {

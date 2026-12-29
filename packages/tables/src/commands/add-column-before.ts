@@ -1,10 +1,9 @@
-import type {PmEditorState} from '@type-editor/editor-types';
-import type {DispatchFunction} from '@type-editor/editor-types';
+import type { DispatchFunction, PmEditorState } from '@type-editor/editor-types';
 
-import type {TableRect} from '../types/commands/TableRect';
-import {isInTable} from '../utils/is-in-table';
-import {addColumn} from './add-column';
-import {selectedRect} from './selected-rect';
+import type { TableRect } from '../types/commands/TableRect';
+import { isInTable } from '../utils/is-in-table';
+import { addColumn } from './add-column';
+import { selectedRect } from './selected-rect';
 
 
 /**

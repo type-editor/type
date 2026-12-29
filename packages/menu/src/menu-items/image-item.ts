@@ -2,10 +2,9 @@ import { isCodeBlock } from '@type-editor/commands';
 import type { PmEditorState, PmEditorView, PmTransaction } from '@type-editor/editor-types';
 import { type DispatchFunction } from '@type-editor/editor-types';
 import { type Attrs, type Mark, type NodeType, type PmNode, type ResolvedPos } from '@type-editor/model';
-import { schema } from '@type-editor/schema';
 
-import { icons } from '../menubar/icons/icons';
-import { MenuItem } from '../menubar/MenuItem';
+import { icons } from '../icons/icons';
+import type { MenuItem } from '../menubar/MenuItem';
 import { createHandleDropFinishedPlugin } from './image-item-plugins/create-handle-drop-finished-plugin';
 import { createHandleDropPlugin } from './image-item-plugins/create-handle-drop-plugin';
 import { createHandlePastePlugin } from './image-item-plugins/create-handle-paste-plugin';
@@ -17,6 +16,7 @@ import {
 } from './util/drag-drop-helper';
 import { EditDialog } from './util/EditDialog';
 import { isSelectionLengthInRange } from './util/is-len-in-range';
+import { nodeTypeOf, schemaBoundItem } from './util/schema-bound-item';
 
 /**
  * Element IDs used in the image dialog
@@ -90,45 +90,46 @@ interface ImageProperties {
  * @returns A configured MenuItem instance
  */
 export function imageItem(title = 'Image',
-                          imgType: NodeType = schema.nodes.image,
-                          figureType: NodeType = schema.nodes.figure,
-                          codeBlockNodeType: NodeType = schema.nodes.code_block): MenuItem {
-    return new MenuItem({
-        title,
-        label: title,
-
-        run: (state: PmEditorState, _dispatch: DispatchFunction, editorView: PmEditorView): boolean => {
-            const dialog = new EditDialog();
-            const selectedImage: ImageProperties = getSelectedImage(state, imgType);
-
-            createImageUploadForm(dialog, editorView, selectedImage);
-
-            if (!selectedImage) {
-                // Add new image
-                addImageSelectListener(dialog, editorView, imgType);
-            } else {
-                // Update existing image
-                addImageUpdateListener(selectedImage, dialog, editorView, imgType, figureType);
-            }
-
-            return true;
-        },
-
-        enable: (state: PmEditorState): boolean => isSelectionLengthInRange(state, 1, 0) && !isCodeBlock(state, codeBlockNodeType),
-        active: (state: PmEditorState): boolean => getSelectedImage(state, imgType) !== null,
-
-        render: (editorView: PmEditorView): HTMLElement | null => {
-            // Register plugins to handle paste/drop of images with captions
-            // Automatically converts between paragraph and figure nodes as needed
-            editorView.addPlugin(createHandlePastePlugin());
-            editorView.addPlugin(createHandleDropPlugin(editorView));
-            editorView.addPlugin(createHandleDropFinishedPlugin());
+                          explicitImgType?: NodeType,
+                          explicitFigureType?: NodeType,
+                          codeBlockNodeType?: NodeType): MenuItem {
+    return schemaBoundItem({ title, label: title, icon: icons.image }, (schema) => {
+        const imgType: NodeType | undefined = nodeTypeOf(schema, 'image', explicitImgType);
+        const figureType: NodeType | undefined = nodeTypeOf(schema, 'figure', explicitFigureType);
+        if (!imgType) {
             return null;
-        },
+        }
+        return {
+            run: (state: PmEditorState, _dispatch: DispatchFunction, editorView: PmEditorView): boolean => {
+                const dialog = new EditDialog();
+                const selectedImage: ImageProperties = getSelectedImage(state, imgType);
 
-        icon: icons.image,
+                createImageUploadForm(dialog, editorView, selectedImage);
+
+                if (!selectedImage) {
+                    // Add new image
+                    addImageSelectListener(dialog, editorView, imgType);
+                } else {
+                    // Update existing image
+                    addImageUpdateListener(selectedImage, dialog, editorView, imgType, figureType);
+                }
+
+                return true;
+            },
+
+            enable: (state: PmEditorState): boolean => isSelectionLengthInRange(state, 1, 0) && !isCodeBlock(state, codeBlockNodeType),
+            active: (state: PmEditorState): boolean => getSelectedImage(state, imgType) !== null,
+
+            render: (editorView: PmEditorView): HTMLElement | null => {
+                // Register plugins to handle paste/drop of images with captions
+                // Automatically converts between paragraph and figure nodes as needed
+                editorView.addPlugin(createHandlePastePlugin());
+                editorView.addPlugin(createHandleDropPlugin(editorView));
+                editorView.addPlugin(createHandleDropFinishedPlugin());
+                return null;
+            },
+        };
     });
-
 }
 
 

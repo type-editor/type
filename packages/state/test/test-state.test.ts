@@ -91,6 +91,13 @@ describe("State", () => {
         ist(copy.storedMarks!.length, 1);
     });
 
+    it("fills in required content when deserializing an empty doc", () => {
+        let state = EditorState.fromJSON({ schema }, { doc: { type: "doc" } });
+        ist(state.doc.childCount, 1);
+        ist(state.doc.firstChild!.type.name, "paragraph");
+        ist(state.selection.$from.parent.inlineContent);
+    });
+
     it("supports reconfiguration", () => {
         let state = EditorState.create({ plugins: [messageCountPlugin], schema });
         ist(messageCountPlugin.getState(state), 0);

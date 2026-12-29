@@ -1,4 +1,11 @@
+import type { IconSpec } from './IconSpec';
+
 export interface DropdownMenuOptions {
+
+    /**
+     * The icon to show on the drop-down control. When given, the icon is shown instead of the label.
+     */
+    icon?: IconSpec;
 
     /**
      * The label to show on the drop-down control.
@@ -25,4 +32,6 @@ export interface DropdownMenuOptions {
     static?: boolean;
 
     showLabel?: boolean;
+
+    hideIfItemsDisabled?: boolean;
 }

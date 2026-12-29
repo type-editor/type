@@ -6,6 +6,7 @@ import type {
     PmDecoration,
     PmEditorState,
     PmEditorView,
+    PmPlugin,
     PmTransaction
 } from '@type-editor/editor-types';
 import type {PmNode} from '@type-editor/model';
@@ -52,7 +53,7 @@ const defaultColumnResizingOptions: ColumnResizingOptions = {
  * ];
  * ```
  */
-export function columnResizing(columnResizingOptions: ColumnResizingOptions = {}): Plugin {
+export function columnResizing(columnResizingOptions: ColumnResizingOptions = {}): PmPlugin {
     // Merge user options with defaults
     const options = {...defaultColumnResizingOptions, ...columnResizingOptions};
 

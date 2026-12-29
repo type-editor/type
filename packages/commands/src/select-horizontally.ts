@@ -8,6 +8,7 @@ import type {
     PmViewDesc,
 } from '@type-editor/editor-types';
 import type {PmNode, ResolvedPos} from '@type-editor/model';
+import {findUneditableInlineRange} from '@type-editor/selection-util';
 import {Selection, SelectionFactory} from '@type-editor/state';
 
 import {applySelection} from './util/apply-selection';
@@ -95,7 +96,31 @@ function handleTextSelectionHorizontal(view: PmEditorView,
         return false;
     }
 
-    return handleNodeAtCursor(view, selection.$head, direction);
+    return handleUneditableInlineAtCursor(view, selection.$head, direction)
+        || handleNodeAtCursor(view, selection.$head, direction);
+}
+
+/**
+ * Jumps over an inline `contenteditable="false"` element (e.g. a mark rendered
+ * with that attribute) that directly follows the cursor in the given direction,
+ * since the browser cannot place a visible cursor inside it.
+ */
+function handleUneditableInlineAtCursor(view: PmEditorView, $head: ResolvedPos, direction: Direction): boolean {
+    const range = findUneditableInlineRange(view, $head.pos, direction);
+    if (!range) {
+        return false;
+    }
+
+    const pos: number = direction === Direction.Backward ? range.from : range.to;
+    if (pos === $head.pos) {
+        return false;
+    }
+
+    const $target: ResolvedPos = view.state.doc.resolve(pos);
+    if (!$target.parent.inlineContent) {
+        return false;
+    }
+    return applySelection(view, SelectionFactory.createTextSelection($target));
 }
 
 /**

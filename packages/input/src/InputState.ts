@@ -18,7 +18,7 @@ import {compositionStartUpdateHandler} from './input-handler/keyboard/compositio
 import {keyDownHandler} from './input-handler/keyboard/key-down-handler';
 import {keyPressHandler} from './input-handler/keyboard/key-press-handler';
 import {keyUpHandler} from './input-handler/keyboard/key-up-handler';
-import {mouseDownHandler} from './input-handler/mouse/mouse-down-handler';
+import {clickHandler, mouseDownHandler} from './input-handler/mouse/mouse-down-handler';
 import type {MouseDown} from './input-handler/mouse/MouseDown';
 import {touchCancelHandler} from './input-handler/touch/touch-cancel-handler';
 import {touchEndHandler} from './input-handler/touch/touch-end-handler';
@@ -37,6 +37,7 @@ export class InputState implements PmInputState {
     private static readonly INPUT_HANDLER: ReadonlyMap<string, EventHandler<Event>> = new Map<string, EventHandler<Event>>([
         ['copy', copyHandler],
         ['mousedown', mouseDownHandler],
+        ['click', clickHandler],
         ['touchstart', touchStartHandler],
         ['touchmove', touchMoveHandler],
         ['touchend', touchEndHandler],

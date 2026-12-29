@@ -95,6 +95,11 @@ export function toggleMark(markType: MarkType,
             return false;
         }
 
+        // The formatting of uneditable content must not be changed
+        if (ranges.some((range: PmSelectionRange): boolean => state.doc.rangeHasUneditableMark(range.$from.pos, range.$to.pos))) {
+            return false;
+        }
+
         // Handle onlyNumbers validation for non-empty selections
         if (onlyNumbers && !empty) {
             const selectedText: string = getTextInRange(state.doc, $from.pos, state.selection.$to.pos);
@@ -115,7 +120,8 @@ export function toggleMark(markType: MarkType,
 
                     // Check if mark can be applied at this position
                     const $extFrom: ResolvedPos = state.doc.resolve(extended.from);
-                    if ($extFrom.parent.type.allowsMarkType(markType)) {
+                    if ($extFrom.parent.type.allowsMarkType(markType)
+                        && !state.doc.rangeHasUneditableMark(extended.from, extended.to)) {
                         const transaction: PmTransaction = state.transaction;
                         const hasMark: boolean = state.doc.rangeHasMark(extended.from, extended.to, markType);
 

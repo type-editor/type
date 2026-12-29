@@ -23,6 +23,11 @@ export function clearTextFormatting(state: PmEditorState, dispatch: DispatchFunc
     const transaction: PmTransaction = state.transaction;
     const { from, to } = transaction.selection;
 
+    // The formatting of uneditable content must not be changed
+    if (state.doc.rangeHasUneditableMark(from, to)) {
+        return false;
+    }
+
     markTypesToRemove.forEach((markName: string): void => {
         if (state.schema.marks[markName]) {
             transaction.removeMark(from, to, state.schema.marks[markName]);

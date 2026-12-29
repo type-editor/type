@@ -20,7 +20,7 @@ import {
     imageItem,
     MenuItem,
 } from '@type-editor/menu';
-import { Plugin as PmPlugin } from '@type-editor/state';
+import type { PmPlugin } from '@type-editor/editor-types';
 import {
     addColumnAfter,
     addColumnBefore, addRowAfter,

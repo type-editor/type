@@ -1,13 +1,13 @@
 import { type ExtendedSelectionResult, findExtendedMarkSelection, isCodeBlock } from '@type-editor/commands';
 import type { PmEditorState, PmEditorView, PmTransaction } from '@type-editor/editor-types';
 import { type DispatchFunction } from '@type-editor/editor-types';
-import { type Attrs, type Mark, type MarkType, type NodeType, type PmNode, type ResolvedPos } from '@type-editor/model';
-import { schema } from '@type-editor/schema';
+import { type Mark, type MarkType, type NodeType, type PmNode, type ResolvedPos } from '@type-editor/model';
 import { GlobalWorkerOptions } from 'pdfjs-dist';
 
-import { icons } from '../menubar/icons/icons';
-import { MenuItem } from '../menubar/MenuItem';
-import { ThumbnailGenerator } from './file-upload/ThumbnailGenerator';
+import { icons } from '../icons/icons';
+import type { MenuItem } from '../menubar/MenuItem';
+import { createHandleFilePastePlugin } from './file-upload/create-handle-file-paste-plugin';
+import { createFileAttrs, insertFiles } from './file-upload/insert-files';
 import { createHandleDropFinishedPlugin } from './image-item-plugins/create-handle-drop-finished-plugin';
 import { createHandleDropPlugin } from './image-item-plugins/create-handle-drop-plugin';
 import { createHandlePastePlugin } from './image-item-plugins/create-handle-paste-plugin';
@@ -15,6 +15,7 @@ import { documentIsNotEmpty } from './util/document-is-not-empty';
 import { COMMON_ELEMENT_IDS, createDropZoneHtml, setupDragDropListeners } from './util/drag-drop-helper';
 import { EditDialog } from './util/EditDialog';
 import { isSelectionLengthInRange } from './util/is-len-in-range';
+import { markTypeOf, schemaBoundItem } from './util/schema-bound-item';
 
 
 /**
@@ -49,19 +50,6 @@ interface FileProperties {
     id: string;
 }
 
-/**
- * Represents a generated thumbnail preview for a file.
- */
-interface ThumbnailPreview {
-    /** Data URL or blob URL of the thumbnail image */
-    src: string;
-    /** Width of the thumbnail in pixels */
-    width: number;
-    /** Height of the thumbnail in pixels */
-    height: number;
-}
-
-
 // Worker is copied to /public/worker/ by vite-plugin-static-copy in root vite.config.ts
 // In dev mode, it's served from /worker/pdf.worker.min.mjs
 // In production, consuming apps should configure this path or copy the worker themselves
@@ -95,191 +83,54 @@ GlobalWorkerOptions.workerSrc = '/worker/pdf.worker.min.mjs';
  */
 export function fileUploadItem(
     title = 'File Upload',
-    fileType: MarkType = schema.marks.file,
-    codeBlockNodeType: NodeType = schema.nodes.code_block
+    explicitFileType?: MarkType,
+    codeBlockNodeType?: NodeType
 ): MenuItem {
 
-    return new MenuItem({
-        title,
-        label: title,
-
-        run: (state: PmEditorState, _dispatch: DispatchFunction, editorView: PmEditorView): boolean => {
-            const dialog = new EditDialog();
-            const selectedFile: FileProperties = retrieveSelectedFileLink(state, fileType);
-
-            createFileUploadForm(dialog, editorView, selectedFile);
-
-            if (selectedFile) {
-                attachOpenLinkHandler(dialog, selectedFile, editorView);
-            }
-            addFileSelectListener(dialog, editorView, fileType, selectedFile);
-
-            return true;
-        },
-
-        enable: (state: PmEditorState): boolean =>
-            documentIsNotEmpty(state) &&
-            isSelectionLengthInRange(state, 500, 0) &&
-            !isCodeBlock(state, codeBlockNodeType),
-
-        active: (state: PmEditorState): boolean => isMarkActive(state, fileType),
-
-        render: (editorView: PmEditorView): HTMLElement | null => {
-            // Register plugins to handle paste/drop of files
-            // These plugins automatically handle file drops and pastes in the editor
-            editorView.addPlugin(createHandlePastePlugin());
-            editorView.addPlugin(createHandleDropPlugin(editorView));
-            editorView.addPlugin(createHandleDropFinishedPlugin());
+    return schemaBoundItem({ title, label: title, icon: icons.file }, (schema) => {
+        const fileType: MarkType | undefined = markTypeOf(schema, 'file', explicitFileType);
+        if (!fileType) {
             return null;
-        },
-
-        icon: icons.file,
-    });
-
-}
-
-
-/* -------------------- Insert / update files(s) -------------------- */
-
-/**
- * Creates the file attributes object from a File.
- *
- * @param file - The file to create attributes from.
- * @returns The file attributes for the mark.
- */
-function createFileAttrs(file: File): Attrs {
-    return {
-        href: URL.createObjectURL(file),
-        previewImage: null,
-        name: file.name,
-        size: file.size,
-        lastModified: file.lastModified,
-        type: file.type,
-    };
-}
-
-/**
- * Inserts a file as an image node with a thumbnail preview.
- *
- * @param editorView - The editor view to insert the image into.
- * @param fileType - The mark type for file links.
- * @param fileAttrs - The file attributes for the mark.
- * @param previewImage - The generated thumbnail preview.
- * @param fileName - The original filename for alt text.
- */
-function insertFileAsImage(
-    editorView: PmEditorView,
-    fileType: MarkType,
-    fileAttrs: Attrs,
-    previewImage: ThumbnailPreview,
-    fileName: string
-): void {
-    const imageAttrs: Attrs = {
-        src: previewImage.src,
-        alt: fileName || 'File preview',
-        title: fileName,
-        width: previewImage.width,
-        height: previewImage.height,
-        cssClass: 'thumbnail',
-        size: 50
-    };
-
-    const imgType: NodeType = schema.nodes.image;
-    const fileMark: Mark = fileType.create(fileAttrs);
-    const imgNode: PmNode = imgType.createAndFill(imageAttrs, null, [fileMark]);
-
-    if (imgNode) {
-        const transaction: PmTransaction = editorView.state.transaction;
-        // Pass false to inheritMarks to preserve the marks we explicitly set on the node
-        transaction.replaceSelectionWith(imgNode, false);
-        editorView.dispatch(transaction);
-    }
-}
-
-/**
- * Inserts a file as a text node with the file mark applied.
- *
- * @param editorView - The editor view to insert the text into.
- * @param fileType - The mark type for file links.
- * @param fileAttrs - The file attributes for the mark.
- * @param fileName - The text to display for the link.
- */
-function insertFileAsText(
-    editorView: PmEditorView,
-    fileType: MarkType,
-    fileAttrs: Attrs,
-    fileName: string
-): void {
-    const transaction: PmTransaction = editorView.state.transaction;
-    const { from } = editorView.state.selection;
-
-    const textNode: PmNode = schema.text(fileName || 'file', [fileType.create(fileAttrs)]);
-    transaction.insert(from, textNode);
-    editorView.dispatch(transaction);
-}
-
-/**
- * Applies the file mark to the currently selected text range.
- *
- * @param editorView - The editor view containing the selection.
- * @param fileType - The mark type for file links.
- * @param fileAttrs - The file attributes for the mark.
- */
-function applyFileMarkToSelection(
-    editorView: PmEditorView,
-    fileType: MarkType,
-    fileAttrs: Attrs
-): void {
-    const state: PmEditorState = editorView.state;
-    const transaction: PmTransaction = state.transaction;
-    const { from, to } = state.selection;
-
-    transaction.addMark(from, to, fileType.create(fileAttrs));
-    editorView.dispatch(transaction);
-}
-
-/**
- * Inserts file links into the editor at the current selection.
- *
- * For empty selections:
- * - Generates a thumbnail preview if possible (for images and PDFs)
- * - Inserts an image node with the file mark if a preview is available
- * - Otherwise, inserts a text node with the filename and file mark
- *
- * For non-empty selections:
- * - Applies the file mark to the selected text range
- *
- * @param files - Array of File objects or FileList to insert.
- * @param editorView - The editor view to insert file links into.
- * @param fileType - The mark type for file links.
- */
-async function insertFiles(
-    files: Array<File> | FileList,
-    editorView: PmEditorView,
-    fileType: MarkType
-): Promise<void> {
-    const thumbnailGenerator = new ThumbnailGenerator();
-
-    for (const file of files) {
-        const fileAttrs = createFileAttrs(file);
-
-        if (editorView.state.selection.empty) {
-            // Generate a thumbnail for the file if possible (e.g., for images and PDFs)
-            const previewImage: ThumbnailPreview | null = await thumbnailGenerator.generateThumbnail(file);
-
-            if (previewImage) {
-                insertFileAsImage(editorView, fileType, fileAttrs, previewImage, file.name);
-            } else {
-                insertFileAsText(editorView, fileType, fileAttrs, file.name);
-            }
-        } else {
-            applyFileMarkToSelection(editorView, fileType, fileAttrs);
         }
+        return {
+            run: (state: PmEditorState, _dispatch: DispatchFunction, editorView: PmEditorView): boolean => {
+                const dialog = new EditDialog();
+                const selectedFile: FileProperties = retrieveSelectedFileLink(state, fileType);
 
-        editorView.focus();
-    }
+                createFileUploadForm(dialog, editorView, selectedFile);
+
+                if (selectedFile) {
+                    attachOpenLinkHandler(dialog, selectedFile, editorView);
+                }
+                addFileSelectListener(dialog, editorView, fileType, selectedFile);
+
+                return true;
+            },
+
+            enable: (state: PmEditorState): boolean =>
+                documentIsNotEmpty(state) &&
+                isSelectionLengthInRange(state, 500, 0) &&
+                !isCodeBlock(state, codeBlockNodeType),
+
+            active: (state: PmEditorState): boolean => isMarkActive(state, fileType),
+
+            render: (editorView: PmEditorView): HTMLElement | null => {
+                // Register plugins to handle paste/drop of files
+                // These plugins automatically handle file drops and pastes in the editor
+                editorView.addPlugin(createHandleFilePastePlugin(fileType));
+                editorView.addPlugin(createHandlePastePlugin());
+                editorView.addPlugin(createHandleDropPlugin(editorView));
+                editorView.addPlugin(createHandleDropFinishedPlugin());
+                return null;
+            },
+        };
+    });
 }
 
+
+/* -------------------- Update file -------------------- */
+
+export { createFileAttrs };
 
 /**
  * Updates an existing file attachment with a new file.

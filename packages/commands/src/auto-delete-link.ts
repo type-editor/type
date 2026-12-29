@@ -1,6 +1,5 @@
 import type { Command, DispatchFunction, PmEditorState } from '@type-editor/editor-types';
 import type { MarkType, NodeType } from '@type-editor/model';
-import { schema } from '@type-editor/schema';
 
 import { findExtendedMarkSelection } from './util/find-extended-mark-selection';
 
@@ -34,9 +33,11 @@ type AutoLinkTriggerKey = 'Backspace' | 'Delete';
  * @public
  */
 export function autoDeleteLink(keyType: AutoLinkTriggerKey,
-                               linkMarkType: MarkType = schema.marks.link,
-                               fileLinkType: NodeType = schema.nodes.file): Command {
+                               explicitLinkMarkType?: MarkType,
+                               explicitFileLinkType?: NodeType): Command {
     return (state: PmEditorState, dispatch?: DispatchFunction): boolean => {
+        const linkMarkType: MarkType | undefined = explicitLinkMarkType === undefined ? state.schema.marks.link : explicitLinkMarkType;
+        const fileLinkType: NodeType | undefined = explicitFileLinkType === undefined ? state.schema.nodes.file : explicitFileLinkType;
 
         if (!linkMarkType) {
             return false;

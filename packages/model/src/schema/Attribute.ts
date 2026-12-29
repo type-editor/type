@@ -1,6 +1,7 @@
 import {hasOwnProperty, isUndefinedOrNull} from '@type-editor/commons';
 
 import type {PmAttributeSpec} from '../types/schema/PmAttributeSpec';
+import {ValidationError} from './ValidationError';
 
 
 /**
@@ -24,7 +25,21 @@ export class Attribute {
     constructor(typeName: string, attrName: string, options: PmAttributeSpec) {
         this.hasDefaultValue = hasOwnProperty(options, 'default');
         this.defaultValue = options.default;
-        this.validateFunc = typeof options.validate === 'string' ? this.validateType(typeName, attrName, options.validate) : options.validate;
+        const validate = options.validate;
+        if (typeof validate === 'string') {
+            this.validateFunc = this.validateType(typeName, attrName, validate);
+        } else if (validate) {
+            this.validateFunc = (value: string | number | boolean | null | undefined): void => {
+                try {
+                    validate(value);
+                } catch (e) {
+                    if (e instanceof ValidationError) {
+                        throw e;
+                    }
+                    throw e instanceof Error ? new ValidationError(e.message, e) : new ValidationError(String(e));
+                }
+            };
+        }
         this.excludeFromMarkup = options.excludeFromMarkupComparison ?? false;
     }
 
@@ -79,7 +94,7 @@ export class Attribute {
 
             const name: string = isUndefinedOrNull(value) ? 'null' : typeof value;
             if (!types.includes(name)) {
-                throw new RangeError(`Expected value of type ${types.toString()} for attribute ${attrName} on type ${typeName}, got ${name}`);
+                throw new ValidationError(`Expected value of type ${types.toString()} for attribute ${attrName} on type ${typeName}, got ${name}`);
             }
 
         };

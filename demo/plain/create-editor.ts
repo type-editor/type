@@ -1,5 +1,7 @@
 import type { PmEditorView } from '@type-editor/editor-types';
+import { Schema } from '@type-editor/model';
 import { schema } from '@type-editor/schema';
+import { tableNodes } from '@type-editor/tables';
 import { EditorView } from '@type-editor/view';
 
 import { defaultPlugins } from '../default-plugins';
@@ -13,9 +15,38 @@ const readonlyContent: HTMLElement = document.getElementById('readonly-content')
 
 let editorView: PmEditorView;
 
+const editorSchema = new Schema({
+    nodes: schema.spec.nodes.append(
+        tableNodes({
+            tableGroup: 'block',
+            cellContent: 'block+',
+            cellAttributes: {
+                background: {
+                    default: null,
+                    getFromDOM(dom: HTMLElement) {
+                        return dom.style.backgroundColor || null;
+                    },
+                    setDOMAttr(value, attrs) {
+                        if (value) {
+                            attrs.style = [
+                                `background-color: ${value as string}`,
+                                attrs.style,
+                            ]
+                                .filter(Boolean)
+                                .map(String)
+                                .join('; ');
+                        }
+                    },
+                },
+            },
+        }),
+    ),
+    marks: schema.spec.marks,
+});
+
 // Create new ProseMirror editor instance
 function createEditor(): PmEditorView {
-    return EditorView.fromHTML(editorContainer, schema, readonlyContent, defaultPlugins);
+    return EditorView.fromHTML(editorContainer, editorSchema, readonlyContent, defaultPlugins);
 }
 
 

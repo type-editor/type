@@ -1,7 +1,7 @@
 import {describe, it} from 'vitest';
 import ist from 'ist';
-import {getIcon} from "@src/menubar/icons/get-icon";
-import {icons} from "@src/menubar/icons/icons";
+import {getIcon} from "@src/icons/get-icon";
+import {icons} from "@src/icons/icons";
 
 describe("getIcon WCAG Compliance", () => {
     describe("button vs div element", () => {

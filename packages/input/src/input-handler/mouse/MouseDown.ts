@@ -30,6 +30,9 @@ interface DragInfo {
 // Min mouse movement to consider as drag vs click (px)
 const MOUSE_MOVE_THRESHOLD = 8;
 
+// Distance from the scroll container edge at which drag scrolling starts (px)
+const DRAG_SCROLL_MARGIN = 6;
+
 const SELECT_NODE_MODIFIER: 'metaKey' | 'ctrlKey' = browser.mac ? 'metaKey' : 'ctrlKey';
 
 /**
@@ -49,6 +52,11 @@ export class MouseDown implements PmMouseDown {
     private _mightDrag: DragInfo | boolean;
     private didMove = false;
     private lastPos = -1;
+    private readonly scrollParents: { x: HTMLElement | null, y: HTMLElement | null };
+    private scrollSpeedX = 0;
+    private scrollSpeedY = 0;
+    private scrolling: ReturnType<typeof setInterval> | null = null;
+    private lastEvent: MouseEvent;
 
     /**
      * Anchor for the selection. With shift held, this will be the original
@@ -80,6 +88,8 @@ export class MouseDown implements PmMouseDown {
         this.selectNode = event[SELECT_NODE_MODIFIER];
         this.extend = event.shiftKey;
         this.anchorDoc = this.startDoc;
+        this.scrollParents = scrollableParents(view.dom);
+        this.lastEvent = event;
 
         const startBase = docBase(view);
         if (this.extend) {
@@ -130,6 +140,7 @@ export class MouseDown implements PmMouseDown {
         if (typeof drag === 'object' && drag.addAttr) {
             this.view.domObserver.stopped(() => { drag.elt.removeAttribute('draggable'); });
         }
+        this.setScrollSpeed(0, 0);
     }
 
     /**
@@ -179,12 +190,9 @@ export class MouseDown implements PmMouseDown {
             return;
         }
 
-        let pos: MousePos | null = this.startPos;
+        let pos: MousePos = this.startPos;
         if (this.view.state.doc !== this.startDoc) {
-            pos = this.view.posAtCoords({left: event.clientX, top: event.clientY});
-        }
-        if (!pos) {
-            return;
+            pos = eventPos(this.view, event);
         }
 
         let handled = false;
@@ -211,12 +219,63 @@ export class MouseDown implements PmMouseDown {
         }
 
         if (!this._mightDrag) {
-            const pos = this.view.posAtCoords({left: event.clientX, top: event.clientY});
-            if (pos) {
-                this.select(pos);
-            }
+            this.select(eventPos(this.view, event));
         }
         event.preventDefault();
+        this.lastEvent = event;
+
+        const win: Window = this.view.dom.ownerDocument.defaultView ?? window;
+        let left = 0, top = 0, right = win.innerWidth, bottom = win.innerHeight;
+        if (this.scrollParents.x) {
+            ({left, right} = this.scrollParents.x.getBoundingClientRect());
+        }
+        if (this.scrollParents.y) {
+            ({top, bottom} = this.scrollParents.y.getBoundingClientRect());
+        }
+
+        let sx = 0, sy = 0;
+        if (event.clientX <= left + DRAG_SCROLL_MARGIN) {
+            sx = -dragScrollSpeed(left - event.clientX);
+        } else if (event.clientX >= right - DRAG_SCROLL_MARGIN) {
+            sx = dragScrollSpeed(event.clientX - right);
+        }
+        if (event.clientY <= top + DRAG_SCROLL_MARGIN) {
+            sy = -dragScrollSpeed(top - event.clientY);
+        } else if (event.clientY >= bottom - DRAG_SCROLL_MARGIN) {
+            sy = dragScrollSpeed(event.clientY - bottom);
+        }
+        this.setScrollSpeed(sx, sy);
+    }
+
+    private setScrollSpeed(sx: number, sy: number): void {
+        this.scrollSpeedX = sx;
+        this.scrollSpeedY = sy;
+        if (sx || sy) {
+            this.scrolling ??= setInterval(() => { this.scroll(); }, 50);
+        } else if (this.scrolling !== null) {
+            clearInterval(this.scrolling);
+            this.scrolling = null;
+        }
+    }
+
+    private scroll(): void {
+        const {scrollSpeedX: x, scrollSpeedY: y} = this;
+        const win: Window | null = this.view.dom.ownerDocument.defaultView;
+        if (x) {
+            if (this.scrollParents.x) {
+                this.scrollParents.x.scrollLeft += x;
+            }
+            win?.scrollBy(x, 0);
+        }
+        if (y) {
+            if (this.scrollParents.y) {
+                this.scrollParents.y.scrollTop += y;
+            }
+            win?.scrollBy(0, y);
+        }
+        if (!this._mightDrag) {
+            this.select(eventPos(this.view, this.lastEvent));
+        }
     }
 
     /**
@@ -256,7 +315,7 @@ export class MouseDown implements PmMouseDown {
         if (first || !selection.eq(view.state.selection)) {
             view.input.mouseSelecting = pos;
             try {
-                view.dispatch(view.state.transaction.setSelection(selection).setMeta('pointer', true).scrollIntoView());
+                view.dispatch(view.state.transaction.setSelection(selection).setMeta('pointer', true));
             } finally {
                 view.input.mouseSelecting = null;
             }
@@ -305,6 +364,55 @@ export class MouseDown implements PmMouseDown {
         }
         this.anchorDoc = newDoc;
     }
+}
+
+/**
+ * The position for a mouse event, with coordinates clamped to the editor so
+ * that dragging outside of it still yields a position.
+ */
+function eventPos(view: PmEditorView, event: MouseEvent): MousePos {
+    const rect: DOMRect = view.dom.getBoundingClientRect();
+    const pos = view.posAtCoords({
+        left: Math.max(rect.left + 3, Math.min(rect.right - 3, event.clientX)),
+        top: Math.max(rect.top + 3, Math.min(rect.bottom - 3, event.clientY))
+    });
+    if (pos) {
+        return pos;
+    }
+    const win: Window = view.dom.ownerDocument.defaultView ?? window;
+    const before: boolean = event.clientY < rect.top
+        || (win.getComputedStyle(view.dom).direction === 'ltr' ? event.clientX < rect.left : event.clientX > rect.right);
+    return {pos: before ? 0 : view.state.doc.content.size, inside: -1, affinity: 0};
+}
+
+function dragScrollSpeed(dist: number): number {
+    return Math.max(0, dist) * 0.7 + 8;
+}
+
+/** The nearest horizontally and vertically scrollable ancestors of the element. */
+function scrollableParents(dom: HTMLElement): { x: HTMLElement | null, y: HTMLElement | null } {
+    const doc: Document = dom.ownerDocument;
+    let x: HTMLElement | null = null;
+    let y: HTMLElement | null = null;
+    let cur: Node | null = dom;
+    while (cur && cur !== doc.body && !(x && y)) {
+        if (cur.nodeType === 1) {
+            const elt = cur as HTMLElement;
+            const style: CSSStyleDeclaration = getComputedStyle(elt);
+            if (!y && elt.scrollHeight > elt.clientHeight && /scroll|auto/.test(style.overflowY)) {
+                y = elt;
+            }
+            if (!x && elt.scrollWidth > elt.clientWidth && /scroll|auto/.test(style.overflowX)) {
+                x = elt;
+            }
+            cur = elt.assignedSlot ?? elt.parentNode;
+        } else if (cur.nodeType === 11) {
+            cur = (cur as ShadowRoot).host;
+        } else {
+            break;
+        }
+    }
+    return {x, y};
 }
 
 /** The document-relative origin of the editor, used to track positions across scrolling and layout changes. */

@@ -10,6 +10,7 @@ import { createHtmlElement } from '../util/create-html-element';
 import { WcagKeyNavUtil } from '../WcagKeyNavUtil';
 import type { ParentMenuElement } from '../../types/ParentMenuElement';
 import type { MenuItemSpec } from '../../types/MenuItemSpec';
+import { getIcon } from '../../icons/get-icon';
 
 /**
  * A drop-down menu, displayed as a label with a downwards-pointing
@@ -115,7 +116,9 @@ export class Dropdown implements MenuElement, ParentMenuElement {
             }
 
             // Reset label on update (see notifySubElementIsActive())
-            this.dropDownButton.innerText = this.label;
+            if(!this._options.icon) {
+                this.dropDownButton.innerText = this.label;
+            }
 
             const inner: boolean = subMenu.update(state);
             if (this.dropDownButton) {
@@ -136,12 +139,14 @@ export class Dropdown implements MenuElement, ParentMenuElement {
             return;
         }
 
-        if (menuItemSpec.label && this.editorView) {
-            this.dropDownButton.innerText = translate(this.editorView, menuItemSpec.label);
-        } else if (menuItemSpec.label) {
-            this.dropDownButton.innerText = menuItemSpec.label;
-        } else {
-            this.dropDownButton.innerText = this.label;
+        if(!menuItemSpec.icon) {
+            if (menuItemSpec.label && this.editorView) {
+                this.dropDownButton.innerText = translate(this.editorView, menuItemSpec.label);
+            } else if (menuItemSpec.label) {
+                this.dropDownButton.innerText = menuItemSpec.label;
+            } else {
+                this.dropDownButton.innerText = this.label;
+            }
         }
     }
 
@@ -201,7 +206,13 @@ export class Dropdown implements MenuElement, ParentMenuElement {
         });
 
         for (const item of this.items) {
-            const { dom, update } = item.render(view, options.showLabel, false, this);
+            const { dom, update } = item.render(
+                view,
+                options.showLabel,
+                false,
+                this,
+                this.options.hideIfItemsDisabled
+            );
             if(!dom) {
                 continue;
             }
@@ -216,7 +227,6 @@ export class Dropdown implements MenuElement, ParentMenuElement {
             }, dom);
             dropdownList.appendChild(dropdownListItem);
             rendered.push(dropdownListItem);
-
             updates.push(update);
         }
 
@@ -229,6 +239,15 @@ export class Dropdown implements MenuElement, ParentMenuElement {
 
     private createDropdownButton(editorView: PmEditorView): HTMLElement {
         this.label = translate(editorView, this._options.title);
+
+        if (this._options.icon) {
+            // The icon is aria-hidden, the title serves as accessible name (visually hidden)
+            const accessibleName = this.label || translate(editorView, this._options.label);
+            const button = getIcon(editorView.root, this._options.icon, accessibleName, false, false);
+            button.classList.add(cssClassProsemirrorMenu + '-dropdown-wrap');
+            return button;
+        }
+
         return createHtmlElement(
             'button',
             {
@@ -275,7 +294,7 @@ export class Dropdown implements MenuElement, ParentMenuElement {
             return;
         }
 
-        if(this.options.static) {
+        if(this.options.static || this._options.icon) {
             return;
         }
 

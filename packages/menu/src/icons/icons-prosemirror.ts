@@ -1,4 +1,4 @@
-import type {IconSpec} from '../../types/IconSpec';
+import type {IconSpec} from '../types/IconSpec';
 
 /**
  * A set of basic editor-related icons. Contains the properties

@@ -1,31 +1,36 @@
 import { isCodeBlock } from '@type-editor/commands';
 import type { DispatchFunction, PmEditorState } from '@type-editor/editor-types';
 import type { NodeType, ResolvedPos } from '@type-editor/model';
-import { schema } from '@type-editor/schema';
-
-import { icons } from '../menubar/icons/icons';
+import { icons } from '../icons/icons';
 import { MenuItem } from '../menubar/MenuItem';
+import { nodeTypeOf, schemaBoundItem } from './util/schema-bound-item';
 
 
 /**
  * Menu item for the `horizontal rule` command.
+ *
+ * @param nodeType - Defaults to the `horizontal_rule` node of the editor's schema.
+ * @param codeBlockNodeType - Defaults to the `code_block` node of the editor's schema.
  */
 export function horizontalRuleItem(title = 'Horizontal Rule',
-                                   nodeType: NodeType = schema.nodes.horizontal_rule,
-                                   codeBlockNodeType: NodeType = schema.nodes.code_block): MenuItem {
-    return new MenuItem({
-        title: title,
-        label: title,
-        run: (state: PmEditorState, dispatch: DispatchFunction): boolean => {
-            dispatch(state.transaction.replaceSelectionWith(nodeType.create()));
-            return true;
-        },
-        enable: (state: PmEditorState): boolean => canInsert(state, nodeType, codeBlockNodeType),
-        icon: icons.horizontalRule,
+                                   nodeType?: NodeType,
+                                   codeBlockNodeType?: NodeType): MenuItem {
+    return schemaBoundItem({ title, label: title, icon: icons.horizontalRule }, (schema) => {
+        const type: NodeType | undefined = nodeTypeOf(schema, 'horizontal_rule', nodeType);
+        if (!type) {
+            return null;
+        }
+        return {
+            run: (state: PmEditorState, dispatch: DispatchFunction): boolean => {
+                dispatch(state.transaction.replaceSelectionWith(type.create()));
+                return true;
+            },
+            enable: (state: PmEditorState): boolean => canInsert(state, type, codeBlockNodeType),
+        };
     });
 }
 
-function canInsert(state: PmEditorState, nodeType: NodeType, codeBlockType: NodeType): boolean {
+function canInsert(state: PmEditorState, nodeType: NodeType, codeBlockType?: NodeType): boolean {
     const $from: ResolvedPos = state.selection.$from;
 
     if(!$from.parent.type.spec.content.includes('inline')) {

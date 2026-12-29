@@ -6,7 +6,7 @@
  * and not contain overlapping cells.
  */
 import {isUndefinedOrNull} from '@type-editor/commons';
-import type {PmEditorState, PmEditorView, PmSelection, PmTransaction} from '@type-editor/editor-types';
+import type {PmEditorState, PmEditorView, PmPlugin, PmSelection, PmTransaction} from '@type-editor/editor-types';
 import {Plugin} from '@type-editor/state';
 
 import {drawCellSelection} from './cellselection/draw-cell-selection';
@@ -33,7 +33,7 @@ import type {TableEditingOptions} from './types/TableEditingOptions';
  *
  * @param allowTableNodeSelection
  */
-export function tableEditingPlugin({allowTableNodeSelection}: TableEditingOptions = {}): Plugin {
+export function tableEditingPlugin({allowTableNodeSelection}: TableEditingOptions = {}): PmPlugin {
     return new Plugin({
 
         key: tableEditingPluginKey,

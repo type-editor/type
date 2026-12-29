@@ -4,12 +4,17 @@ import type {MenuElement} from './MenuElement';
  * Configuration options for the menu bar plugin.
  */
 export interface MenuBarOptions {
-
     /**
      * Provides the content of the menu, as a nested array to be
      * passed to `renderGrouped`.
      */
     content: ReadonlyArray<ReadonlyArray<MenuElement>>;
+
+    /**
+     * Per-group flags (same index as `content`). If `true`, the group is hidden
+     * while any of its menu items is disabled.
+     */
+    hideIfItemsDisabled?: ReadonlyArray<boolean | undefined>;
 
     /**
      * Determines whether the menu floats, i.e. whether it sticks to

@@ -380,7 +380,7 @@ export class NodeViewDesc extends ViewDesc implements PmNodeViewDesc {
      * @param styleString - The style string containing properties to remove
      */
     private static removeStyleProperties(dom: HTMLElement, styleString: string): void {
-        const CSS_PROPERTY_PATTERN = /\s*([\w\-\xa1-\uffff]+)\s*:(?:'(?:\\.|[^'])*'|\(.*?\)|[^;])*/g;
+        const CSS_PROPERTY_PATTERN = /\s*([\w\-\xa1-\uffff]+)\s*:(?:"(?:\\.|[^\\"])*"|'(?:\\.|[^\\'])*'|\(.*?\)|[^'"(;])*/g;
         let match: RegExpExecArray | null;
 
         while ((match = CSS_PROPERTY_PATTERN.exec(styleString)) !== null) {
